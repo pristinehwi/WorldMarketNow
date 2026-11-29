@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-11-30 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/11/30 07:48 KST</div>
+    <div class="header-date">2026-11-30</div>
+    <div class="header-headline">Tesla-SpaceX 합병설 부상, Musk 제국 통합 가시화</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">Tesla-SpaceX 합병 협상 진전 여부 및 Starlink 이란 군사 활용 사태 파장 — 빅테크·방산 섹터 변동성 분기점</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">Musk 제국 재편 — Tesla-SpaceX 합병설과 Starlink 이란 군사 활용 스캔들</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#5</span>
+    </div>
+    <div class="theme-summary">오늘 새롭게 부각된 핵심은 Tesla와 SpaceX의 합병이 연내 성사 가능성이 있다는 보도로, 역대 최대 규모의 딜이 될 수 있다는 점이다. 동시에 이란이 Starlink를 활용해 미군을 겨냥한 드론 공격을 감행했다는 Washington Post 보도가 터져 나왔고, SpaceX는 이를 '명백한 허위'라며 강하게 반박하며 수주 전에 오보임을 통보했다고 주장했다. 해당 보도는 Musk를 격분하게 만들었으며 SpaceX 임원 2명이 해고됐다는 내용도 포함돼 있어 내부 거버넌스 리스크로 비화하고 있다. Tesla-SpaceX 합병은 Musk의 사업 제국을 단일 상장사로 통합함으로써 밸류에이션·거버넌스·이해충돌 측면에서 복합적인 시장 함의를 지니며, Starlink 스캔들은 미국 국가안보 당국과의 관계에 균열을 낼 수 있는 지정학적 변수로 작용한다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">AI 칩 수출통제 강화 — Hassett 발언·Trump 개입·Nvidia 지배구조 정치화</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #6~#11</span>
+    </div>
+    <div class="theme-summary">Trump 경제 보좌관 Hassett이 중국으로 칩이 유입될 경우 통제를 대폭 강화하겠다고 공개 발언하며 차세대 첨단 칩 판매에도 더 엄격한 절차를 적용할 방침임을 시사했다. 한편 Trump의 Jensen Huang CEO 복귀 개입이 그의 개인 자산을 약 1,500만 달러 늘리는 효과를 냈다는 분석이 나오며 크로니 자본주의 비판이 고조되고 있다. Trump와 Vance가 플로리다에서 골프 라운딩을 함께한 것도 이번 주 Nvidia 관련 행보의 전주곡으로 해석되며, Aschenbrenner는 167페이지 보고서를 통해 Nvidia가 결국 무가치해질 것이라는 극단적 전망을 제시해 시장 주목을 받았다. 수출통제 정치화는 Nvidia 주가의 구조적 불확실성을 가중시키는 한편, AI 반도체 공급망 전반의 리스크 프리미엄을 높이는 요인으로 작용하고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">Fed·채권시장 — 금리 경로 불확실성과 주식시장 바닥 탐색</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #12~#15</span>
+    </div>
+    <div class="theme-summary">채권 트레이더들이 이번 주 고용 지표를 통해 Fed의 추가 금리 인상 경로를 가늠하려는 움직임이 뚜렷하다. 주식시장은 반등 시도가 나타나고 있으나, Fed가 금리 인상 사이클 중에 있는 한 반등 후 추가 저점 가능성이 역사적으로 반복돼왔다는 경고가 제기된다. BOJ는 12월 금리 인상 가능성이 높으며 내년 중 2.25%까지 도달할 수 있다는 전망이 나와 글로벌 긴축 기조가 동조화되는 흐름이다. BlackRock Japan은 일본국채(JGB) 금리 상승이 글로벌 투자자들의 관심을 끌 것으로 보고 있어, 엔화·JGB 수급 변화가 글로벌 채권시장에 미치는 파급력도 주목된다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">지정학 다층화 — 우크라이나 드론전 격화·중동 불안정·OPEC+ 동결</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #16~#20</span>
+    </div>
+    <div class="theme-summary">러시아 국방부는 이틀 연속 1,000기 이상의 우크라이나 드론을 격추했다고 발표했으며, Zelensky는 '매우 큰 타협안'을 제시하며 외교적 여지를 남겼다. 중동에서는 이란 최고지도자가 정보부 조직 개편을 명령했고, 이스라엘에서는 Netanyahu와 Eisenkot 간 연립정부 협상이 주요 정책 견해차로 결렬됐다. OPEC+는 이란 전쟁 리스크와 회원국 간 생산 쿼터 갈등이 지속되는 가운데 산유량을 동결 유지할 것으로 전망되며, 미국의 지속적인 시장 점유율 확대도 압박 요인이다. 이처럼 복수의 지정학적 긴장이 동시에 고조되며 에너지·방산·안전자산 섹터에 불확실성 프리미엄이 쌓이고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">AI 소프트웨어·플랫폼 가치 재점검 — Salesforce 실적과 Meta AI 생태계 압박</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #21~#25</span>
+    </div>
+    <div class="theme-summary">Salesforce와 Adobe 실적이 AI 혼란 속에서도 소프트웨어 섹터가 독자적 가치를 증명할 수 있는지를 가늠하는 시험대로 주목받고 있다. Google DeepMind 수장은 최신 AI 모델의 성능 도약이 자기개선(self-improvement)에서 비롯됐다고 밝히며 프론티어 AI 경쟁에서의 재도약을 선언했다. Meta의 AI 어시스턴트는 활용 가능성을 갖추고 있으나, AI가 만들어낸 문제로부터 사용자를 보호한다는 명분으로 사실상 플랫폼 종속을 강화하는 구조라는 비판이 제기된다. Trump 연계 크립토 토큰 WLFI는 사상 최고가 대비 90% 이상 폭락하며 정치 연계 디지털 자산의 신뢰 붕괴를 보여주고, Bitcoin도 $59,000 선에서 바닥 논쟁이 지속되고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #26~#30</span>
+    </div>
+    <div class="theme-summary">스페인 총선에서 우파 정당(PP·Vox)이 과반 의석을 확보하며 Sánchez 사회당 8년 집권이 종식될 전망이다. 뉴욕시는 약 16,000개의 공실 점포를 기록하며 공실률 11.32%에 달해 도심 소매 공동화 문제가 심화되고 있다. Thames Water 채권단은 영국 정부에 '황금주(golden share)' 제공을 포함한 구제 제안을 준비 중이며, 독일 Merz 총리는 EU의 플러그인 하이브리드 CO2 규제 유예 조치를 환영했다. AI 생성 이미지를 활용한 온라인 쇼핑 사기가 확산되며 소비자 보호 이슈로 부상하고 있다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">Musk 제국 재편 — Tesla-SpaceX 합병설과 Starlink 이란 군사 활용 스캔들</span>
+    <span class="theme-label-range">Article #1~#5</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">SpaceX와 Tesla, Musk 제국 통합을 위한 합병 협상 가시화</div>
+    <div class="article-title-en">SpaceX and Tesla Close In on Merger to Consolidate Musk’s Empire</div>
+    <div class="article-keypoint">Tesla-SpaceX 연내 합병 가능성 — 역대 최대 딜로 Musk 제국 통합 현실화 여부 주목</div>
+    <a class="article-link" href="https://www.wsj.com/business/deals/spacex-and-tesla-close-in-on-merger-to-consolidate-musks-empire-3c294f3e?mod=rss_Technology" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 06:38 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">SpaceX, 이란군의 Starlink 활용 보도는 '명백한 허위'라며 부인</div>
+    <div class="article-title-en">SpaceX denies that Starlink was used by Iranian military against U.S.</div>
+    <div class="article-keypoint">Starlink 이란 군사 활용 의혹 — SpaceX 강력 부인, 국가안보 계약 신뢰도 훼손 리스크</div>
+    <a class="article-link" href="https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 04:46 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">SpaceX, 이란이 Starlink로 미군 공격 감행했다는 보도를 '완전 허위'라고 반박</div>
+    <div class="article-title-en">SpaceX says report that Iran used Starlink to attacks US forces is ‘patently false’</div>
+    <div class="article-keypoint">SpaceX, Starlink 이란군 활용 보도 '완전 허위' 반박 — 수주 전 오보 통보 주장으로 언론 신뢰 충돌</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/spacex-says-report-that-iran-used-starlink-to-attacks-us-forces-is-patently-false" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 04:40 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">Musk 격분 — 이란, Starlink로 미군 드론 공격 조종 보도</div>
+    <div class="article-title-en">Musk Enraged As Iran Reportedly Used Starlink To Steer Drone Attacks On US Troops</div>
+    <div class="article-keypoint">이란, Starlink로 미군 드론 공격 조종 보도 — SpaceX 임원 2명 해고로 내부 거버넌스 리스크 부각</div>
+    <a class="article-link" href="https://www.zerohedge.com/geopolitical/musk-enraged-iran-reportedly-used-starlink-steer-drone-attacks-us-troops" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 00:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">Musk, USAID를 '사기'·'벌레 덩어리'라며 맹비난 — Mike Lee는 '인류에 대한 치명적 암'</div>
+    <div class="article-title-en">Musk Torches USAID As "A Scam" And "A Ball Of Worms" While Mike Lee Calls It "A Deadly Cancer On Humanity"</div>
+    <div class="article-keypoint">Musk, USAID를 '사기' 규정 — 정부 지출 통제 강화 기조와 연동된 정치적 압박</div>
+    <a class="article-link" href="https://www.zerohedge.com/political/musk-torches-usaid-scam-and-ball-worms-while-mike-lee-calls-it-deadly-cancer-humanity" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 02:50 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">AI 칩 수출통제 강화 — Hassett 발언·Trump 개입·Nvidia 지배구조 정치화</span>
+    <span class="theme-label-range">Article #6~#11</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">Trump 경제 보좌관 Hassett, 칩의 중국 유입 시 수출통제 강화 경고</div>
+    <div class="article-title-en">US to tighten controls if chips reached China, Trump’s economic adviser Hassett says</div>
+    <div class="article-keypoint">Hassett, 中 칩 유입 시 수출통제 대폭 강화 경고 — 차세대 첨단 칩 판매 절차도 엄격화</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/us-to-tighten-controls-if-chips-reached-china-trumps-economic-adviser-hassett-says" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 07:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">65% 손실 후 Aschenbrenner, 167페이지 보고서에서 Nvidia 무가치화·소행성 금 채굴·내년 AI 수익 $1조 극단 전망 발표</div>
+    <div class="article-title-en">After Losing 65%, Leopold Aschenbrenner Pens 167-Page Letter Predicting Worthless Nvidia, Asteroid Gold And $1 Trillion In AI Revenue... By Next Year</div>
+    <div class="article-keypoint">Aschenbrenner, Nvidia 무가치화·AI $1조 수익 극단적 전망 — 65% 손실 후 발표 신뢰도 논란</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/after-losing-65-leopold-aschenbrenner-pens-167-page-letter-predicting-worthless-nvidia" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 02:02 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">Trump의 Nvidia 개입, 유권자의 부패 우려를 무시한 처사라는 비판</div>
+    <div class="article-title-en">Trump’s Nvidia intervention shows disdain for voters’ corruption concerns</div>
+    <div class="article-keypoint">Trump의 Jensen Huang 복귀 개입, 개인 자산 $1,500만 증가 추정 — 크로니 자본주의 논란 가속</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/nov/29/trump-nvidia-corruption-concerns-jensen-huang" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 20:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">Vance, Trump와 플로리다 골프 라운딩 — Nvidia 관련 주요 주간 행보 앞두고</div>
+    <div class="article-title-en">Vance joins Trump for a rare round of golf in Florida, ahead of a week focused on Nvidia</div>
+    <div class="article-keypoint">Trump·Vance 골프 미팅 — 이번 주 Nvidia 관련 정치적 행보의 전주곡으로 해석</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/vance-joins-trump-for-a-rare-round-of-golf-in-florida-ahead-of-a-week-focused-on-nvidia" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 05:35 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">Microchip Technology, 데이터센터 전문 사업부 분사 및 별도 상장 추진</div>
+    <div class="article-title-en">Microchip Technology to Spin Off, List Data Center-Focused Unit</div>
+    <div class="article-keypoint">Microchip Technology, 데이터센터 사업부 분사·별도 상장 — AI 인프라 수요 선점 전략</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-11-29/microchip-technology-to-spin-off-list-data-center-focused-unit" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 07:01 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">Jensen Huang 복귀 사태, Trump 측근 자본주의가 미국을 위험에 빠뜨리는 방식 보여줘</div>
+    <div class="article-title-en">The Jensen Huang saga shows how Trump’s crony capitalism endangers America | Robert Reich</div>
+    <div class="article-keypoint">Jensen Huang 복귀 개입이 크로니 자본주의 상징으로 부상 — 국가안보와 주가 사이 딜레마</div>
+    <a class="article-link" href="https://www.theguardian.com/commentisfree/2026/nov/29/jensen-huang-trump-crony-capitalism" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 22:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">Fed·채권시장 — 금리 경로 불확실성과 주식시장 바닥 탐색</span>
+    <span class="theme-label-range">Article #12~#15</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">주식시장 바닥 형성 가능성 — 그러나 Fed가 여전히 최대 변수</div>
+    <div class="article-title-en">A stock-market bottom could be forming — but the Fed remains a wild card</div>
+    <div class="article-keypoint">Fed 긴축 사이클 중 주식 반등은 추가 저점 선행 경향 — 고용 지표가 핵심 변수</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/a-stock-market-bottom-could-be-forming-but-the-fed-remains-a-wild-card-d777b6b8?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 23:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">채권 트레이더들, 고용 지표에서 Fed 금리 인상 경로 힌트 모색</div>
+    <div class="article-title-en">Bond Traders Look to Jobs Data for Clues on Fed’s Rate-Hike Path</div>
+    <div class="article-keypoint">채권 트레이더, 고용 지표로 Fed 추가 인상 경로 탐색 — 금리 민감주 포지션 조정 주시</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-11-29/bond-traders-look-to-jobs-data-for-clues-on-fed-s-rate-hike-path" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 05:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">BOJ, 12월 금리 인상 가능성 높아 — 내년 2.25% 도달 전망, Maeda 발언</div>
+    <div class="article-title-en">BOJ likely to raise rates in December, may reach 2.25% next year, Maeda says</div>
+    <div class="article-keypoint">BOJ 12월 금리 인상 가능성 높음, 내년 2.25% 도달 전망 — 글로벌 긴축 동조화 압력</div>
+    <a class="article-link" href="https://www.investing.com/news/economy-news/boj-likely-to-raise-rates-in-december-may-reach-225-next-year-maeda-says-5054733" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 22:06 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">BlackRock Japan, 높은 JGB 금리가 글로벌 투자자 유입 견인 전망</div>
+    <div class="article-title-en">BlackRock Japan Upbeat on JGBs as Global Buyers Eye Lofty Yields</div>
+    <div class="article-keypoint">BlackRock Japan, JGB 금리 상승이 글로벌 투자자 유입 견인 전망 — 채권 수급 변화 주시</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-11-29/blackrock-japan-upbeat-on-jgbs-as-global-buyers-eye-lofty-yields" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 06:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">지정학 다층화 — 우크라이나 드론전 격화·중동 불안정·OPEC+ 동결</span>
+    <span class="theme-label-range">Article #16~#20</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">Zelensky, '매우 큰 타협안' 제시 — 러시아는 이틀 연속 1,000기 이상 우크라이나 드론 격추 주장</div>
+    <div class="article-title-en">Zelensky Offers His "Very Big Compromise"... As Russia Says It Downed Over 1,000 Ukrainian Drones Two Nights Running</div>
+    <div class="article-keypoint">러시아 이틀 연속 1,000기 이상 우크라이나 드론 격추 주장 — Zelensky 타협안 제시로 외교 긴장 고조</div>
+    <a class="article-link" href="https://www.zerohedge.com/geopolitical/zelensky-offers-his-very-big-compromise-russia-says-it-downed-over-1000-ukrainian" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 02:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">이란 최고지도자, 정보부 조직 전면 개편 명령</div>
+    <div class="article-title-en">Iran's supreme leader orders intelligence ministry overhaul</div>
+    <div class="article-keypoint">이란 최고지도자, 정보부 대대적 개편 명령 — 중동 불안정 가중 및 지역 리스크 프리미엄 확대</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/middle-east/irans-supreme-leader-orders-intelligence-ministry-overhaul" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 21:27 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">Netanyahu와 Eisenkot, 이스라엘 거국 연립정부 협상에서 '상당한 견해차' 보고</div>
+    <div class="article-title-en">Netanyahu and Eisenkot report 'substantial differences' in Israeli unity government talks</div>
+    <div class="article-keypoint">Netanyahu-Eisenkot 연립정부 협상 결렬 — 이스라엘 정치 불안 지속으로 중동 리스크 복합화</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/11/29/netanyahu-and-eisenkot-seek-to-bridge-differences-in-israeli-unity-government-talks_6791281_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 23:52 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">Eisenkot·Netanyahu, 연립정부 협상 주요 견해차로 중단</div>
+    <div class="article-title-en">Eisenkot, Netanyahu Halt Unity Government Deal on Major Gaps</div>
+    <div class="article-keypoint">Netanyahu-Eisenkot 연립정부 협상 중단 — 이스라엘 정치 불확실성 장기화 신호</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-11-29/eisenkot-and-netanyahu-hold-talks-as-coalition-deadline-nears" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 20:24 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">OPEC+, 이란 전쟁 리스크·쿼터 갈등 속 산유량 동결 유지 전망</div>
+    <div class="article-title-en">OPEC+ set to keep oil output unchanged as Iran war, capacity rifts persist</div>
+    <div class="article-keypoint">OPEC+, 이란 리스크·쿼터 갈등 속 산유량 동결 유지 전망 — 미국 점유율 확대로 가격 압박 지속</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/middle-east/opec-set-to-keep-oil-output-unchanged-as-iran-war-capacity-rifts-persist" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 00:02 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">AI 소프트웨어·플랫폼 가치 재점검 — Salesforce 실적과 Meta AI 생태계 압박</span>
+    <span class="theme-label-range">Article #21~#25</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">Salesforce 실적, AI 혼란 속 소프트웨어 섹터의 건전성 가늠자로 주목</div>
+    <div class="article-title-en">Salesforce earnings will give a status check on how software stocks are coping with AI turmoil</div>
+    <div class="article-keypoint">Salesforce 실적 발표 임박 — AI 혼란 속 소프트웨어 섹터 독자 가치 입증 여부 분기점</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/salesforce-earnings-will-give-a-status-check-on-how-software-stocks-are-coping-with-ai-turmoil-fcd62871?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 21:26 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">Google DeepMind 수장, 최근 AI 성능 도약은 자기개선 기술 덕분이라고 밝혀</div>
+    <div class="article-title-en">Google DeepMind chief says recent leap in AI capabilities is from self-improvement  </div>
+    <div class="article-keypoint">Google DeepMind, AI 도약이 자기개선 기술에서 비롯 — 프론티어 AI 경쟁 판도 재편 신호</div>
+    <a class="article-link" href="https://www.ft.com/content/f39caa56-dcac-4a01-83d2-64979e5709b1?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 14:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">나는 Muse 마피아에 합류했다: 그러나 Meta의 새 AI 어시스턴트는 사실상 보호비 요구 구조</div>
+    <div class="article-title-en">I’ve joined the Muse mafia: but Meta’s new AI assistant is basically a protection racket | Emily Bell</div>
+    <div class="article-keypoint">Meta AI 어시스턴트, AI발 문제 방어 명목 플랫폼 종속 강화 — 반독점 시선 집중</div>
+    <a class="article-link" href="https://www.theguardian.com/commentisfree/2026/nov/29/muse-mafia-meta-new-ai-assistant-protection-racket" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 22:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">Trump 지지 크립토 토큰 또 급락</div>
+    <div class="article-title-en">Trump-backed crypto token takes another dive</div>
+    <div class="article-keypoint">Trump 연계 WLFI 토큰 사상 최고가 대비 90% 이상 폭락 — 정치 연계 크립토 신뢰 붕괴</div>
+    <a class="article-link" href="https://techcrunch.com/2026/11/29/trump-backed-crypto-token-takes-another-dive/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 03:38 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">Bitcoin 가격 $59,000 선 부근 — 투자자 손실 속 바닥 논쟁</div>
+    <div class="article-title-en">Bitcoin price hovers near $59k as investor losses fuel bottom debate</div>
+    <div class="article-keypoint">Bitcoin $59,000 선 등락 — 투자자 손실 확대 속 바닥 형성 여부 논쟁 지속</div>
+    <a class="article-link" href="https://www.investing.com/news/cryptocurrency-news/bitcoin-price-hovers-near-59k-as-investor-losses-fuel-bottom-debate-5054491" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 21:12 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #26~#30</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">유령 도시: Mamdani 체제 뉴욕에 공실 점포 16,000개 넘어서</div>
+    <div class="article-title-en">Ghost Town: Mamdani's New York Now Has 16,000 Empty Storefronts</div>
+    <div class="article-keypoint">뉴욕시 공실 점포 16,047개·공실률 11.32% — 도심 소매 공동화 구조적 심화</div>
+    <a class="article-link" href="https://www.zerohedge.com/economics/ghost-town-mamdanis-new-york-now-has-16000-empty-storefronts" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 05:55 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#27</span>
+    <div class="article-title-kr">스페인 우파 정당, 과반 의석 확보 전망 — Trump는 사회당 Sánchez 패배를 '낭보'로 환영</div>
+    <div class="article-title-en">Spain’s rightwing parties set to win majority as Trump celebrates ‘great news’ of socialist Sánchez’s defeat – Europe live</div>
+    <div class="article-keypoint">스페인 총선 우파 과반 가능성 — Sánchez 8년 집권 종식, 유럽 정치 지형 변화</div>
+    <a class="article-link" href="https://www.theguardian.com/world/live/2026/nov/29/spain-snap-elections-pedro-sanchez-alberto-nunez-feijoo-santiago-abascal-vox-far-right-franco-latest-news-updates" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 07:26 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#28</span>
+    <div class="article-title-kr">AI 생성 제품 이미지 활용 '가짜 쇼핑몰' 등 온라인 쇼핑 사기 식별법</div>
+    <div class="article-title-en">How to spot online shopping scams like ‘bogus boutiques’ and AI-generated product images</div>
+    <div class="article-keypoint">AI 생성 가짜 쇼핑몰·제품 이미지 사기 확산 — 소비자 보호 규제 압력 상승</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/how-to-spot-bogus-boutiques-and-other-black-friday-shopping-scams-86cc182d?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 21:36 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#29</span>
+    <div class="article-title-kr">Thames Water 채권단, 영국 정부에 구제안의 일환으로 '황금주' 제공 제안</div>
+    <div class="article-title-en">Thames Water creditors to offer UK government ‘golden share’ in rescue proposal</div>
+    <div class="article-keypoint">Thames Water 채권단, 영국 정부에 '황금주' 구제안 제안 — 공공 부채 리스크 분산 시도</div>
+    <a class="article-link" href="https://www.theguardian.com/business/2026/nov/29/thames-water-creditors-offer-uk-government-golden-share-in-rescue-proposal" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/30 02:18 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#30</span>
+    <div class="article-title-kr">Merz, EU의 플러그인 하이브리드 CO2 강화 규제 유예 조치 환영</div>
+    <div class="article-title-en">Merz Welcomes EU Delay on Stricter CO2 Rules for Plug-In Hybrids</div>
+    <div class="article-keypoint">Merz, EU 플러그인 하이브리드 CO2 규제 유예 환영 — 유럽 완성차 업계 숨통 트임</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-11-29/merz-welcomes-eu-delay-on-stricter-co2-rules-for-plug-in-hybrids" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/11/29 20:06 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
