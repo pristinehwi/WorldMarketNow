@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-03 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/03 07:48 KST</div>
+    <div class="header-date">2026-12-03</div>
+    <div class="header-headline">Jensen Huang 상원 청문회 — Nvidia 칩 패권 정치화 정점</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">Jensen Huang 상원 증언 후 Nvidia 주가 방향성 및 중국 칩 수출통제 추가 입법 모멘텀 여부</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">Jensen Huang 상원 청문 — 법무장관 '선량한 기업' 발언 vs. 중국 침투 의혹의 충돌</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#6</span>
+    </div>
+    <div class="theme-summary">이번 사이클에서 처음으로 Nvidia CEO Jensen Huang이 미 상원에서 공개 증언하는 날이 도래했으며, Trump 법무장관 Todd Blanche가 사전에 'Nvidia는 불법 칩 판매로 조사받지 않는다'고 선제 방어에 나섰다. 한편 상무장관 Howard Lutnick은 12월 17일 비공개 청문회 증언에 합의하며 의회 압박이 행정부 전반으로 확대되는 양상이다. 중국 기술 대기업들이 2027년 칩 예산을 Huawei·DeepSeek 국내 공급망으로 전환하기 시작했다는 보도는 미국 수출통제의 역설적 효과를 부각시키며 Nvidia의 중장기 중국 매출 위협을 가시화한다. MATCH Act 등 추가 입법이 ASML 같은 동맹국 기업에도 타격을 줄 수 있다는 비판이 동시에 제기되어, 칩 수출통제 설계의 정교함이 시장의 핵심 관전 포인트로 부상했다. Huang은 GTC 행사에서 환호를 받은 직후 의회 그릴링에 임하는 이중 환경에 놓여 있으며, 증언 내용에 따라 AI 인프라 랠리의 지속 여부가 단기 분기점이 될 전망이다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">Salesforce 어닝 쇼크 — AI 성장 기대와 소프트웨어 수익화 현실의 괴리</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #7~#10</span>
+    </div>
+    <div class="theme-summary">Salesforce가 4분기 매출 가이던스를 시장 예상 대비 하향 제시하면서 주가가 13% 급락했고, 인수 모멘텀 소멸 이후 AI 전환의 실질 수익 기여가 아직 미약하다는 우려를 촉발했다. 이는 AI 소프트웨어 플랫폼 전반의 밸류에이션 프리미엄이 실적으로 정당화되는지에 대한 월가의 의구심을 증폭시키는 신호로 해석된다. 반면 Snowflake는 4분기 연속 제품 매출 성장 가속을 기록하며 주가가 급등, AI 워크로드 수혜 여부에 따라 클라우드 소프트웨어 종목 간 극심한 차별화가 진행 중임을 보여줬다. Goldman Sachs는 내년 경제 성장과 기업 이익에 여전히 긍정적 시각을 유지하며 주식이 '매력적'이라고 평가했으나, Salesforce 사례는 AI 디스럽션이 기존 SaaS 기업에 오히려 역풍이 될 수 있음을 시사한다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">Anthropic의 이중 뉴스 — Claude 암호화 해독 선언과 AWS 온프레미스 배포 확장</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #11~#15</span>
+    </div>
+    <div class="theme-summary">Anthropic이 자사 AI 모델이 고급 암호화를 해독했다고 발표해 사이버보안 업계에 충격을 줬으나, 전문가들은 즉각적 패닉보다는 맥락적 평가가 필요하다고 조언했다. 동시에 AWS가 Anthropic Claude를 고객 데이터센터 온프레미스 환경에 최초로 배포 가능하게 하는 AI Factories 인프라를 공개, 엔터프라이즈 AI 침투 경로가 클라우드에서 하이브리드로 확장되는 전환점이 마련됐다. OpenAI가 ChatGPT Plus에 Dots 에이전트를 출시하며 에이전틱 AI 경쟁이 가속화되는 가운데, Claude와 ChatGPT의 Mortal Kombat 토너먼트 비교 실험은 모델 역량 비교에 대한 대중적 관심을 반영한다. Anthropic이 한국 사용자의 폭탄 위협을 FBI에 신고해 경찰이 출동하는 사건도 발생, AI 플랫폼의 법적·안전 책임 범위가 현실적 과제로 부상하고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">ECB 2026년 정책 지형 — 수익률 곡선 재해석·디지털 유로 파일럿·거시건전성 강화</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #16~#19</span>
+    </div>
+    <div class="theme-summary">ECB 집행이사회 Philip Lane이 2026년 유로 수익률 곡선을 2019년과 비교 분석하는 강연을 통해, 디스인플레이션 환경에서 제로금리로 수렴했던 과거와 달리 현재 금리 구조의 구조적 변화를 조명했다. ECB 부총재 Boris Vujčić는 거시건전성 정책 콘퍼런스에서 SSM 도입 이후 유로존 은행의 안정성이 크게 개선됐음을 인정하면서도, 복잡성과 불확실성이 가중되는 환경에서 새로운 리스크 대응이 필요하다고 강조했다. ECB는 디지털 유로 진척 보고서를 통해 2027년 하반기 파일럿 착수 계획과 오픈 기술 표준 합의를 공개, 중앙은행 디지털화폐(CBDC) 발행 준비가 구체화 단계에 진입했음을 확인했다. Christine Lagarde 총재는 가계 금융 리터러시가 유럽 경제 미래의 핵심이라고 역설하며, 저축-투자 채널 활성화를 통한 성장 동력 확보를 강조했다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">AI 군사화·자율화 — Palantir NATO 실전 훈련과 Waymo 로보택시 청소년 개방</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #20~#23</span>
+    </div>
+    <div class="theme-summary">라트비아 Adazi 기지에서 Palantir AI 시스템이 NATO 전면 방어 시뮬레이션을 단독 조율하는 훈련이 실시되어, AI 기반 전쟁 수행 체계가 실험 단계를 넘어 동맹 군사 작전의 실질적 레이어로 편입되고 있음이 확인됐다. 이는 DRAM 등 고성능 메모리 수요와 엣지 AI 처리 수요를 동시에 자극하는 국방 AI 인프라 투자 확대의 신호이기도 하다. 한편 Waymo는 로보택시 서비스를 청소년층으로 확대해 총 8개 도시에서 운영하며 자율주행 상용화 속도를 높이고 있다. 중국은 3D 플랫폼을 활용한 핵발전소 건설 가속화를 추진 중이며, AI 수요 급증으로 인한 에너지 소비 증가에 대응하는 무탄소 전원 확충 경쟁이 글로벌 차원에서 본격화되고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #24~#30</span>
+    </div>
+    <div class="theme-summary">Amazon이 $130억 규모의 전환사채를 발행하며 빅테크의 $4,860억 주식 조달 행진에 합류, AI 인프라 투자 자금 조달이 사상 최대 수준을 경신 중이다. Ed Dowd는 AI 버블이 이미 붕괴했으며 12월 25bp 금리 인상이 거의 확실시된다고 주장해 Warsh 체제 Fed의 긴축 기조를 둘러싼 논쟁을 자극했다. 수학자들은 공정성 기준 중 하나인 선망 없는 배분이 항상 달성 불가능함을 반례로 증명했고, Warren Buffett은 사후 Berkshire 주가 상승 가능성을 사전에 예견했다는 사실이 재조명됐다. Trump 행정부는 항공교통 대규모 장애를 계약업체 L3Harris의 책임으로 돌렸으며, Northern Star는 Gold Fields의 인수 제안을 검토 중이다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">Jensen Huang 상원 청문 — 법무장관 '선량한 기업' 발언 vs. 중국 침투 의혹의 충돌</span>
+    <span class="theme-label-range">Article #1~#6</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">Trump 법무장관, 청문 전날 Nvidia를 '선량한 기업'으로 지칭 — Jensen Huang 공개 청문 생중계</div>
+    <div class="article-title-en">Trump’s attorney general calls Nvidia a ‘good corporate citizen’ before Jensen Huang’s public hearing – live</div>
+    <div class="article-keypoint">Trump 법무장관 'Nvidia 조사 없다' 선제 방어 — Jensen Huang 상원 청문 전날 긴장 완화 시도</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/live/2026/dec/02/jensen-huang-nvidia-china-donald-trump-chuck-schumer-epstein-files-us-politics-latest-updates" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 07:20 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">중국 빅테크, 2027년 칩 예산 국내로 전환 — DeepSeek이 Huawei 가능성을 증명</div>
+    <div class="article-title-en">China's Tech Giants Redirect 2027 Chip Budgets Home As DeepSeek Proves Huawei Can Pay The Bills</div>
+    <div class="article-keypoint">중국 빅테크, 2027년 칩 예산 Huawei·DeepSeek 국내로 전환 — 수출통제 역효과 현실화</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/chinas-tech-giants-redirect-2027-chip-budgets-home-deepseek-proves-huawei-can-pay-bills" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 01:45 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">Nvidia CEO Jensen Huang의 상원 공개 청문 — 무엇이 걸려 있나</div>
+    <div class="article-title-en">What’s at stake as Nvidia CEO Jensen Huang faces public Senate grilling on Thursday</div>
+    <div class="article-keypoint">Jensen Huang 상원 증언 — 칩 수출통제 추가 입법 모멘텀의 현실적 분기점</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/whats-at-stake-as-nvidia-ceo-jensen-huang-faces-public-senate-grilling-on-thursday-fa83a16e?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 05:33 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">Lutnick, Nvidia 관련 증언 계획 — Trump도 지지 표명</div>
+    <div class="article-title-en">Lutnick Plans to Testify on Nvidia as Trump Expresses His Support</div>
+    <div class="article-keypoint">Lutnick 12월 17일 비공개 청문 합의 — Nvidia 사태로 행정부 의회 압박 전방위 확산</div>
+    <a class="article-link" href="https://www.nytimes.com/2026/12/01/business/economy/lutnick-nvidia-testify.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 04:01 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">미국의 중국 대상 신규 칩 규제, 모두 현명한 조치는 아니다</div>
+    <div class="article-title-en">
+        Not all America’s new chip curbs on China are well-advised
+      </div>
+    <div class="article-keypoint">MATCH Act, ASML 등 동맹 기업 타격 우려 — 칩 수출통제 설계 정교성이 핵심 과제로 부상</div>
+    <a class="article-link" href="https://www.economist.com/business/2026/12/02/not-all-americas-new-chip-curbs-on-china-are-well-advised" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 05:09 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">'Jensen, 사랑해요': GTC에서 환호받은 Nvidia Huang, 직후 의회 청문 — 최고 법률 담당자는 조사 받아</div>
+    <div class="article-title-en">‘We love you, Jensen’: Nvidia’s Huang feted at GTC while top company lawyer gets probed</div>
+    <div class="article-keypoint">Jensen Huang, GTC 환호 직후 의회 청문 — Nvidia 대외 이미지와 정치 리스크의 간극 확대</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/we-love-you-jensen-nvidias-huang-feted-at-gtc-while-top-company-lawyer-gets-probed" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 07:30 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">Salesforce 어닝 쇼크 — AI 성장 기대와 소프트웨어 수익화 현실의 괴리</span>
+    <span class="theme-label-range">Article #7~#10</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">Salesforce 주가 급락 — 어닝 발표가 AI 성장 둔화 우려 자극</div>
+    <div class="article-title-en">Salesforce’s stock sinks as earnings stoke Wall Street’s fears about AI growth</div>
+    <div class="article-keypoint">Salesforce 4Q 가이던스 하향 — AI 전환 수익화 지연으로 주가 13% 급락</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/salesforces-stock-sinks-as-earnings-stoke-wall-streets-fears-about-ai-growth-a0e1d438?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 06:49 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">Snowflake 주가 급등 — 호조 매출 전망이 어닝 미스를 압도</div>
+    <div class="article-title-en">Snowflake’s stock pops as blowout sales forecast outweighs earnings miss</div>
+    <div class="article-keypoint">Snowflake 4분기 연속 제품 매출 가속 — AI 워크로드 수혜로 클라우드 종목 차별화 심화</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/snowflakes-stock-pops-as-blowout-sales-forecast-outweighs-earnings-miss-d5003983?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 06:53 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">Goldman의 Wilson-Elizondo, '지금 주식이 매력적' 발언</div>
+    <div class="article-title-en">Stocks Look Compelling Right Now, Goldman's Wilson-Elizondo Says</div>
+    <div class="article-keypoint">Goldman Sachs, 내년 성장·이익 낙관 — 주식 '매력적' 평가로 위험선호 심리 지지</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-02/stocks-look-compelling-goldman-s-wilson-elizondo-says-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 06:01 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">Salesforce, AI 디스럽션 우려 고조 속 약한 매출 전망에 13% 하락: Closing Bell</div>
+    <div class="article-title-en">Salesforce Slides 13% on Weak Revenue Outlook as AI Disruption Fears Grow | Closing Bell</div>
+    <div class="article-keypoint">Salesforce 주가 13% 급락 — AI 디스럽션이 SaaS 기존 플레이어에 역풍임을 시장이 인식</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-02/salesforce-slides-on-weak-outlook-closing-bell-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 06:28 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">Anthropic의 이중 뉴스 — Claude 암호화 해독 선언과 AWS 온프레미스 배포 확장</span>
+    <span class="theme-label-range">Article #11~#15</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">AWS, Anthropic Claude를 최초로 온프레미스 환경에 제공</div>
+    <div class="article-title-en">AWS is making Anthropic Claude available on-premises for the first time</div>
+    <div class="article-keypoint">AWS, Claude 온프레미스 첫 배포 — 엔터프라이즈 AI 하이브리드 침투 경로 개척</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/02 23:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">OpenAI, ChatGPT Plus에 Dots 에이전트 출시</div>
+    <div class="article-title-en">OpenAI rolls out Dots agent to ChatGPT Plus</div>
+    <div class="article-keypoint">OpenAI, ChatGPT Plus에 Dots 에이전트 출시 — 에이전틱 AI 상용화 경쟁 가속</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/02 23:35 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">Mortal Kombat II 대결: Claude가 ChatGPT를 6대 0으로 완파</div>
+    <div class="article-title-en">FINISH HIM: Claude And ChatGPT Fought In Mortal Kombat II, And It Was A Massacre</div>
+    <div class="article-keypoint">Claude vs ChatGPT Mortal Kombat 6:0 — AI 모델 역량 비교 관심 급증, 벤치마크 경쟁 과열</div>
+    <a class="article-link" href="https://www.zerohedge.com/ai/finish-him-claude-and-chatgpt-fought-mortal-kombat-ii-and-it-was-massacre" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 04:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">Anthropic, 한국 사용자의 본사 폭탄 위협을 FBI에 신고 — 경찰이 그의 집에 들이닥쳐</div>
+    <div class="article-title-en">Anthropic Narc'd To The FBI After A Korean User Threatened To Bomb HQ - And Police Showed Up At His Door</div>
+    <div class="article-keypoint">Anthropic, 한국 사용자 폭탄 위협 FBI 신고 — AI 플랫폼의 법적·안전 책임 범위 현실화</div>
+    <a class="article-link" href="https://www.zerohedge.com/ai/anthropic-narcd-fbi-after-korean-user-threatened-bomb-hq-and-police-showed-his-door" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 07:40 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">Anthropic, AI가 암호화를 해독했다고 발표 — 패닉하지 말아야 할 이유</div>
+    <div class="article-title-en">Anthropic announced its AI had cracked encryption. Here’s why not to panic</div>
+    <div class="article-keypoint">Anthropic, AI가 고급 암호화 해독 선언 — 사이버보안 위협 현실화 vs. 과장 논쟁</div>
+    <a class="article-link" href="https://www.theguardian.com/technology/2026/dec/02/anthropic-encryption-ai" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 00:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">ECB 2026년 정책 지형 — 수익률 곡선 재해석·디지털 유로 파일럿·거시건전성 강화</span>
+    <span class="theme-label-range">Article #16~#19</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">Boris Vujčić: 불확실한 세계에서의 효과적인 거시건전성 정책</div>
+    <div class="article-title-en"> Boris Vujčić: Effective macroprudential policy in an uncertain world</div>
+    <div class="article-keypoint">ECB 거시건전성 콘퍼런스 — SSM 10년 성과 인정, 복합 리스크 대응 강화 필요성 부각</div>
+    <a class="article-link" href="https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_2~0eb24b6429.en.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 02:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">Philip R. Lane: 유로 수익률 곡선 — 2026년 vs. 2019년</div>
+    <div class="article-title-en"> Philip R. Lane: The euro yield curve: 2026 versus 2019</div>
+    <div class="article-keypoint">ECB Lane, 2026 vs 2019 유로 수익률 곡선 비교 — 금리 구조적 전환의 정책 함의 조명</div>
+    <a class="article-link" href="https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202_1~29936d0754.en.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 00:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">ECB, 디지털 유로 새 진척 보고서 발표</div>
+    <div class="article-title-en"> ECB publishes new digital euro progress report </div>
+    <div class="article-keypoint">ECB 디지털 유로 2027년 하반기 파일럿 — CBDC 발행 준비 구체화로 유럽 결제 지형 변화 예고</div>
+    <a class="article-link" href="https://www.ecb.europa.eu//press/pr/date/2026/html/ecb.pr261202~8d3afd2a05.en.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/02 18:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">Christine Lagarde: 금융 리터러시가 유럽의 미래에 중요한 이유</div>
+    <div class="article-title-en"> Christine Lagarde: Why financial literacy matters for Europe’s future</div>
+    <div class="article-keypoint">Lagarde, 가계 금융 리터러시가 유럽 성장 핵심 — 저축-투자 채널 활성화 정책 의지 재확인</div>
+    <a class="article-link" href="https://www.ecb.europa.eu//press/key/date/2026/html/ecb.sp261202~325cf9f695.en.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/02 17:40 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">AI 군사화·자율화 — Palantir NATO 실전 훈련과 Waymo 로보택시 청소년 개방</span>
+    <span class="theme-label-range">Article #20~#23</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">NATO 동맹국, Palantir AI 기반 전투 체계로 급격히 전환</div>
+    <div class="article-title-en">NATO allies undergo dramatic shift toward AI-powered warfare with Palantir</div>
+    <div class="article-keypoint">Palantir AI가 NATO 라트비아 방어 시뮬레이션 단독 조율 — 군사 AI 실전 배치 가속화</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/02/nato-allies-undergo-dramatic-shift-toward-ai-powered-warfare-with-palantir_6793871_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 04:32 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">칩 랠리 소화 속 아시아 증시 소폭 상승 전망: 시장 동향</div>
+    <div class="article-title-en">Asian Stocks Set for Gains as Chip Rally Pauses: Markets Wrap</div>
+    <div class="article-keypoint">칩 랠리 소화 후 아시아 증시 소폭 상승 전환 — 반도체→여타 섹터 로테이션 진행</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-02/-stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 07:03 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">새로운 3D 플랫폼, 중국의 빠른 원전 건설 파이프라인을 더 가속화할 수 있어</div>
+    <div class="article-title-en">New 3D Platform Could Make China's Fast Nuclear Pipeline Even Faster</div>
+    <div class="article-keypoint">중국 3D 플랫폼으로 핵발전 건설 가속 — AI 전력 수요 급증 대응, 무탄소 전원 경쟁 본격화</div>
+    <a class="article-link" href="https://oilprice.com/Alternative-Energy/Nuclear-Power/New-3D-Platform-Could-Make-Chinas-Fast-Nuclear-Pipeline-Even-Faster.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 07:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">Waymo, 6개 추가 도시에서 청소년 대상 로보택시 서비스 개방</div>
+    <div class="article-title-en">Waymo is opening its robotaxi services to teens in six more cities</div>
+    <div class="article-keypoint">Waymo, 로보택시 청소년 개방 8개 도시로 확대 — 자율주행 상용화 속도 가속화</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/02/waymo-is-opening-its-robotaxi-services-to-teens-in-six-more-cities/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 06:41 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #24~#30</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">반례 증명으로 수학자들이 밝혀낸 '불공평한 세계'의 실체</div>
+    <div class="article-title-en">With a Counterexample, Mathematicians Show That It’s an Unfair World</div>
+    <div class="article-keypoint">수학적 반례 — 공정 배분 불가능성 증명, AI 알고리즘 공정성 논쟁에 이론적 근거 추가</div>
+    <a class="article-link" href="https://www.quantamagazine.org/with-a-counterexample-mathematicians-show-that-its-an-unfair-world-20261202/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/02 23:55 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">Ed Dowd: AI 버블은 이미 붕괴했고, Warsh의 Fed는 오히려 반길 수도 있다</div>
+    <div class="article-title-en">Ed Dowd: The AI Bubble Has Already Burst, And Warsh's Fed May Be Happy About It</div>
+    <div class="article-keypoint">Ed Dowd, AI 버블 붕괴 선언 — 12월 25bp 인상 거의 확실, Warsh Fed 긴축 경로 주목</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/ed-dowd-ai-bubble-has-already-burst-and-warshs-fed-may-be-happy-about-it" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 02:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">Warren Buffett이 자신의 사후 Berkshire 주가가 오를 것이라 생각한 이유</div>
+    <div class="article-title-en">Why Warren Buffett thought Berkshire Hathaway’s stock would rise when he died</div>
+    <div class="article-keypoint">Buffett 사후 Berkshire 주가 상승 예견 — 분사 기대감이 콜옵션 역할, 후계 구도 재조명</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/berkshire-hathaways-stock-falls-why-buffett-thought-it-would-actually-rise-after-his-passing-567864cf?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 05:27 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#27</span>
+    <div class="article-title-kr">Amazon 딜, 빅테크의 $4,860억 주식 조달 행진에 합류</div>
+    <div class="article-title-en">Amazon Deal Adds to Big Tech’s $486 Billion Equity Raising Spree</div>
+    <div class="article-keypoint">Amazon $130억 전환사채 — 빅테크 AI 인프라 조달 사상 최대 $4,860억 경신</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-02/amazon-deal-adds-to-big-tech-s-486-billion-equity-raising-spree" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 05:59 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#28</span>
+    <div class="article-title-kr">Northern Star, Gold Fields의 신규 인수 제안 검토 중</div>
+    <div class="article-title-en">Northern Star Assessing New Takeover Bid From Gold Fields</div>
+    <div class="article-keypoint">Gold Fields, Northern Star 인수 제안 재검토 — 금 M&A 사이클 재점화 신호</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-02/northern-star-says-hasn-t-formed-view-on-latest-gold-fields-bid" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 06:58 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#29</span>
+    <div class="article-title-kr">Warren Buffett은 부유층 증세를 원했다 — '그는 논의를 바꿨지만 세법은 바꾸지 못했다'</div>
+    <div class="article-title-en">Warren Buffett wanted the richest Americans to pay more in taxes. ‘He changed the conversation, but he didn’t change the tax code.’</div>
+    <div class="article-keypoint">Buffett의 부자 증세 주장 — 정책 반영 미완, 세제 개혁 논의 재점화 맥락에서 재조명</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/warren-buffett-wanted-the-richest-americans-to-pay-more-in-taxes-he-changed-the-conversation-but-he-didnt-change-the-tax-code-2315447e?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 07:21 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#30</span>
+    <div class="article-title-kr">Trump 행정부, 대규모 항공교통 장애 책임을 계약업체 L3Harris에 돌려</div>
+    <div class="article-title-en">Trump administration blames contractor L3Harris for huge air traffic outage</div>
+    <div class="article-keypoint">Trump, 항공 대란 책임 L3Harris에 전가 — 방산·인프라 계약업체 리스크 부각</div>
+    <a class="article-link" href="https://www.ft.com/content/b3160ce2-0bed-44ce-b866-301d86f12a87?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/03 07:19 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
