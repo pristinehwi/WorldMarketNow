@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-05 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/05 07:48 KST</div>
+    <div class="header-date">2026-12-05</div>
+    <div class="header-headline">Nvidia 10-Q 지연·내부통제 결함 — 주가 8% 급락</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">Nvidia 10-Q 제출 시점 및 내부통제 결함 범위 확인 — AI 인프라 랠리 지속 여부 분기점</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">Nvidia 지배구조 삼중 위기 — 10-Q 지연·칩 밀수 청문·OpenAI 성장 둔화의 복합 충격</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#9</span>
+    </div>
+    <div class="theme-summary">오늘 새롭게 부각된 것은 Nvidia가 SEC 분기보고서(10-Q) 제출을 '내부통제 중대 결함(material weaknesses)'을 이유로 연기하면서 주가가 8% 추가 하락했다는 점이다. Jensen Huang CEO는 상원 청문회에서 Nvidia 칩이 중국으로 밀수된 사실을 인정하며 '더 신중했어야 했다'고 시인했고, 이는 오히려 스캔들을 확대시켜 초당적 의회 압박이 거세지고 있다. Trump는 Huang의 행동에 '범죄적 요소는 없다'며 방어했으나, 상원의 분노를 잠재우지는 못했다. 여기에 WSJ 보도로 OpenAI가 핵심 재무 지표에서 내부 목표치를 달성하지 못했다는 사실이 알려지며 AI 수익화 기대 전반이 흔들렸고, Oracle 등 AI 연관 주식도 동반 하락했다. AI 인프라 투자 사이클의 수요 근거가 되어온 OpenAI 성장 스토리에 균열이 생기면서 Nvidia 밸류에이션 프리미엄 전반이 재점검 국면에 진입했다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">AI 사이버 취약성과 거버넌스 균열 — Anthropic·OpenAI 중국 해킹 노출과 독립 평가 제한</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #10~#13</span>
+    </div>
+    <div class="theme-summary">Anthropic과 OpenAI 시스템이 모델 가중치 등 핵심 연구자산을 겨냥한 중국 국가 해킹에 취약하다는 감사 결과가 공개되며 AI 플랫폼 신뢰도 문제가 전면 부각됐다. 양사 모두 정교한 사이버 공격에 대한 충분한 방어 체계를 갖추지 못한 것으로 평가됐고, 이는 AI 모델 지식재산권 보호와 국가안보 리스크를 동시에 제기한다. 한편 OpenAI는 독립 외부 평가자들의 접근을 제한하고 있다는 내부 고발이 나왔으며, 이는 AI 안전성 거버넌스 투명성 논란으로 이어지고 있다. Anthropic은 Nasdaq 100 편입을 앞두고 주가가 급등하는 아이러니한 흐름을 보였는데, 보안 취약성 보도와 지수 편입 호재가 동시에 작용한 결과다. Bitcoin은 AI가 암호화를 해독할 수 있다는 공포에 $50,000 아래로 급락하며, AI 사이버 역량 논쟁이 크립토 시장까지 전이되는 양상을 보였다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">Fed·통화정책 — Warsh-Trump 소통 공개와 First Bancorp 인수 승인의 정책 신호</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #14~#17</span>
+    </div>
+    <div class="theme-summary">Trump가 Kevin Warsh로부터 FOMC 회의 전에 전화를 받았다고 공개 발언하며, Fed 독립성 경계에 관한 시장의 민감도가 다시 높아졌다. 별도로 Trump는 Fed 의장이 경제 호조를 치하하는 전화를 먼저 걸어왔다고 주장했는데, 이는 Fed가 금리 인상을 예고한 시점과 맞물려 대통령의 금리 인하 압박과의 긴장을 부각시킨다. 한편 Fed는 First Bancorp의 은행 인수 신청을 승인해 금융규제 측면의 일상적 집행이 계속되고 있음을 보여줬다. 국채 금리는 고용 지표 부진에도 하락세를 나타냈으며, 시장은 주식 매도 자체가 Fed의 긴축 역할 일부를 대신한다는 논리로 이를 해석하고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">AI·반도체 공급망 재편 — TSMC 애리조나 $100B 증설과 Cognition $3B 조달</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #18~#19</span>
+    </div>
+    <div class="theme-summary">TSMC가 애리조나 반도체 공장에 추가로 $100억 달러를 투입한다고 발표하며 AI 칩 수요에 대한 중장기 공급 확장 의지를 재확인했다. 이는 Nvidia 수출 규제 불확실성과 맞물려 미국 내 반도체 생산 능력 확보 경쟁이 가속화되고 있음을 시사한다. AI 에이전트 스타트업 Cognition은 $30억 달러 규모의 자금 조달에 성공하며 '지능의 거대 시장'을 표방했고, OpenAI 성장 둔화 보도와 대조적으로 민간 AI 투자 열기는 여전히 이어지고 있다. 이처럼 AI 인프라·소프트웨어 레이어의 자본 흐름은 단기 주가 조정과 무관하게 구조적 확장 국면을 유지하고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">지정학·에너지·핵 리스크 — 러시아 핵연구소 화재·OECD 경고·이란 긴장</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #20~#23</span>
+    </div>
+    <div class="theme-summary">러시아 니즈니노브고로드의 핵연구센터에서 화재로 5명이 사망하는 사고가 발생했고, 당국은 환경·공중보건 위험은 없다고 밝혔으나 핵 시설 안전성에 대한 주목도가 높아졌다. OECD는 AI 발 주식시장 급락 가능성과 중동 전쟁 확대로 인한 에너지 가격 충격이 글로벌 성장의 복합 위협 요인이라고 경고했다. 캐나다 실업률이 급락하며 중앙은행의 금리 인상이 거의 확실시되고 있어, 선진국 전반의 긴축 사이클 연장 가능성을 뒷받침한다. 이란 관련 지정학 리스크가 에너지·핵·AI 사이버 등 여러 채널을 통해 시장에 동시 작용하는 복합 리스크 환경이 지속되고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #24~#30</span>
+    </div>
+    <div class="theme-summary">이번 분류에서 주요 금융·기술·지정학 테마와 직접 연결되지 않는 기사들을 묶었다. SEC는 Freedom Holding Corp. CEO인 카자흐스탄 억만장자 체스 연맹 수장에 대해 사기 혐의를 제기했으며 주가가 25% 급락했다. Warren Buffett 관련 기사 두 건은 그의 투자 철학과 도덕적 자본가로서의 유산을 조명한다. 기타 항목에는 집단학살 방지 AI 활용, 가자 갤러리 면책조항 논란, 이란 정보 협조 형사 사건, Goldman Sachs 임원의 Atmos Energy 이사회 합류가 포함된다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">Nvidia 지배구조 삼중 위기 — 10-Q 지연·칩 밀수 청문·OpenAI 성장 둔화의 복합 충격</span>
+    <span class="theme-label-range">Article #1~#9</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">OpenAI 재무 우려로 Nvidia·Oracle 등 AI 주식 하락</div>
+    <div class="article-title-en">Nvidia, Oracle and other AI stocks fall as new questions emerge about OpenAI’s finances</div>
+    <div class="article-keypoint">OpenAI 재무 목표 미달 보도 — AI 수익화 기대에 균열, Nvidia·Oracle 동반 하락</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/nvidia-oracle-and-other-ai-stocks-fall-as-new-questions-emerge-about-openais-finances-b83d696a?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">Nvidia 주가 추가 하락 — '내부통제 중대 결함'으로 10-Q 제출 지연</div>
+    <div class="article-title-en">Nvidia’s stock falls further as 10-Q filing is delayed due to ‘material weaknesses’ in its protocols</div>
+    <div class="article-keypoint">Nvidia 10-Q 지연·내부통제 중대 결함 시인 — 지배구조 위기 본격화</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/nvidias-stock-slides-as-report-says-the-company-may-miss-its-10-q-filing-deadline-2075860f?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 07:28 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">상원 청문회가 힘들었다면, Huang과 Nvidia에 더 큰 고통이 기다린다</div>
+    <div class="article-title-en">If Huang thought Senate grilling was bad, more pain is on way for him and Nvidia</div>
+    <div class="article-keypoint">Nvidia 의회 압박 확대 — 초당적 분노로 추가 입법 조치 가능성 고조</div>
+    <a class="article-link" href="https://www.theguardian.com/technology/2026/dec/04/jensen-huang-nvidia-senate-hearing-whats-next" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 07:13 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">Nvidia, OpenAI 우려와 10-Q 지연 겹치며 불안 심화로 하락</div>
+    <div class="article-title-en">Nvidia Slides After OpenAI Fears, Slow 10-Q Add to Anxiety</div>
+    <div class="article-keypoint">OpenAI 성장 둔화 + 10-Q 지연 겹치며 Nvidia 밸류에이션 프리미엄 재점검</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-04/nvidia-slides-after-openai-fears-slow-10-q-weigh-on-investors" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 01:10 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">Nvidia, 내부통제 결함 이유로 SEC 보고서 제출 지연</div>
+    <div class="article-title-en">Nvidia Delays SEC Report, Cites Weaknesses in Internal Controls</div>
+    <div class="article-keypoint">Nvidia SEC 보고서 지연·내부통제 결함 — 기관 투자자 신뢰 훼손 직접 위험</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-04/nvidia-to-delay-sec-report-in-wake-of-jensen-huang-scandal" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:54 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">AI 투자 불안 심화 속 Nvidia 하락으로 미국 증시 급락</div>
+    <div class="article-title-en">US Stocks Tumble as AI-Trade Jitters Intensify, Nvidia Slides</div>
+    <div class="article-keypoint">AI 무역 불확실성에 기술 대형주 동반 하락 — 인프라 투자 사이클 재점검 압력</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-04/futures-slip-on-openai-revenue-worries-looming-us-jobs-report" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 21:26 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">'더 신중했어야 했다' — 미 상원 청문회에서 Jensen Huang, Nvidia 칩 중국 밀수 인정</div>
+    <div class="article-title-en">'I should have been more careful': Grilled by US senators, Jensen Huang admits Nvidia chips were smuggled to China</div>
+    <div class="article-keypoint">Huang, 칩 밀수 공개 인정 — 국가안보 위기로 번질 경우 수출통제 강화 압박 가속</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/04/i-should-have-been-more-careful-grilled-by-us-senators-jensen-huang-admits-nvidia-chips-were-smuggled-to-china_6794944_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 18:49 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">Jensen Huang의 증언이 Nvidia의 위기를 더욱 키웠다</div>
+    <div class="article-title-en">Jensen Huang’s testimony has made Nvidia’s mess a lot bigger</div>
+    <div class="article-keypoint">청문회 역효과 — Huang 증언이 오히려 Nvidia 스캔들 확대, 주가 추가 하방 압력</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/04/jensen-huangs-testimony-has-made-nvidias-mess-a-lot-bigger/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 03:52 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">Trump, Nvidia CEO Jensen Huang의 행동에 '범죄적 요소 없다' 발언</div>
+    <div class="article-title-en">Trump says he ‘saw nothing criminal’ in Nvidia boss Jensen Huang’s actions</div>
+    <div class="article-keypoint">Trump의 Huang 옹호 — 사법 리스크 완충 가능성, 그러나 의회 압박 차단엔 한계</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/trump-says-saw-nothing-criminal-in-nvidia-boss-jensen-huangs-actions" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 23:55 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">AI 사이버 취약성과 거버넌스 균열 — Anthropic·OpenAI 중국 해킹 노출과 독립 평가 제한</span>
+    <span class="theme-label-range">Article #10~#13</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">Anthropic·OpenAI 시스템, 중국 국가 해커에 취약한 것으로 드러나</div>
+    <div class="article-title-en">Anthropic and OpenAI systems vulnerable to Chinese state hackers</div>
+    <div class="article-keypoint">Anthropic·OpenAI, 중국 국가 해킹에 모델 가중치 노출 — AI 안보 리스크 가시화</div>
+    <a class="article-link" href="https://www.ft.com/content/a44619d4-8c3f-4443-8c36-592be4814df3?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:53 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">Nvidia, OpenAI 우려로 8% 하락 — Anthropic은 Nasdaq 100 편입 앞두고 급등 | 클로징 벨</div>
+    <div class="article-title-en">Nvidia Slides 8% on Filing Concerns as Anthropic Surges Ahead of Nasdaq 100 Debut | Closing Bell</div>
+    <div class="article-keypoint">Nvidia 8% 하락·Anthropic Nasdaq 100 편입 — AI 생태계 내 주도권 이동 가속</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-04/nvidia-slides-as-anthropic-surges-closing-bell-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:21 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">OpenAI, 독립 외부 평가자 접근 제한 — Apollo Research 임원 비판</div>
+    <div class="article-title-en">OpenAI is restricting its independent evaluators, Apollo Research exec says</div>
+    <div class="article-keypoint">OpenAI, 외부 독립 평가자 접근 제한 — AI 안전성 거버넌스 투명성 후퇴 우려</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/04/openai-is-restricting-its-independent-evaluators-apollo-research-exec-says/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:02 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">Bitcoin, AI의 보안 해독 공포에 $50,000 아래로 급락</div>
+    <div class="article-title-en">Bitcoin plunges below $50,000 on fears AI could crack its security </div>
+    <div class="article-keypoint">Bitcoin $50,000 붕괴 — AI 암호화 해독 공포가 크립토 시장으로 전이</div>
+    <a class="article-link" href="https://www.ft.com/content/3e510b20-6ac5-4051-878b-f6c85515e5ac?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:38 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">Fed·통화정책 — Warsh-Trump 소통 공개와 First Bancorp 인수 승인의 정책 신호</span>
+    <span class="theme-label-range">Article #14~#17</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">Fed, First Bancorp 인수 신청 승인 발표</div>
+    <div class="article-title-en">Federal Reserve Board announces approval of application by First Bancorp</div>
+    <div class="article-keypoint">Fed, First Bancorp 인수 승인 — 금융규제 집행 정상화 신호</div>
+    <a class="article-link" href="https://www.federalreserve.gov/newsevents/pressreleases/orders20261204a.htm" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">국채 금리 금요일 하락세, 그러나 고용 지표 부진 탓은 아니다</div>
+    <div class="article-title-en">Treasury yields are falling Friday, but don’t blame the ugly jobs report</div>
+    <div class="article-keypoint">국채 금리 하락, 주식 매도가 Fed 긴축 역할 대체 — 금리 경로 불확실성 지속</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/treasury-yields-are-falling-friday-but-dont-blame-the-ugly-jobs-report-c0a06f11?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:07 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">Trump, FOMC 회의 앞두고 Warsh에게 전화 받았다고 밝혀</div>
+    <div class="article-title-en">Trump says he received phone call from Warsh ahead of Fed meeting</div>
+    <div class="article-keypoint">Trump, Warsh와 FOMC 전 통화 공개 — Fed 독립성 경계 재점화</div>
+    <a class="article-link" href="https://www.cnbc.com/2026/12/03/trump-says-he-received-phone-call-from-warsh-ahead-of-fed-meeting.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 22:25 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">Trump, Fed 의장이 먼저 전화해 경제 호조 칭찬했다고 주장</div>
+    <div class="article-title-en">Trump Said Fed Chairman Called Him to Laud Strong Economy</div>
+    <div class="article-keypoint">Trump, Fed 의장 통화 주장 — 금리 압박 vs. 인상 예고 긴장 구도 재부각</div>
+    <a class="article-link" href="https://www.nytimes.com/2026/12/03/business/economy/president-trump-federal-reserve.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 13:52 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">AI·반도체 공급망 재편 — TSMC 애리조나 $100B 증설과 Cognition $3B 조달</span>
+    <span class="theme-label-range">Article #18~#19</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">TSMC, 칩 수요 급증에 애리조나 공장 $1,000억 추가 투자</div>
+    <div class="article-title-en">TSMC adds $100B to Arizona factory because everyone is thirsty for chips</div>
+    <div class="article-keypoint">TSMC 애리조나 추가 $100B 투자 — 미국 내 AI 칩 공급망 자립 가속</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/04/tsmc-adds-100b-to-arizona-factory-because-everyone-is-thirsty-for-chips/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 07:07 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">Cognition, $30억 자금 조달 — '지능의 거대 시장' 반영</div>
+    <div class="article-title-en">Cognition’s $3 Billion Fundraising Reflects ‘Massive Market for Intelligence’</div>
+    <div class="article-keypoint">Cognition $30억 조달 — OpenAI 둔화 속 AI 에이전트 민간 투자 열기 유지</div>
+    <a class="article-link" href="https://www.wsj.com/cio-journal/cognitions-3-billion-fundraising-reflects-massive-market-for-intelligence-d74e8409?mod=rss_Technology" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 00:02 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">지정학·에너지·핵 리스크 — 러시아 핵연구소 화재·OECD 경고·이란 긴장</span>
+    <span class="theme-label-range">Article #20~#23</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">실업률 하락 후 캐나다 금리 인상 거의 확실시</div>
+    <div class="article-title-en">Canada Rate Hike Near Certain After Unemployment Rate Drops</div>
+    <div class="article-keypoint">캐나다 실업률 급락 — 중앙은행 금리 인상 거의 확실시, 긴축 사이클 연장</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-04/canada-employment-up-23-900-in-november-jobless-rate-falls" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 22:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">실업률 하락이 채용 감소와 공존하는 이유</div>
+    <div class="article-title-en">How a Falling Unemployment Rate Squares With a Drop in Hiring</div>
+    <div class="article-keypoint">미국 고용 구조 변화 — 실업률 하락과 채용 감소의 역설, 노동시장 복잡성 심화</div>
+    <a class="article-link" href="https://www.nytimes.com/2026/12/04/business/economy/jobs-economy-labor-market-size.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 01:22 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">러시아 핵연구센터 화재로 5명 사망</div>
+    <div class="article-title-en">Five killed in fire at Russian nuclear research centre</div>
+    <div class="article-keypoint">러시아 핵연구소 화재 5명 사망 — 핵시설 안전성 우려, 지정학 리스크 프리미엄 소폭 상승</div>
+    <a class="article-link" href="https://www.theguardian.com/world/2026/dec/04/russian-nuclear-research-centre-serious-incident" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 01:07 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">세계 경제, AI발 시장 붕괴와 중동 전쟁 여파 위협 직면 — OECD 경고</div>
+    <div class="article-title-en">World’s economy faces threat of AI-driven market crash and fallout from Middle East war, OECD warns</div>
+    <div class="article-keypoint">OECD, AI발 시장 급락·중동 에너지 충격 경고 — 복합 꼬리 리스크 현실화 가능성</div>
+    <a class="article-link" href="https://www.theguardian.com/business/2026/dec/04/world-economy-ai-stock-market-middle-east-oecd" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 19:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #24~#30</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">집단학살 방지에 새로운 무기 등장 — AI의 역할</div>
+    <div class="article-title-en">The Fight Against Genocide Gets a New Weapon</div>
+    <div class="article-keypoint">AI의 집단학살 방지 활용 — ICJ 판결 맞물려 기술의 인권 적용 범위 확장</div>
+    <a class="article-link" href="https://www.project-syndicate.org/commentary/icj-finding-that-myanmar-committed-genocide-could-change-state-behavior-by-aarif-abraham-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 01:33 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">카자흐 억만장자·체스 연맹 수장 SEC 사기 혐의 기소 — Nasdaq 상장 주가 25% 급락</div>
+    <div class="article-title-en">Kazakh billionaire and chess chief hit with SEC fraud charges. His company’s Nasdaq-listed stock is plunging.</div>
+    <div class="article-keypoint">Freedom Holding CEO SEC 사기 기소 — 주가 25% 급락, 신흥시장 금융 신뢰 타격</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/kazakh-billionaire-and-chess-chief-hit-with-sec-fraud-charges-his-companys-nasdaq-listed-stock-is-plunging-2b8c2589?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 06:41 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">갤러리의 가자 면책조항 '터무니없고 불필요하다' — Nan Goldin 비판</div>
+    <div class="article-title-en">Gallery’s Gaza disclaimer ‘outrageous and unnecessary’, says Nan Goldin</div>
+    <div class="article-keypoint">가자 갤러리 면책조항 논란 — 예술·정치 경계 충돌, 직접 시장 임팩트 제한적</div>
+    <a class="article-link" href="https://www.theguardian.com/artanddesign/2026/dec/04/disclaimer-about-gaza-film-hayward-gallery-nan-goldin-southbank-centre" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 02:11 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#27</span>
+    <div class="article-title-kr">Warren Buffett이 발견한 부를 키우는 '마법의 콩 3가지'</div>
+    <div class="article-title-en">Warren Buffett found 3 ‘magic beans’ to grow your wealth. I find them invaluable.</div>
+    <div class="article-keypoint">Buffett의 '마법의 콩 3가지' — 장기 복리 투자 원칙 재조명</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/i-found-three-magic-beans-to-grow-my-finances-warren-buffett-would-approve-1b53e22f?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 07:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#28</span>
+    <div class="article-title-kr">Atmos Energy, Goldman Sachs 출신 베테랑을 이사회에 영입</div>
+    <div class="article-title-en">Atmos Energy adds Goldman Sachs veteran to its board</div>
+    <div class="article-keypoint">Goldman 출신 임원 Atmos Energy 이사회 합류 — 에너지 섹터 금융 네트워크 강화</div>
+    <a class="article-link" href="https://www.investing.com/news/company-news/atmos-energy-adds-goldman-sachs-veteran-to-its-board-93CH-5068220" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 22:28 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#29</span>
+    <div class="article-title-kr">영국-이란 이중국적자, 이란 정보기관 협조 혐의 무죄 주장</div>
+    <div class="article-title-en">British-Iranian national pleads not guilty to assisting Iranian intelligence</div>
+    <div class="article-keypoint">영국-이란 이중국적자 이란 정보 협조 무죄 주장 — 대이란 제재·첩보 긴장 지속</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/british-iranian-national-pleads-not-guilty-to-assisting-iranian-intelligence" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 23:39 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#30</span>
+    <div class="article-title-kr">Warren Buffett을 오늘날 억만장자들과 구별한 것은? 그에게는 수치심이 있었다</div>
+    <div class="article-title-en">What separated Warren Buffett from today’s billionaires? He had a sense of shame | Moira Donegan</div>
+    <div class="article-keypoint">Buffett의 '수치심' — 현세대 억만장자와의 도덕적 대비, 사회적 자본 논쟁</div>
+    <a class="article-link" href="https://www.theguardian.com/commentisfree/2026/dec/04/warren-buffett-abortion-taxes" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/04 20:00 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
