@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-06 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/06 07:48 KST</div>
+    <div class="header-date">2026-12-06</div>
+    <div class="header-headline">AI 암호화 위협 현실화 — OpenAI·Anthropic 공동 대응 선언</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">Jensen Huang 하원 정보위 청문(목요일) — Nvidia 중국 칩 유출 의혹 추가 폭로 가능성</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">AI 암호화 취약성 공동 선언 — OpenAI·Anthropic의 긴급 대응이 사이버·크립토 시장에 가하는 충격</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#3</span>
+    </div>
+    <div class="theme-summary">OpenAI와 Anthropic이 AI가 기존 인터넷 암호화 체계에서 잠재적 취약점을 발견했다는 공동성명을 발표하며, 연방 보안기관과의 긴급 협조를 선언한 것이 오늘 가장 새롭게 부각된 이슈다. 두 기관은 '즉각적 위협은 아니다'라고 진화에 나섰지만, 새로운 암호화 표준으로의 전환을 가속화하고 있어 양자 위협 대비 사이버보안 섹터에 구조적 수혜 기대가 높아지고 있다. 이와 맞물려 수십억 달러 규모의 고령 Bitcoin 지갑이 갑작스럽게 이동하면서 암호화폐 시장은 장기 보안에 대한 불안감으로 추가 충격을 받았다. AI가 기존 암호화 인프라를 위협할 수 있다는 현실이 확인될 경우, 금융·국방·정부 네트워크 전반의 보안 아키텍처 재편 비용이 시장 예상을 크게 웃돌 수 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">Jensen Huang 의회 이중 청문 — 상원 성과 평가와 하원 정보위 추가 소환의 Nvidia 지배구조 압박</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #4~#6</span>
+    </div>
+    <div class="theme-summary">Jensen Huang은 상원 청문에서 'AI 킹핀'이 아닌 평범하고 위축된 모습을 드러냈다는 평가가 나왔으며, 이는 Nvidia의 위상 변화를 상징적으로 보여준다. 여기에 하원 정보위원회가 목요일 추가 증언을 요구하면서 중국 칩 유출 의혹에 대한 의회 압박이 이중으로 작용하는 구도가 형성됐다. 전 IBM CEO 샘 팔미사노는 Nvidia가 '지금의 타격을 감내하고 앞으로 나아가야 한다'며 이사회 지배구조 개편의 필요성을 강조했다. 이번 연속 청문은 반도체 수출통제 정치화와 AI 인프라 투자 신뢰 사이의 긴장을 증폭시키는 분기점이 될 수 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">중국 AI 해킹·이란 핵협상 — 지정학 리스크가 기술·에너지 섹터에 가하는 복합 압력</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #7~#9</span>
+    </div>
+    <div class="theme-summary">중국 연계 해커들이 AI를 활용해 CIA·FBI 등 미국 주요 기관 네트워크에 침투했다는 NYT 보도가 나오면서 사이버 안보와 AI 거버넌스 리스크가 동시에 부각됐다. 한편 이란은 호르무즈 해협 재개방 조건으로 미국이 자국의 핵 농축 권리를 인정할 것을 요구하고 있으며, 유엔 사무총장이 이를 외교적 해결 경로로 언급해 에너지 시장의 지정학적 프리미엄이 유지되고 있다. 미국 주도 컨소시엄의 Lukoil 국제 자산 인수 협상은 최대 35억 달러 규모의 미국 수익을 기대케 하지만, 러시아 제재 체계와의 충돌 가능성으로 불확실성이 크다. 이 세 가지 지정학 변수는 에너지·방산·사이버 섹터의 변동성을 단기적으로 확대할 수 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">Fed 금리 경로와 소비 압박 — 연말 인상 사이클 재가동과 관세발 소매 비용 전가</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #10~#12</span>
+    </div>
+    <div class="theme-summary">Fed와 캐나다 중앙은행이 연말 금리 인상 사이클을 재개할 것으로 예상되며, 12월 9일 인상 가능성이 직접 언급되고 있다. 이와 동시에 Trump 관세로 인한 수입품 비용 상승이 미국 중소 소매업자에게 직접 전가되고 있어, 연말 쇼핑 시즌 소비 둔화 우려가 커지고 있다. 고금리와 관세 비용이 겹치는 구조는 소비재·소매 섹터의 마진 압박을 가중시키며 인플레이션 경로의 복잡성을 높인다. 금리 인상 기조가 지속될 경우 가계 부채 부담 증가와 저축 수익률 개선이 동시에 진행되는 양면적 시장 환경이 전개된다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">Berkshire 포스트-버핏 시대와 AI 자본 순환 — 물리적 AI 인프라 '초크포인트' 주식 부상</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #13~#16</span>
+    </div>
+    <div class="theme-summary">Warren Buffett 타계 이후 Berkshire Hathaway의 향후 방향성에 대한 시장의 관심이 고조되고 있으며, 60년간의 주주 서한이 재조명되는 가운데 후계 체제의 자본 배분 전략이 주목받고 있다. 한편 AI 투자 변동성에 지친 투자자들에게 TSMC 등 AI 인프라 '초크포인트' 주식 4종이 대안으로 제시되고 있으며, 일본 로보틱스 기업도 포함돼 물리적 AI 빌드아웃 수혜주로 주목받고 있다. 이탈리아 멜로니 총리는 25억 유로 에너지 지원 패키지를 발표하며 2027년 재선 캠페인에 불을 붙였고, 에너지 가격 안정화를 정치 아젠다로 전면화했다. 이 흐름은 AI·에너지·인프라가 교차하는 자본 재편의 흐름을 보여준다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #17~#26</span>
+    </div>
+    <div class="theme-summary">헤지펀드 Arini는 11월까지 손실이 연간 35%로 확대되며 고위험 전략의 취약성을 드러냈다. Eric Trump는 뉴욕 헤지펀드에 합류해 최대 10억 달러 운용을 목표로 하며 정치·금융 경계의 혼재가 지속되고 있다. Oklo와 Paycom 임원의 주식 매각, Teladoc 임원 매도 등 내부자 거래 공시가 잇따랐다. Mark Carney 캐나다 총리는 EU와의 긴밀한 협력으로 샤를마뉴 상 수상이 결정됐으며, 베네수엘라 야당 지도자 호송대가 돌과 병의 공격을 받는 등 중남미 정치 긴장도 지속되고 있다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">AI 암호화 취약성 공동 선언 — OpenAI·Anthropic의 긴급 대응이 사이버·크립토 시장에 가하는 충격</span>
+    <span class="theme-label-range">Article #1~#3</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">OpenAI·Anthropic, 새로 발견된 암호화 취약점 '즉각적 위협은 아니다' 공동 발표</div>
+    <div class="article-title-en">OpenAI and Anthropic say newfound cryptography vulnerabilities ‘aren’t an immediate threat’</div>
+    <div class="article-keypoint">AI가 암호화 취약점 발견 — 사이버 인프라 전면 재편 비용 현실화 가능성 부상</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/05/openai-and-anthropic-say-newfound-cryptography-vulnerabilities-arent-an-immediate-threat/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 05:22 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">Anthropic·OpenAI, 암호화 위협 이후 연구 접근 제한 강화 — 신암호화 표준 전환 가속</div>
+    <div class="article-title-en">Anthropic and OpenAI Tighten Access to Research After Encryption Threat</div>
+    <div class="article-keypoint">OpenAI·Anthropic, 신암호화 표준 전환 가속 — 정부 협조로 사이버보안 섹터 수혜 확대</div>
+    <a class="article-link" href="https://www.wsj.com/tech/ai/anthropic-and-openai-lock-down-cryptographic-research-after-fresh-findings-9b53f95a?mod=rss_Technology" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 06:28 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">고령 Bitcoin 지갑에서 12억 달러 이동 — 크립토 시장 장기 보안 불안 확산</div>
+    <div class="article-title-en">Old Bitcoin Wallets Move $1.2 Billion, Rattling Crypto Market</div>
+    <div class="article-keypoint">고령 Bitcoin 지갑 $12억 이동 — AI 암호화 위협과 맞물려 크립토 보안 불안 증폭</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-05/old-bitcoin-wallets-move-1-2-billion-rattling-crypto-market" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 01:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">Jensen Huang 의회 이중 청문 — 상원 성과 평가와 하원 정보위 추가 소환의 Nvidia 지배구조 압박</span>
+    <span class="theme-label-range">Article #4~#6</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">Jensen Huang의 상원 청문 — 그의 답변이 아닌 태도가 드러낸 것들</div>
+    <div class="article-title-en">Jensen Huang’s Senate performance was revealing — but not because of his answers</div>
+    <div class="article-keypoint">상원 청문서 위축된 Jensen Huang — Nvidia 리더십 위기 가시화</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 07:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">Jensen Huang, 목요일 하원 정보위원회 증언 예정</div>
+    <div class="article-title-en">Jensen Huang will testify to House Intelligence Committee on Thursday</div>
+    <div class="article-keypoint">Jensen Huang 하원 정보위 목요일 추가 소환 — 중국 칩 유출 의혹 의회 압박 이중화</div>
+    <a class="article-link" href="https://www.washingtonpost.com/nation/2026/12/05/jensen-huang-will-testify-house-intelligence-committee-thursday/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 00:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">Nvidia, '타격 감내하고 앞으로 나아가야' — 전 IBM CEO 발언</div>
+    <div class="article-title-en">Nvidia Should 'Take Lumps and Get On With It': Former IBM CEO</div>
+    <div class="article-keypoint">전 IBM CEO, Nvidia 이사회 지배구조 개편 촉구 — '타격 감내 후 전진' 처방</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-05/what-the-nvidia-saga-means-for-corporate-governance-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 22:03 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">중국 AI 해킹·이란 핵협상 — 지정학 리스크가 기술·에너지 섹터에 가하는 복합 압력</span>
+    <span class="theme-label-range">Article #7~#9</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">이란, 미국이 핵 권리 인정 시 호르무즈 해협 재개방 가능 — 유엔 사무총장 발언</div>
+    <div class="article-title-en">Iran may reopen strait of Hormuz if US accepts its nuclear rights, says UN secretary general</div>
+    <div class="article-keypoint">이란, 호르무즈 재개방 조건으로 핵 농축권 인정 요구 — 에너지 지정학 프리미엄 유지</div>
+    <a class="article-link" href="https://www.theguardian.com/world/2026/dec/05/iran-reopen-strait-of-hormuz-us-accepts-nuclear-rights-says-un-secretary-general" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 01:23 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">Trump 행정부, 기이한 Lukoil 거래로 미국이 최대 35억 달러 확보 가능 주장</div>
+    <div class="article-title-en">Trump Officials Claim U.S. Could Get $3.5B from Bizarre Lukoil Deal</div>
+    <div class="article-keypoint">미국 주도 Lukoil 자산 인수 협상 — 최대 $35억 수익 기대 vs. 제재 리스크 충돌</div>
+    <a class="article-link" href="https://oilprice.com/Energy/Energy-General/Trump-Officials-Claim-US-Could-Get-35B-from-Bizarre-Lukoil-Deal.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 07:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">중국 연계 해커, AI 활용해 미국 정부기관 침투 — NYT 보도</div>
+    <div class="article-title-en">China-linked hackers used AI to breach US agencies, NYT reports</div>
+    <div class="article-keypoint">중국 해커, AI 활용 CIA·FBI 네트워크 침투 — AI 무기화의 국가 안보 위협 현실화</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/china-linked-hackers-used-ai-to-breach-us-agencies-nyt-reports" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 02:05 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">Fed 금리 경로와 소비 압박 — 연말 인상 사이클 재가동과 관세발 소매 비용 전가</span>
+    <span class="theme-label-range">Article #10~#12</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">Fed, 12월 9일 금리 인상 예상 — 지금 당장 할 수 있는 대비책은?</div>
+    <div class="article-title-en">The Fed is expected to raise interest rates Dec. 9. Here’s what you can do now.</div>
+    <div class="article-keypoint">Fed 12월 9일 금리 인상 가능성 직접 언급 — 고금리 대응 전략 시급</div>
+    <a class="article-link" href="https://www.washingtonpost.com/business/2026/12/05/fed-is-expected-raise-interest-rates-dec-9-heres-what-you-can-do-now/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 20:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">Fed·캐나다 중앙은행, 연말 금리 인상 사이클 개시 전망</div>
+    <div class="article-title-en">Fed, Bank of Canada to Kick Off Year-End Round of Rate Hikes</div>
+    <div class="article-keypoint">Fed·캐나다 중앙은행 연말 금리 인상 사이클 재가동 — 글로벌 긴축 흐름 재확인</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-05/fed-bank-of-canada-to-kick-off-year-end-round-of-rate-hikes" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 06:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">'그냥 세금 낭비': 연말 쇼핑 시즌 한창인데 Trump 관세에 신음하는 중소 소매업자</div>
+    <div class="article-title-en">‘It’s just an empty tax’: small retailers reel from Trump tariffs as holiday season heats up</div>
+    <div class="article-keypoint">Trump 관세로 소매업자 비용 직접 전가 — 연말 소비 시즌 마진 압박 가속</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/dec/05/us-small-retailers-tariffs" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 21:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">Berkshire 포스트-버핏 시대와 AI 자본 순환 — 물리적 AI 인프라 '초크포인트' 주식 부상</span>
+    <span class="theme-label-range">Article #13~#16</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">전설적 투자자 Warren Buffett 타계 이후 Berkshire Hathaway의 앞날</div>
+    <div class="article-title-en">Here’s what lies ahead for Berkshire Hathaway after the passing of Warren Buffett, legendary investor and MarketWatch fan</div>
+    <div class="article-keypoint">Buffett 타계 후 Berkshire 자본 배분 전략 불확실성 — 후계 체제 첫 시험대</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/heres-what-lies-ahead-for-berkshire-hathaway-after-the-passing-of-warren-buffett-legendary-investor-and-marketwatch-fan-302e0a6f?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 22:24 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">AI 급등락에 지쳤다면? 한 펀드매니저가 추천하는 '초크포인트' 주식 4종</div>
+    <div class="article-title-en">Tired of AI whiplash? Buy these 4 ‘chokepoint’ stocks instead, according to one fund manager.</div>
+    <div class="article-keypoint">AI 변동성 대피처로 TSMC 등 물리 인프라 '초크포인트' 4종 부상</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/tired-of-ai-whiplash-buy-these-4-chokepoint-stocks-instead-according-to-one-fund-manager-49d48298?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 22:31 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">멜로니, 25억 유로 에너지 지원 패키지 발표 — 2027년 재선 캠페인 본격화</div>
+    <div class="article-title-en">Meloni Pledges Energy Aid Igniting 2027 Reelection Campaign</div>
+    <div class="article-keypoint">멜로니 €25억 에너지 지원 패키지 발표 — 2027년 재선 아젠다로 에너지 정치화</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-05/meloni-pledges-energy-aid-igniting-2027-reelection-campaign" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 05:22 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">Warren Buffett의 16가지 교훈 — '단순한' 투자가 효과적임을 증명하다</div>
+    <div class="article-title-en">16 Warren Buffett lessons that prove ‘dumb’ investing works</div>
+    <div class="article-keypoint">Buffett 60년 주주서한 재조명 — 가치투자 원칙의 현재 적용 가능성 재검토 계기</div>
+    <a class="article-link" href="https://www.washingtonpost.com/business/2026/12/05/what-warren-buffett-can-teach-you-about-investing/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 19:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #17~#26</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">Teladoc Health 임원 Fernando Rodrigues, 11만 7,810달러 규모 주식 매도</div>
+    <div class="article-title-en">Teladoc Health officer Fernando Rodrigues sells $117,810 in stock</div>
+    <div class="article-keypoint">Teladoc 임원 $117,810 주식 매도 — 내부자 매도 신호로 헬스테크 센티먼트 점검 필요</div>
+    <a class="article-link" href="https://www.investing.com/news/insider-trading-news/teladoc-health-officer-fernando-rodrigues-sells-117810-in-stock-93CH-5069256" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 21:45 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">웨일스 TV 드라마, 영국 최장기 파업 중 하나의 이야기를 되살리다</div>
+    <div class="article-title-en">Welsh TV drama keeps alive story of one of UK’s longest-running strikes</div>
+    <div class="article-keypoint">영국 최장기 파업 드라마화 — 노동권 역사 재조명, 직접적 시장 영향은 제한적</div>
+    <a class="article-link" href="https://www.theguardian.com/tv-and-radio/2026/dec/05/welsh-tv-drama-y-streic-fawr-great-strike" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 21:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">Eric Trump, '특수 상황' 타깃 뉴욕 헤지펀드 합류</div>
+    <div class="article-title-en">Eric Trump joins New York hedge fund targeting ‘special situations’ </div>
+    <div class="article-keypoint">Eric Trump, 뉴욕 헤지펀드 합류 — 정치·금융 경계 혼재로 거버넌스 리스크 주시</div>
+    <a class="article-link" href="https://www.ft.com/content/015dc78a-f867-441e-8059-1148447c826e?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 00:37 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">Arini 헤지펀드, 11월 추가 손실로 연간 누적 손실 35%로 확대</div>
+    <div class="article-title-en">Arini Hedge Fund Losses Deepen to 35% After November Declines</div>
+    <div class="article-keypoint">Arini 헤지펀드 연간 손실 35%로 확대 — 고위험 전략 펀드 청산 압력 증가</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-05/arini-hedge-fund-losses-deepen-to-35-after-november-declines" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 23:14 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">Oklo CFO, 보통주 37만 189달러어치 매도</div>
+    <div class="article-title-en">Oklo CFO sells $370,189 in common stock</div>
+    <div class="article-keypoint">Oklo CFO $370,189 주식 매도 — 소형 핵에너지 기업 내부자 매도 동향 주시</div>
+    <a class="article-link" href="https://www.investing.com/news/insider-trading-news/oklo-cfo-sells-370189-in-common-stock-93CH-5069267" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 22:01 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">Paycom 세일즈 임원, 24만 7,800달러 주식 매도 공시</div>
+    <div class="article-title-en">Paycom sales officer reports $247,800 stock sale</div>
+    <div class="article-keypoint">Paycom 세일즈 임원 $247,800 주식 매도 — HR 소프트웨어 섹터 내부자 신호 모니터링</div>
+    <a class="article-link" href="https://www.investing.com/news/insider-trading-news/paycom-sales-officer-reports-247800-stock-sale-93CH-5069245" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 21:31 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">Hegseth의 잔혹한 총살형 집행 — Nidal Hasan의 냉혹한 세계관을 반영하다</div>
+    <div class="article-title-en">Hegseth’s brutal firing-squad spectacle echoes cold worldview of Nidal Hasan</div>
+    <div class="article-keypoint">Hegseth 총살형 집행 추진 — 군 사법 정책 강경화로 미국 안보 이미지 훼손 우려</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/dec/05/fort-hood-firing-squad-execution-hegseth" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 04:32 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">Elon Musk의 아버지 Errol Musk, 뇌졸중 의심으로 로마서 입원</div>
+    <div class="article-title-en">Elon Musk’s father Errol hospitalised in Rome after suspected mini-stroke</div>
+    <div class="article-keypoint">Errol Musk 로마서 뇌졸중 의심 입원 — Elon Musk 개인 리스크, 시장 영향 제한적</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/elon-musks-father-errol-hospitalised-in-rome-after-suspected-mini-stroke" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 00:17 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">캐나다 총리 Carney, EU와의 긴밀한 협력으로 샤를마뉴 상 수상 예정</div>
+    <div class="article-title-en">Canadian PM Carney to be awarded Charlemagne Prize for forging closer ties with EU</div>
+    <div class="article-keypoint">Carney 캐나다 총리, 샤를마뉴 상 수상 — EU-캐나다 협력 심화, 대서양 연대 강화 신호</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/05/canadian-pm-carney-to-be-awarded-charlemagne-prize-for-forging-closer-ties-with-eu_6796001_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/05 21:19 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">베네수엘라 야당 지도자 Machado 호송대, 돌·병 투척 공격 받아</div>
+    <div class="article-title-en">Convoy of Venezuela opposition leader Machado targeted with stones, bottles</div>
+    <div class="article-keypoint">베네수엘라 야당 지도자 호송대 피습 — 중남미 정치 불안정 지속, 직접 시장 영향 미미</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/convoy-of-venezuelan-opposition-leader-machado-targeted-with-stones-bottles" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 00:00 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
