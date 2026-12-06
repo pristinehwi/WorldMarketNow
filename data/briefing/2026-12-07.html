@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-07 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/07 07:48 KST</div>
+    <div class="header-date">2026-12-07</div>
+    <div class="header-headline">Anthropic·OpenAI 암호화 취약 공동 선언 — 비트코인 $19K 급락</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">Fed 금리 인상 결정 임박 — 채권·주식시장 방향성 분기점, Trump 압박 변수 주시</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">Anthropic·OpenAI 암호화 취약 공동선언 — 비트코인·사이버·금 시장 충격파</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#3</span>
+    </div>
+    <div class="theme-summary">Anthropic과 OpenAI가 암호화 취약성에 관한 공동 성명을 발표하면서 비트코인이 약 $19,000 급락하고 시가총액 약 $3,800억이 소멸하는 사태가 발생했다. 양사는 이후 60시간 만에 일부 입장을 번복하는 '워크백'을 내놓았으나, 사이버보안 섹터와 금 시장에는 이미 상당한 충격이 전이된 상태다. 이와 맞물려 미 NSA가 AI 기반 암호학 연구에 대한 광범위한 규제를 검토 중인 것으로 알려져 양자 위협의 현실화 논쟁이 재점화되고 있다. 헤지펀드들은 AI 불안 장기화에 대비한 중장기 옵션 포지션을 확대하고 있어, 이번 사태가 일시적 변동성을 넘어 AI 거버넌스 위기로 번질 가능성을 시장이 선반영하는 모습이다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">Nvidia 의회 청문·AI CapEx 성장 한계 — AI 인프라 랠리의 균열 신호</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #4~#8</span>
+    </div>
+    <div class="theme-summary">Jensen Huang CEO가 상원 청문회에 출석한 가운데, 공화당 의원들은 Nvidia 칩의 중국 유출 의혹과 관련한 상무부의 18개월 조사 지연에 강한 의문을 제기했다. 법무장관 Todd Blanche가 Nvidia의 범죄 혐의를 부인하며 옹호에 나섰지만, 시장은 지배구조 리스크를 여전히 경계하고 있다. Goldman Sachs는 AI CapEx 성장이 멈출 경우 S&P 500 EPS에 가해질 하방 압력을 수치로 제시하며 AI 인프라 투자의 지속 가능성에 의문을 던졌다. 뉴저지 주민들이 Microsoft AI 데이터센터의 62대 가스 발전기 24시간 가동으로 인한 소음·진동을 이유로 소송을 제기하는 등, AI 물리적 인프라의 사회적 비용 문제도 수면 위로 올라오고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">Fed 금리 인상 임박 — Trump 압박·채권시장 혼란·Warsh 논쟁</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #9~#12</span>
+    </div>
+    <div class="theme-summary">이번 주 예상되는 Federal Reserve의 금리 인상을 앞두고 Trump 대통령이 Fed를 공개 비판하며 정치적 압력을 가중시키고 있다. 채권 트레이더들은 2027년 금리 경로에 대해 2023년 이후 가장 큰 의견 분열을 보이고 있어, 정책 불확실성이 채권시장 전반에 걸쳐 확산되는 양상이다. Warsh의 금리 인상 접근을 'Fed 내부 심각한 역기능의 증상'으로 비판하는 시각도 등장하며 통화정책 운용 방식 자체에 대한 논쟁이 격화되고 있다. AI가 고용시장과 인플레이션에 미치는 불확실한 영향이 금리 결정 변수로 추가되면서, 주식·채권 모두 AI 불확실성과 금리 인상 리스크를 동시에 소화해야 하는 국면에 처해 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">지정학 다층화 — 우크라이나·러시아·중동 리스크의 시장 전이</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #13~#17</span>
+    </div>
+    <div class="theme-summary">CIA 국장은 Putin이 적어도 올 겨울이 끝날 때까지 우크라이나 평화 협상을 고려하지 않을 것이라고 밝혀, 에너지·방산 섹터의 리스크 프리미엄이 당분간 지속될 전망이다. Zelensky가 영국을 방문해 협력 강화를 논의하는 한편, Trump의 대러 접근 방식에 공개적으로 의문을 제기하며 서방 동맹의 균열 가능성을 시사했다. 이스라엘에서는 Eisenkot 전 군 참모총장이 Netanyahu를 대체할 연립 정부 구성에 성공했다고 밝혀, 중동 정치 지형의 급변 가능성이 부각되고 있다. 미 국방장관 Hegseth가 일본에 방위비 분담 확대를 촉구하는 등, 지정학 리스크가 아시아-태평양으로도 확산되는 양상이다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">AI·로보틱스 산업 확장 — 자율주행·중국 고용 대체·Buffett 자본 원칙의 대비</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #18~#21</span>
+    </div>
+    <div class="theme-summary">AI가 자율주행·로보택시 확산과 중국 청년 고용 구조 변화라는 두 가지 상반된 사회경제적 결과를 동시에 만들어내고 있다는 점이 오늘 뚜렷하게 부각됐다. 중국에서는 지방 정부가 AI 기반 1인 창업을 지원하며 청년 실업을 사실상 통계적으로 희석시키고 있다는 비판이 나오고 있다. 자율주행 섹터에서는 Motional CEO가 Zoox·Hyundai와의 협력 확대 방향을 제시하며 로보택시 스케일업 전략을 공개했다. 반면 Warren Buffett의 '마법의 콩 3가지'로 대표되는 장기·복리 투자 원칙은 AI 자본 사이클의 초단기 변동성과 극명히 대조를 이루며, 가치 투자와 AI 인프라 베팅 사이의 전략적 선택이 투자자에게 주요 과제로 부상하고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #22~#27</span>
+    </div>
+    <div class="theme-summary">이번 뉴스 사이클에서 금융·지정학·기술 주요 테마와 직접 연결되지 않는 기사들이 포함된다. Amazon의 뉴욕 창고 계획 철수 가능성은 도시 물류 규제와 빅테크 도시 협상력 문제를 제기하고, 미국의 초가공식품 첫 정의 제안은 식품 정책 변화의 초기 신호로 주목된다. 영국 온라인 크리에이터의 광고 규정 위반 경고와 Advent 캘린더의 성인용 고가 상품 시장화 현상은 소비 트렌드 및 규제 환경 변화를 보여준다. 유럽 우파 연대를 모색하는 Meloni-Le Pen 회동과 에콰도르 야당 정당 등록 정지 연장은 글로벌 정치 지형의 단편을 반영한다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">Anthropic·OpenAI 암호화 취약 공동선언 — 비트코인·사이버·금 시장 충격파</span>
+    <span class="theme-label-range">Article #1~#3</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">Anthropic·OpenAI, 암호화 취약성 공동 성명 발표 — '워크백'이 Bitcoin·사이버 주식·금에 미치는 의미</div>
+    <div class="article-title-en">Anthropic, OpenAI Issue Joint Statement On Encryption Flaws; Here's What The "Walkback" Means For Bitcoin, Cyber Stocks, & Gold</div>
+    <div class="article-keypoint">OpenAI·Anthropic 암호화 취약 공동선언 후 BTC $19K 급락·시총 $3,800억 소멸, 워크백 발표</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/anthropic-openai-issue-joint-statement-encryption-flaws-heres-what-walkback-means-bitcoin" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 23:15 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">미 NSA, AI 기반 암호학 연구에 대한 광범위한 규제 도입 검토 — Reuters</div>
+    <div class="article-title-en">US NSA weighs sweeping restrictions on AI-powered cryptography research - Reuters</div>
+    <div class="article-keypoint">NSA, AI 기반 암호학 연구 광범위 규제 검토 — 양자 위협 대응 정책 가시화</div>
+    <a class="article-link" href="https://www.investing.com/news/economy-news/us-nsa-weighs-sweeping-restrictions-on-aipowered-cryptography-research--reuters-5069744" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 21:09 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">헤지펀드, 광범위한 AI 불안 장기화에 대비한 중장기 옵션 포지션 확대</div>
+    <div class="article-title-en">Hedge Funds Build Longer-Term Option Bets on Wider AI Turmoil</div>
+    <div class="article-keypoint">헤지펀드, 2027년 이후 AI 불안 장기화 대비 중장기 옵션 포지션 확대 — 꼬리 리스크 경계</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-06/hedge-funds-build-longer-term-option-bets-on-wider-ai-turmoil" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 00:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">Nvidia 의회 청문·AI CapEx 성장 한계 — AI 인프라 랠리의 균열 신호</span>
+    <span class="theme-label-range">Article #4~#8</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">AI CapEx 성장이 멈추면 S&P 500 실적은? — Goldman Sachs의 수치 분석</div>
+    <div class="article-title-en">What Happens To S&P Earnings When AI CapEx Stops Growing? Goldman Runs The Numbers...</div>
+    <div class="article-keypoint">AI CapEx 성장 정체 시 S&P 500 EPS 하방 압력 — Goldman 수치 분석으로 밸류에이션 재점검 촉발</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/what-happens-sp-earnings-when-ai-capex-stops-growing-goldman-runs-numbers" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 01:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">밤마다 흔들리는 벽 — 뉴저지 주민들, Microsoft AI 데이터센터의 가스 발전기 62대 24시간 가동에 소송 제기</div>
+    <div class="article-title-en">Walls Shaking At Night: New Jersey Residents Sue Microsoft After AI Data Center Runs 62 Gas Generators Around The Clock</div>
+    <div class="article-keypoint">Microsoft AI 데이터센터 가스 발전기 62대 24시간 가동 주민 소송 — AI 인프라 사회적 비용 부상</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/walls-shaking-night-new-jersey-residents-sue-microsoft-after-ai-data-center-runs-62-gas" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 04:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">의회, Nvidia 칩 감독 공백 조사 착수</div>
+    <div class="article-title-en">Congress Examines Gaps in Nvidia Chip Oversight</div>
+    <div class="article-keypoint">상원, Nvidia 칩 중국 유출 의혹 상무부 18개월 조사 지연에 강한 의문 제기</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-06/congress-examines-gaps-in-nvidia-chip-oversight-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 22:31 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">Jensen Huang의 상원 청문회 — 답변보다 태도가 더 많은 것을 말해줬다</div>
+    <div class="article-title-en">Jensen Huang’s Senate performance was revealing — but not because of his answers</div>
+    <div class="article-keypoint">상원 청문 후 Jensen Huang '위축된 모습' — Nvidia AI 왕좌 이미지 균열 신호</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/jensen-huangs-senate-performance-was-revealing-but-not-because-of-his-answers-f7c74bd3?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 04:15 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">법무장관 Todd Blanche, Nvidia가 어떠한 범죄도 저지르지 않았다고 판단</div>
+    <div class="article-title-en">Attorney General Todd Blanche doesn’t think Nvidia committed any crimes</div>
+    <div class="article-keypoint">법무장관, Nvidia 범죄 혐의 부인 — 의회 압박과 행정부 옹호 간 엇박자 노출</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/06/attorney-general-todd-blanche-doesnt-think-nvidia-committed-any-crimes/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 05:29 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">Fed 금리 인상 임박 — Trump 압박·채권시장 혼란·Warsh 논쟁</span>
+    <span class="theme-label-range">Article #9~#12</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">Trump, 이번 주 예상되는 Federal Reserve 금리 인상에 강하게 반발</div>
+    <div class="article-title-en">Trump lashes out at Federal Reserve over interest rate hike expected this week</div>
+    <div class="article-keypoint">Fed 이번 주 금리 인상 임박, Trump 공개 비판으로 중앙은행 독립성 긴장 고조</div>
+    <a class="article-link" href="https://www.washingtonpost.com/business/2026/12/06/fed-expected-raise-rates-again-putting-warsh-odds-with-trump/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 02:16 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">주식시장의 두 가지 악재: AI 불확실성 재부각과 Fed 금리 결정</div>
+    <div class="article-title-en">Stocks face two big headaches: fresh AI doubts and the Fed’s next decision on interest rates</div>
+    <div class="article-keypoint">AI 불확실성이 고용·인플레·금리 경로에 연쇄 영향, 주식시장 이중 헤드윈드 직면</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/stocks-face-two-big-headaches-fresh-ai-doubts-and-the-feds-next-decision-on-interest-rates-2a3b6a5c?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 23:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">'Fed 내부 심각한 역기능의 증상' — Warsh의 이번 주 금리 인상이 왜 잘못됐나</div>
+    <div class="article-title-en">'Symptom Of Deep Dysfunction At The Fed': Why Warsh Is Wrong To Hike This Week</div>
+    <div class="article-keypoint">Warsh의 금리 인상 접근을 'Fed 역기능 증상'으로 비판 — 통화정책 운용 방식 논쟁 격화</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/symptom-deep-dysfunction-fed-why-warsh-wrong-hike-week" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 01:50 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">채권 트레이더들, 2027년 Fed 금리 경로 예측에 광범위한 그물 던져</div>
+    <div class="article-title-en">Bond Traders Guessing Fed’s Path in 2027 Are Casting a Wide Net</div>
+    <div class="article-keypoint">채권 트레이더, 2027년 금리 경로 의견 분열 2023년 이후 최대 — 정책 불확실성 프리미엄 확대</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-06/bond-traders-guessing-fed-s-path-in-2027-are-casting-a-wide-net" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 04:53 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">지정학 다층화 — 우크라이나·러시아·중동 리스크의 시장 전이</span>
+    <span class="theme-label-range">Article #13~#17</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">Zelensky, 협력 '강화'를 목표로 영국 방문</div>
+    <div class="article-title-en">Zelensky arrives in UK for visit aimed at 'strengthening' cooperation</div>
+    <div class="article-keypoint">Zelensky 영국 방문, 협력 강화·중요 결정 준비 — 서방 지원 모멘텀 유지 여부 주목</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/06/zelensky-in-uk-for-visit-aimed-at-strengthening-cooperation_6796726_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 04:22 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">CIA 국장, Putin은 적어도 올 겨울이 끝날 때까지 우크라이나 평화협상을 고려하지 않을 것</div>
+    <div class="article-title-en">Putin unlikely to consider Ukraine peace deal until at least end of winter, says CIA chief</div>
+    <div class="article-keypoint">CIA 국장, Putin 올 겨울 종료까지 평화 협상 고려 안 할 것 — 에너지·방산 리스크 프리미엄 지속</div>
+    <a class="article-link" href="https://www.theguardian.com/world/2026/dec/06/putin-unlikely-to-consider-ukraine-peace-deal-until-at-least-end-of-winter-says-cia-chief" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 14:15 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">'누가 주도권을 쥐고 있나': Zelensky, Putin에 대한 Trump의 의지에 의문 제기</div>
+    <div class="article-title-en">‘Who is boss?’: Zelensky questions Trump’s resolve on Putin</div>
+    <div class="article-keypoint">Zelensky, Trump의 대러 접근에 공개 의문 — 서방 동맹 균열 가능성과 우크라이나 지원 불확실성</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/who-is-boss-zelensky-questions-trumps-resolve-on-putin" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 05:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">Eisenkot, Netanyahu 축출을 위한 이스라엘 연립 정부 구성 성공 주장</div>
+    <div class="article-title-en">Eisenkot says he has succeeded in forming an Israeli government to topple Netanyahu</div>
+    <div class="article-keypoint">Eisenkot, Netanyahu 대체 연립 정부 구성 성공 주장 — 이스라엘 정치 지형 급변 가능성 부상</div>
+    <a class="article-link" href="https://www.ft.com/content/eac8f57d-7651-45ce-8bb8-2742109e5ed6" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 06:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">미 국방장관 Hegseth, 일본에 방위비 지출 대폭 확대 촉구</div>
+    <div class="article-title-en">US defence chief Hegseth urges Japan to ramp up defence spending</div>
+    <div class="article-keypoint">Hegseth 미 국방장관, 일본에 방위비 분담 확대 촉구 — 아시아-태평양 안보 비용 재분배 압박</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/us-defence-chief-hegseth-urges-japan-to-ramp-up-defence-spending" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 14:59 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">AI·로보틱스 산업 확장 — 자율주행·중국 고용 대체·Buffett 자본 원칙의 대비</span>
+    <span class="theme-label-range">Article #18~#21</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">TechCrunch Mobility: Motional CEO가 말하는 Zoox·AI·Hyundai의 로보택시 확장 전략</div>
+    <div class="article-title-en">TechCrunch Mobility: Motional CEO on Zoox, AI, and Hyundai’s role in scaling robotaxis</div>
+    <div class="article-keypoint">Motional CEO, Zoox·Hyundai 협력으로 로보택시 스케일업 전략 공개 — 자율주행 경쟁 가속</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/06/techcrunch-mobility-motional-ceo-on-zoox-ai-and-hyundais-role-in-scaling-robotaxis/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 02:05 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">중국 '1인 기업' 급증 — AI로 포장된 청년 실업 은폐 트렌드</div>
+    <div class="article-title-en">The rise of China's 'One Person Companies,' the AI-fueled trend masking youth unemployment</div>
+    <div class="article-keypoint">중국 AI 1인 창업 지원으로 청년 실업 통계 희석 가능성 — 구조적 고용 문제 은폐 우려</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/economy/article/2026/12/06/the-rise-of-china-s-one-person-companies-the-ai-fueled-trend-masking-youth-unemployment_6796429_19.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 20:50 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">우크라이나 정보요원들, 전선에서 병사 구출 — 'AI 활용 확대에도 인간 요소가 핵심'</div>
+    <div class="article-title-en">Ukraine's intelligence agents rescue soldiers on the front: 'We almost always know where Russian bombs will fall'</div>
+    <div class="article-keypoint">우크라이나 전선 AI 활용 확대 중, 그러나 인간 정보력이 여전히 핵심 — AI 군사화 현실 점검</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/06/ukraine-s-intelligence-agents-rescue-soldiers-on-the-front-we-almost-always-know-where-russian-bombs-will-fall_6796297_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 20:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">Warren Buffett이 발견한 '마법의 콩 3가지' — 자산을 불리는 불변의 원칙</div>
+    <div class="article-title-en">Warren Buffett found 3 ‘magic beans’ to grow your wealth. I find them invaluable.</div>
+    <div class="article-keypoint">Buffett의 장기 복리 원칙, AI 자본 초단기 사이클과 대조 — 가치 투자 전략 재조명</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/i-found-three-magic-beans-to-grow-my-finances-warren-buffett-would-approve-1b53e22f?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 02:30 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #22~#27</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">Amazon, Mamdani 지지 배달법 추진 시 뉴욕시 신규 창고 계획 철수 가능성</div>
+    <div class="article-title-en">Amazon Could Scrap New NYC Warehouses Over Mamdani-Backed Delivery Bill</div>
+    <div class="article-keypoint">Amazon, NYC 배달법 추진 시 퀸즈·브롱크스 창고 계획 철수 가능성 — 도시 물류 규제 리스크</div>
+    <a class="article-link" href="https://www.zerohedge.com/political/amazon-could-scrap-new-nyc-warehouses-over-mamdani-backed-delivery-bill" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 04:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">미국, 초가공식품 첫 공식 정의 제안 — 대부분의 통곡물 빵이 탄산음료와 같은 범주</div>
+    <div class="article-title-en">The U.S. proposed the first definition of ultraprocessed foods. And it puts most whole-grain breads in the same category as soda.</div>
+    <div class="article-keypoint">미국 초가공식품 첫 공식 정의 제안 — 통곡물 빵도 소다와 동일 분류, 식품업계 충격 예상</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/the-u-s-proposed-a-definition-of-ultraprocessed-foods-and-it-puts-most-whole-grain-breads-in-the-same-category-as-soda-473873de?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 03:39 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">어드벤트 캘린더, 황금알을 낳는 연말 소비 시장으로 진화</div>
+    <div class="article-title-en">Advent Calendars Have Become a Holiday Gold Mine</div>
+    <div class="article-keypoint">어드벤트 캘린더 성인용 고가 상품으로 진화 — 소비 프리미엄화 트렌드 및 소매 수익 기회</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-06/advent-calendars-have-become-a-holiday-gold-mine-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 00:22 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">Meloni·Le Pen, 유럽 우파의 선거 이익 모색 속 관계 회복을 위한 회동</div>
+    <div class="article-title-en">Meloni and Le Pen meet to mend ties as Europe’s right seeks electoral gains</div>
+    <div class="article-keypoint">Meloni-Le Pen 회동, 유럽 우파 연대 모색 — 2027년 선거 앞두고 우파 블록 재편 신호</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/meloni-and-le-pen-seek-to-mend-ties-as-europes-right-eyes-electoral-gains" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/06 17:14 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">영국 온라인 크리에이터들, 광고 규정 위반으로 시청자 신뢰 잃을 위험 — 보고서 경고</div>
+    <div class="article-title-en">UK’s online creators risk losing audience trust by flouting ad rules, report warns</div>
+    <div class="article-keypoint">영국 온라인 크리에이터 광고 규정 위반 경고 — AI·온라인 괴롭힘으로 신뢰도 하락 우려</div>
+    <a class="article-link" href="https://www.theguardian.com/media/2026/dec/06/online-creators-risk-losing-audience-trust-by-flouting-ad-rules-report-warns" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 07:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#27</span>
+    <div class="article-title-kr">에콰도르 법원, 야당 시민혁명 운동의 등록 정지 15개월 추가 연장</div>
+    <div class="article-title-en">Ecuador court extends suspension of opposition Citizen Revolution movement by 15 months</div>
+    <div class="article-keypoint">에콰도르 야당 시민혁명 정당 등록 정지 15개월 추가 연장 — 중남미 민주주의 후퇴 신호</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/ecuador-court-extends-suspension-of-opposition-citizen-revolution-movement-by-15-months" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/07 06:26 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
