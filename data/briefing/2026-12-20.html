@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-20 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/20 07:48 KST</div>
+    <div class="header-date">2026-12-20</div>
+    
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">전체 뉴스</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#30</span>
+    </div>
+    <div class="theme-summary"></div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">전체 뉴스</span>
+    <span class="theme-label-range">Article #1~#30</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">"Terrible. Misanthropic.": Outrage Erupts As Anthropic Shuts Down LLM Pretraining In Next Claude, Except For Itself</div>
+    <div class="article-title-en">"Terrible. Misanthropic.": Outrage Erupts As Anthropic Shuts Down LLM Pretraining In Next Claude, Except For Itself</div>
+    
+    <a class="article-link" href="https://www.zerohedge.com/ai/terrible-misanthropic-backlash-erupts-next-claude-will-refuse-help-anyone-pretrain-llms-except" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 06:32 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">The AI Boom Is Fueling a New Copper Rush in Latin America</div>
+    <div class="article-title-en">The AI Boom Is Fueling a New Copper Rush in Latin America</div>
+    
+    <a class="article-link" href="https://oilprice.com/Energy/Energy-General/The-AI-Boom-Is-Fueling-a-New-Copper-Rush-in-Latin-America.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 07:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">Why cybersecurity stocks are a ‘contra-AI trade’ built to win in almost any scenario, according to BofA</div>
+    <div class="article-title-en">Why cybersecurity stocks are a ‘contra-AI trade’ built to win in almost any scenario, according to BofA</div>
+    
+    <a class="article-link" href="https://www.marketwatch.com/story/why-cybersecurity-stocks-are-a-contra-ai-trade-built-to-win-in-almost-any-scenario-according-to-bofa-3e4ebaee?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 04:31 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?</div>
+    <div class="article-title-en">‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?</div>
+    
+    <a class="article-link" href="https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 06:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly</div>
+    <div class="article-title-en">In an AI Debt Deluge, Hedge Funds Gain More Sway: Credit Weekly</div>
+    
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-19/in-an-ai-debt-deluge-hedge-funds-gain-more-sway-credit-weekly" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 05:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?</div>
+    <div class="article-title-en">Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?</div>
+    
+    <a class="article-link" href="https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 05:05 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">Valar Atomics Wants 456 Nuclear Reactors In The Utah Desert To Power A 9.6 GW AI Campus</div>
+    <div class="article-title-en">Valar Atomics Wants 456 Nuclear Reactors In The Utah Desert To Power A 9.6 GW AI Campus</div>
+    
+    <a class="article-link" href="https://www.zerohedge.com/energy/valar-atomics-wants-456-nuclear-reactors-utah-desert-power-96-gw-ai-campus" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 00:06 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">Vance booed by Republican activists as 2028 shadow campaign heats up</div>
+    <div class="article-title-en">Vance booed by Republican activists as 2028 shadow campaign heats up</div>
+    
+    <a class="article-link" href="https://www.ft.com/content/778fbc8e-fcea-45f4-999a-0cc07f0bd93e?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 07:08 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">Netanyahu calls for toppling of Eisenkot’s government, as Tel Aviv protests again turn violent</div>
+    <div class="article-title-en">Netanyahu calls for toppling of Eisenkot’s government, as Tel Aviv protests again turn violent</div>
+    
+    <a class="article-link" href="https://www.straitstimes.com/world/middle-east/netanyahu-calls-for-toppling-of-eisenkots-government-as-tel-aviv-protests-again-turn-violent" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 06:34 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">Crypto Stocks Cap Brutal Year of Hacks, AI Fears and Politics</div>
+    <div class="article-title-en">Crypto Stocks Cap Brutal Year of Hacks, AI Fears and Politics</div>
+    
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-19/crypto-stocks-cap-brutal-year-of-hacks-ai-fears-and-politics" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 00:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">MIT Is Testing Additives That Could Stretch U.S. Uranium Fuel Further</div>
+    <div class="article-title-en">MIT Is Testing Additives That Could Stretch U.S. Uranium Fuel Further</div>
+    
+    <a class="article-link" href="https://oilprice.com/Alternative-Energy/Nuclear-Power/MIT-Is-Testing-Additives-That-Could-Stretch-US-Uranium-Fuel-Further.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 05:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">Tasmania’s ancient pines reveal 2,000 years of summer temperatures – and a dramatic recent rise</div>
+    <div class="article-title-en">Tasmania’s ancient pines reveal 2,000 years of summer temperatures – and a dramatic recent rise</div>
+    
+    <a class="article-link" href="https://www.theguardian.com/environment/2026/dec/20/tasmanias-ancient-pines-reveal-2000-years-of-summer-temperatures-and-a-dramatic-recent-rise" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 04:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">Melania Trump hits back at Massie over Epstein files claims, demands proof</div>
+    <div class="article-title-en">Melania Trump hits back at Massie over Epstein files claims, demands proof</div>
+    
+    <a class="article-link" href="https://www.investing.com/news/economy-news/melania-trump-hits-back-at-massie-over-epstein-files-claims-demands-proof-5096563" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 20:33 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">Sunlight Recycling Trick Could Dent China's Metals Grip</div>
+    <div class="article-title-en">Sunlight Recycling Trick Could Dent China's Metals Grip</div>
+    
+    <a class="article-link" href="https://oilprice.com/Energy/Energy-General/Sunlight-Recycling-Trick-Could-Dent-Chinas-Metals-Grip.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 03:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">How Struggling Cities Become Investable Again</div>
+    <div class="article-title-en">How Struggling Cities Become Investable Again</div>
+    
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-19/how-struggling-cities-become-investable-again-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 00:04 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">‘An act of war’: why a crypto mogul’s plan for a private Caribbean enclave is causing outrage</div>
+    <div class="article-title-en">‘An act of war’: why a crypto mogul’s plan for a private Caribbean enclave is causing outrage</div>
+    
+    <a class="article-link" href="https://www.theguardian.com/world/2026/dec/19/an-act-of-war-why-a-crypto-moguls-plan-for-a-private-caribbean-enclave-is-causing-outrage" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 02:46 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">Trump’s Jensen Huang China-Flip Scenario Has Precedent: New Economy</div>
+    <div class="article-title-en">Trump’s Jensen Huang China-Flip Scenario Has Precedent: New Economy</div>
+    
+    <a class="article-link" href="https://www.bloomberg.com/news/newsletters/2026-12-19/trump-s-jensen-huang-china-flip-scenario-has-precedent-new-economy" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 20:45 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">Macron declares close to €1 million in earnings since 2022</div>
+    <div class="article-title-en">Macron declares close to €1 million in earnings since 2022</div>
+    
+    <a class="article-link" href="https://www.lemonde.fr/en/france/article/2026/12/19/macron-declares-close-to-1-million-in-earnings-since-2022_6808078_7.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 18:21 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">Russian state-backed blockbuster glorifies tsar praised by Putin for war of conquest </div>
+    <div class="article-title-en">Russian state-backed blockbuster glorifies tsar praised by Putin for war of conquest </div>
+    
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/russian-state-backed-blockbuster-glorifies-tsar-praised-by-putin-for-war-of-conquest" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 18:43 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">Cambridge University chancellor steps back from duties over ‘serious misconduct’ allegations</div>
+    <div class="article-title-en">Cambridge University chancellor steps back from duties over ‘serious misconduct’ allegations</div>
+    
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/cambridge-university-chancellor-steps-back-from-duties-over-serious-misconduct-allegations" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 17:53 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">Grace Meng reports Alphabet purchases in custody accounts</div>
+    <div class="article-title-en">Grace Meng reports Alphabet purchases in custody accounts</div>
+    
+    <a class="article-link" href="https://www.investing.com/news/company-news/grace-meng-reports-alphabet-purchases-in-custody-accounts-93CH-5096568" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 21:01 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">Something Is Happening To Used Tesla Prices. Is This Why?</div>
+    <div class="article-title-en">Something Is Happening To Used Tesla Prices. Is This Why?</div>
+    
+    <a class="article-link" href="https://www.zerohedge.com/technology/something-happening-used-tesla-prices-and-we-think-we-know-why" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 17:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">Santa Claude is coming to town. No more checking it twice</div>
+    <div class="article-title-en">Santa Claude is coming to town. No more checking it twice</div>
+    
+    <a class="article-link" href="https://www.ft.com/content/7b1ee53f-9ab6-4ac1-a88d-46a024da71a3?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 14:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">Trump administration reportedly moves to send Israel $7bn in offensive weapons</div>
+    <div class="article-title-en">Trump administration reportedly moves to send Israel $7bn in offensive weapons</div>
+    
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/dec/19/trump-israel-weapons" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 00:55 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">Netanyahu vows to fight new Israeli government 'everywhere'</div>
+    <div class="article-title-en">Netanyahu vows to fight new Israeli government 'everywhere'</div>
+    
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/19/netanyahu-vows-to-fight-new-israeli-government-everywhere_6808507_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 07:06 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">Iraq Lures Exxon, Chevron With Oil Riches as OPEC Relations Sour</div>
+    <div class="article-title-en">Iraq Lures Exxon, Chevron With Oil Riches as OPEC Relations Sour</div>
+    
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-19/iraq-lures-exxon-chevron-with-oil-riches-as-opec-relations-sour" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 23:56 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#27</span>
+    <div class="article-title-kr">Trump says documents to be released in weeks, extends task force to Jan. 28</div>
+    <div class="article-title-en">Trump says documents to be released in weeks, extends task force to Jan. 28</div>
+    
+    <a class="article-link" href="https://www.investing.com/news/economy-news/trump-says-documents-to-be-released-in-weeks-extends-task-force-to-jan-28-5096576" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 21:28 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#28</span>
+    <div class="article-title-kr">Zelensky's Worst Nightmare: Gen. Zaluzhnyi Preps Presidential Bid After Quitting London Post</div>
+    <div class="article-title-en">Zelensky's Worst Nightmare: Gen. Zaluzhnyi Preps Presidential Bid After Quitting London Post</div>
+    
+    <a class="article-link" href="https://www.zerohedge.com/geopolitical/zelenskys-worst-nightmare-gen-zaluzhnyi-preps-presidential-bid-after-quitting-london" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 02:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#29</span>
+    <div class="article-title-kr">3 smart moves to copy from Warren Buffett’s $160 billion will</div>
+    <div class="article-title-en">3 smart moves to copy from Warren Buffett’s $160 billion will</div>
+    
+    <a class="article-link" href="https://www.washingtonpost.com/business/2026/12/19/here-are-3-things-copy-warren-buffetts-160-billion-will/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 19:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#30</span>
+    <div class="article-title-kr">France’s Macron office denies giving job to teen prankster after right-wing outcry</div>
+    <div class="article-title-en">France’s Macron office denies giving job to teen prankster after right-wing outcry</div>
+    
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/frances-macron-office-denies-giving-job-to-teen-prankster-after-right-wing-outcry" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/19 20:17 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
