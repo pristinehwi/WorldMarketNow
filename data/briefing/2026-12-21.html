@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-21 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/21 07:48 KST</div>
+    <div class="header-date">2026-12-21</div>
+    <div class="header-headline">Anthropic 연구 공개 거부에 Nvidia·Musk 반기 — AI 거버넌스 균열 가시화</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">미 상원 칩 수출통제 법안 통과 후 아시아 반도체주 낙폭 및 Nvidia 추가 하락 여부</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">Anthropic·OpenAI 신뢰 균열 — AI 거버넌스 반란과 자금조달 압박 동시 부상</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#4</span>
+    </div>
+    <div class="theme-summary">이번 주 새롭게 부각된 점은 Nvidia·Musk·Sacks 등 업계 핵심 플레이어들이 Anthropic의 AI 연구 비공개 방침에 공개적으로 반기를 들며 'God Emperor Dario'라 조롱한 사건으로, AI 거버넌스 갈등이 단순 학술 논쟁을 넘어 산업 권력 충돌로 비화되고 있다. Anthropic은 차세대 Claude 모델의 연구 결과를 외부에 공개하지 않겠다는 방침을 고수하고 있으며, 이에 대해 Nvidia와 Musk 진영이 연대해 압박하는 구도가 형성됐다. 한편 OpenAI는 대출 기관들로부터 더 가혹한 조건을 요구받고 있으며, 이는 급증하는 손실과 지출에 대한 시장의 신뢰 균열을 반영한다. AI 도입 속도가 빨라질수록 금융 시스템 보안에 대한 우려도 커지고 있으며, NSA는 AI 자기개선 능력이 현행 보안 체계를 압도할 수 있다고 경고하고 있다. AI 사회적 도머리즘(doomism)도 확산 중이나, 정작 Anthropic 창업자는 최근 종말론적 발언을 철회하는 역설적 상황이 연출되고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">AI 칩 수출통제 법안 통과 — Nvidia 공급망 압박과 아시아 반도체 충격파</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #5~#7</span>
+    </div>
+    <div class="theme-summary">미국 상원이 Nvidia를 포함한 첨단 AI 칩의 대중국 수출을 겨냥한 수출통제 법안을 통과시키면서 아시아 증시 반도체 섹터에 즉각적인 하방 압력이 가해지고 있다. 법안은 중국의 AI 기술 접근을 차단하기 위한 미국 입법부의 가장 직접적인 개입으로, 이미 자발적 선적 중단 등의 조치를 취해온 Nvidia에 추가적인 지배구조 리스크를 더한다. Micron은 S&P 500 내 Nvidia에 이어 두 번째로 높은 영업이익을 기록할 것으로 전망되는 등 메모리 반도체 경쟁력이 부각되고 있으나, 전반적인 칩 수급 재편 속에서 수혜 여부는 불확실하다. 아시아 주요국 증시는 미국 칩 규제 확대 소식에 기술주 중심으로 약세가 예상되며, 연말 연휴 단축 거래 주간에 변동성이 집중될 가능성이 높다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">Fed 긴축 경로 불확실성 — 2027년 베팅과 달러·신흥시장 압박 지속</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #8~#10</span>
+    </div>
+    <div class="theme-summary">채권 시장은 연말 연휴를 앞두고 내년 1월 인플레이션 및 고용 데이터를 주시하며 10년물 국채 수익률이 5% 근방에서 고착화될지 여부를 가늠하고 있다. 2027년 Fed 금리 경로에 대한 베팅이 활발해지는 가운데, 10년물 금리가 수십 년 만의 고점 근처에서 유지된다는 것 자체가 장기 긴축 기대를 반영한다. 달러 강세와 Fed 금리 인상 기조는 신흥시장 자산에 직접적인 압박으로 작용하고 있으며, Pimco·BlackRock 등 대형 운용사들은 2027년 신흥시장 전망에 대한 경계를 높이고 있다. Bessent와 Lutnick 간의 공개 갈등은 Trump 행정부 내 경제정책 방향성에 대한 불확실성을 가중시켰으나, Trump 본인은 양측이 사실상 같은 말을 했다며 봉합을 시도하고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">지정학 다층 압박 — 세르비아 폭발·이스라엘 정국·트럼프 선거 보고서</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #11~#14</span>
+    </div>
+    <div class="theme-summary">미국 정보당국이 세르비아 치명적 폭발 사건에 러시아가 개입했다는 증거를 제시했으나, 벨그라드는 12월 27일 대선을 앞두고 전통적 우방 모스크바를 직접 겨냥하는 것을 꺼리고 있어 유럽 지정학 불안이 확대되고 있다. 이스라엘에서는 네타냐후 전 총리가 퇴진 후에도 '끝없는 투쟁'을 선언하며 텔아비브에서 우파 대규모 시위가 발생, 경찰과 충돌로 45명 이상 부상하는 등 정국 혼란이 지속되고 있다. Trump는 선거 사기 및 외국 선거 개입에 관한 보고서가 제출됐다고 주장하며 '적절한 시점'에 기밀 해제하겠다고 밝혀 정치적 불확실성을 고조시키고 있다. 복수의 지정학적 긴장이 동시다발적으로 전개되면서 에너지·방산 등 리스크 헤지 섹터에 대한 관심이 유지되고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">핵 에너지·우주 인프라 비용 재편 — Sellafield 비용 급증과 SpaceX 지연</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #15~#16</span>
+    </div>
+    <div class="theme-summary">영국 Sellafield 핵폐기물 처리장 해체 비용이 단 1년 만에 400억 파운드 급증해 총 1,907억 파운드로 늘어났으며, 완료 시점도 2120년에서 2145년으로 25년 더 연장됐다. 이는 핵에너지 르네상스를 주창하는 흐름 속에서 레거시 핵시설의 천문학적 처리 비용이 얼마나 과소평가돼 왔는지를 적나라하게 보여준다. SpaceX는 세계 최대·최강력 로켓 Starship(전고 124m)의 2단 동시 포획 시도를 또다시 연기하면서, 재사용 발사체 인프라의 상업화 타임라인에 대한 의구심이 커지고 있다. 두 사건 모두 에너지·우주 인프라에 대한 장기 자본 배분의 신뢰성을 시험하는 사례로, 비전통 대안 인프라 투자의 리스크 재평가를 촉발할 수 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #17~#24</span>
+    </div>
+    <div class="theme-summary">이번 주 기타 범주에는 정치·사회적 성격의 기사들이 포함된다. Buffett의 유언장 처리 방식에 대한 Chamath의 비판은 초부유층 자산 이전과 필란트로피 거버넌스 논쟁을 환기한다. 뉴욕 Mamdani 행정부의 전환팀 측근에 2,700만 달러 계약 특혜 의혹, 프랑스 극좌 정당 대상 독극물 테러 음모, 프랑스 연말 시위로 인한 소매 매출 50% 급감, Trump 전 비판자 출신 신임 백악관 보좌관 논란 등이 사회·정치적 맥락으로 묶인다. JD Vance 중간선거 패배 비판과 Grace Meng의 Alphabet·L3Harris 주식 거래 공시는 정치·금융 접점에서 단기 모멘텀 외 뚜렷한 시장 임팩트는 제한적이다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">Anthropic·OpenAI 신뢰 균열 — AI 거버넌스 반란과 자금조달 압박 동시 부상</span>
+    <span class="theme-label-range">Article #1~#4</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">Sacks, 'God Emperor Dario' 조롱 — Nvidia·Musk, Anthropic 반대 대열 합류</div>
+    <div class="article-title-en">Sacks Mocks "God Emperor Dario" As Nvidia, Musk Join Revolt Against Anthropic</div>
+    <div class="article-keypoint">Nvidia·Musk·Sacks, Anthropic 연구 비공개 방침에 공개 반기 — AI 거버넌스 권력 갈등 본격화</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/sacks-mocks-god-emperor-dario-nvidia-musk-join-revolt-against-anthropic" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 05:10 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">'이것이 나를 잠 못 들게 한다': AI 에이전트가 내 은행 계좌와 평생 저축을 비울 수 있을까?</div>
+    <div class="article-title-en">‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?</div>
+    <div class="article-keypoint">NSA, AI 자기개선 능력이 현행 보안 방어 압도 가능성 경고 — 금융 시스템 취약성 부상</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 02:05 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">反Trump Walmart 상속녀, '왕은 없다' 구호에서 反ICE 운동가를 거쳐 AI 종말론자로 전향</div>
+    <div class="article-title-en">Anti-Trump Walmart Heiress Goes From "No Kings" To Anti-ICE Crusader To Full-Blown AI Doomer </div>
+    <div class="article-keypoint">Walmart 상속녀, AI 종말론 전향 — 초부유층 사이 AI 리스크 담론 주류화 신호</div>
+    <a class="article-link" href="https://www.zerohedge.com/political/anti-trump-walmart-heiress-goes-no-kings-anti-ice-crusader-full-blown-ai-doomer" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 07:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">OpenAI, 미래에 대한 의구심 커지며 대출 기관으로부터 더 가혹한 조건 요구받아</div>
+    <div class="article-title-en">OpenAI faces harsher demands from lenders as doubts about its future grow </div>
+    <div class="article-keypoint">OpenAI, 대출 기관으로부터 더 가혹한 조건 요구 — 급증 손실에 AI 수익화 신뢰 균열</div>
+    <a class="article-link" href="https://www.ft.com/content/ca2618e0-3e14-4aa2-b29b-42dc787a4a4f?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 20:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">AI 칩 수출통제 법안 통과 — Nvidia 공급망 압박과 아시아 반도체 충격파</span>
+    <span class="theme-label-range">Article #5~#7</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">Micron이 미국 최대 수익 창출 기업으로 변모한 과정 — 3개 차트로 보다</div>
+    <div class="article-title-en">How Micron morphed into one of America’s biggest moneymakers — in three charts</div>
+    <div class="article-keypoint">Micron, 내년 S&P 500 영업이익 2위 전망 — 칩 규제 환경 속 메모리 경쟁력 부각</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/how-micron-morphed-into-one-of-americas-biggest-moneymakers-in-three-charts-6a10ffa7?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 00:01 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">미국 칩 수출 규제로 아시아 증시 하락 가능성 — 시장 동향</div>
+    <div class="article-title-en">Stocks in Asia May Slip on US Chip Export Curbs: Markets Wrap</div>
+    <div class="article-keypoint">미 상원 칩 수출통제 법안 통과 — 아시아 반도체주 추가 하락 압력 가시화</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-20/stock-market-today-dow-s-p-live-updates" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 07:04 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">미국 상원, Nvidia 우려 속 수출통제 법안 통과</div>
+    <div class="article-title-en">US Senate passes export-control legislation amid Nvidia concerns</div>
+    <div class="article-keypoint">상원, Nvidia 겨냥 AI 칩 수출통제 법안 통과 — 대중국 공급망 재편 압박 입법화</div>
+    <a class="article-link" href="https://www.investing.com/news/stock-market-news/us-senate-passes-exportcontrol-legislation-amid-nvidia-concerns-5097233" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 20:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">Fed 긴축 경로 불확실성 — 2027년 베팅과 달러·신흥시장 압박 지속</span>
+    <span class="theme-label-range">Article #8~#10</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">'다른 말로 표현했을 뿐': Trump, 갈등하는 Bessent와 Lutnick이 '매우 유사한 말'을 했다고 주장</div>
+    <div class="article-title-en">"Maybe In Different Words": Trump Says Feuding Bessent And Lutnick Were Saying "Something Very Similar"</div>
+    <div class="article-keypoint">Bessent-Lutnick 공개 갈등 Trump 중재로 봉합 시도 — 행정부 경제정책 방향성 불확실성 지속</div>
+    <a class="article-link" href="https://www.zerohedge.com/political/maybe-different-words-trump-says-feuding-bessent-and-lutnick-were-saying-something-very" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 04:45 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">채권 트레이더들, 2027년 Fed 베팅을 위해 1월 데이터 주시</div>
+    <div class="article-title-en">Bond Traders Look to January Data With 2027 Fed Bets at Stake</div>
+    <div class="article-keypoint">채권 시장, 2027년 Fed 베팅 위해 1월 인플레·고용 데이터 대기 — 10년물 5% 고착 여부 분기점</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-20/bond-traders-look-to-january-data-with-2027-fed-bets-at-stake" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 05:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">Pimco에서 BlackRock까지: 2027년 신흥시장 최선호 투자처와 주요 리스크</div>
+    <div class="article-title-en">De Pimco a BlackRock: las mejores apuestas en los mercados emergentes para 2027</div>
+    <div class="article-keypoint">Pimco·BlackRock 등 6대 운용사, 달러 강세·Fed 고금리 속 신흥시장 2027년 전망 경계 상향</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-20/de-pimco-a-blackrock-las-mejores-apuestas-en-los-mercados-emergentes-para-2027-mxvvvfeu" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 22:30 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">지정학 다층 압박 — 세르비아 폭발·이스라엘 정국·트럼프 선거 보고서</span>
+    <span class="theme-label-range">Article #11~#14</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">미국 정보당국, 치명적 세르비아 폭발에 러시아 개입 지목</div>
+    <div class="article-title-en">US intelligence points to Russia in deadly Serbian blast</div>
+    <div class="article-keypoint">미 정보당국, 세르비아 폭발에 러시아 개입 지목 — 대선 앞 발칸 지정학 리스크 확대</div>
+    <a class="article-link" href="https://www.ft.com/content/62bc5695-3346-4886-86ac-966604afb562?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 03:28 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">Trump, 선거 사기 및 외국 선거 개입 보고서 제출 완료 주장</div>
+    <div class="article-title-en">Trump claims US report on election fraud and foreign interference submitted</div>
+    <div class="article-keypoint">Trump, 선거 개입 보고서 제출 주장·기밀 해제 예고 — 정치적 불확실성 재점화</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/dec/20/trump-report-election-fraud-interference" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 01:10 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">이스라엘 보안장관, 반정부 시위 속 Netanyahu의 경찰 대상 '혐오 선동' 비난</div>
+    <div class="article-title-en">Israel security minister accuses Netanyahu of ‘inciting hatred’ against police amid anti-government protests – as it happened</div>
+    <div class="article-keypoint">이스라엘 텔아비브 우파 대규모 시위, 경찰과 충돌 45명 부상 — 중동 정국 불안 지속</div>
+    <a class="article-link" href="https://www.theguardian.com/world/live/2026/dec/20/israel-benjamin-netanyahu-protests-gadi-eisenkot-tel-aviv-yair-golan-police-injured-latest-news-updates" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 00:52 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">방금 축출된 Netanyahu, 텔아비브 우파 시위 속 투쟁 지속 선언</div>
+    <div class="article-title-en">Freshly-Ousted Netanyahu Vows to Fight On as Right-Wing Protest Rocks Tel Aviv</div>
+    <div class="article-keypoint">네타냐후 퇴진 후 '끝없는 투쟁' 선언·텔아비브 우파 대규모 시위 — 이스라엘 정국 혼란 심화</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-20/netanyahu-vows-to-fight-on-as-protest-rocks-tel-aviv-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 22:41 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">핵 에너지·우주 인프라 비용 재편 — Sellafield 비용 급증과 SpaceX 지연</span>
+    <span class="theme-label-range">Article #15~#16</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">SpaceX, Starship 로켓 2단 동시 포획 시도 재연기</div>
+    <div class="article-title-en">SpaceX delays attempt at double catch of Starship rocket</div>
+    <div class="article-keypoint">Starship 2단 동시 포획 재연기 — 재사용 발사체 상업화 타임라인 불확실성 확대</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/spacex-delays-attempt-at-double-catch-of-starship-rocket" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 07:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">Sellafield 핵폐기물 처리장 해체 비용, 1년 만에 400억 파운드 급증</div>
+    <div class="article-title-en">Sellafield nuclear waste dump cleanup cost jumps £40bn in a year</div>
+    <div class="article-keypoint">Sellafield 핵폐기물 해체 비용 1년 만에 400억 파운드 급증·완료 25년 연장 — 핵 인프라 비용 과소평가 경종</div>
+    <a class="article-link" href="https://www.theguardian.com/business/2026/dec/20/sellafield-nuclear-waste-dump-cleanup-cost-jumps-40bn-in-a-year" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 16:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #17~#24</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">프랑스 경찰, Melenchon 극좌 정당 대상 테러 음모 관련 십대 2명 구금</div>
+    <div class="article-title-en">French police detain teens over plot against Melenchon's far-left party, Le Monde reports</div>
+    <div class="article-keypoint">프랑스 극좌당 대상 독극물 테러 음모 청소년 구금 — 유럽 정치 긴장 고조</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/french-police-detain-teens-over-plot-against-melenchons-far-left-party-le-monde-reports" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 02:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">측근 챙기기: Mamdani 행정부, 조용히 전환팀 내부자에게 2,700만 달러 지급·뉴욕시민에게 이의제기 불과 수 시간 허용</div>
+    <div class="article-title-en">Homie Hookup: Mamdani Admin Quietly Hands $27M To Transition Team Insiders, Gives New Yorkers Mere Hours To Object</div>
+    <div class="article-keypoint">Mamdani 행정부, 측근 비영리단체에 2,700만 달러 계약 특혜 의혹 — 뉴욕시 거버넌스 리스크</div>
+    <a class="article-link" href="https://www.zerohedge.com/political/homie-hookup-mamdani-admin-quietly-hands-27m-transition-team-insiders-gives-new-yorkers" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 02:40 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">'아버지로서 나의 실패를 보여주는 것': Chamath, Buffett의 냉혹한 유언장 비판</div>
+    <div class="article-title-en">"A Testament To My Failure As A Father": Chamath Rips Buffett's Ice-Cold Will</div>
+    <div class="article-keypoint">Chamath, Buffett 유언장 비판 — 초부유층 자산 이전과 필란트로피 거버넌스 논쟁 점화</div>
+    <a class="article-link" href="https://www.zerohedge.com/personal-finance/testament-my-failure-father-chamath-rips-buffetts-ice-cold-will" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 01:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">시위 충돌 여파 정리에 나선 프랑스 도시들 — 소매업체, 크리스마스 손실 집계</div>
+    <div class="article-title-en">French cities clean up after protest clashes as retailers count Christmas losses</div>
+    <div class="article-keypoint">프랑스 시위로 연말 소매 도심 방문객 50% 급감 — 소비 심리 훼손과 경기 하방 압력</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/french-cities-clean-up-after-protest-clashes-as-retailers-count-christmas-losses" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 20:36 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">'바주카'? '멜론'? 무엇이든 상관없다 — 가족 안전 코드가 AI 사기로부터 당신을 지킬 수 있다</div>
+    <div class="article-title-en">‘Bazooka’? ‘melon’? It doesn’t matter what it is, a family safe word could protect you from AI scams</div>
+    <div class="article-keypoint">AI 보이스 클로닝 사기 확산 — 가족 안전 코드 필요성 등 사회적 대응 본격화</div>
+    <a class="article-link" href="https://www.theguardian.com/money/2026/dec/20/family-safe-word-protect-yourself-from-ai-voice-scams" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 16:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">Grace Meng, Alphabet 매수 및 L3Harris 매도 공시</div>
+    <div class="article-title-en">Grace Meng reports Alphabet purchases and L3Harris sale</div>
+    <div class="article-keypoint">Grace Meng, Alphabet 매수·L3Harris 매도 공시 — 의원 주식 거래 투명성 이슈 환기</div>
+    <a class="article-link" href="https://www.investing.com/news/company-news/grace-meng-reports-alphabet-purchases-and-l3harris-sale-93CH-5097250" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/20 21:01 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">JD Vance, 중간선거 패배로 비판받아 — 시장은 2027년 전망에 주목</div>
+    <div class="article-title-en">JD Vance Criticized for Midterm Losses, Market Looking Ahead for 2027</div>
+    <div class="article-keypoint">JD Vance 중간선거 패배 비판 속 2027년 시장 전망 주목 — 정치 리스크와 시장 연동성 점검</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-20/bloomberg-this-weekend-12-20-2026-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 02:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">신임 백악관 보좌관 Caroline Wren, 2012년 Trump 조롱 트윗 공개 도마 위</div>
+    <div class="article-title-en">New White House staffer Caroline Wren publicly mocked Trump in 2012 tweets</div>
+    <div class="article-keypoint">Trump 전 비판자 출신 신임 백악관 보좌관 논란 — 행정부 내 메시지 일관성 리스크</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/dec/20/trump-staffer-caroline-wren-mocking-tweets" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/21 05:29 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
