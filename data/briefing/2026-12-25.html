@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-25 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/25 07:48 KST</div>
+    <div class="header-date">2026-12-25</div>
+    <div class="header-headline">Trump, AI 칩 수출통제법 서명 확정 — 미중 반도체 전선 재점화</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">Trump 칩 수출통제법 서명 후 중국의 보복 카드(희토류·무역) 범위와 Nvidia 주가 반응 주시</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">Trump AI 칩 수출통제 서명 확정 — 미중 반도체 전선 재점화</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#5</span>
+    </div>
+    <div class="theme-summary">트럼프 대통령이 중국의 첨단 AI 칩 접근을 차단하는 수출통제 법안에 거부권을 행사하지 않겠다고 공식 선언하며 미중 반도체 갈등이 새 국면에 진입했다. 트럼프 본인도 '많은 문제를 야기할 것'이라고 인정했으나 서명 의사를 확인했고, 이는 취약한 무역휴전 국면에서 중국 측의 보복 카드를 자극할 위험이 있다. Nvidia 전 파트너사 Megaspeed는 싱가포르에서 형사 혐의에 직면하고 미국에서도 조사를 받고 있어, 칩 우회 수출 단속이 법제화와 맞물려 가속되는 양상이다. 베이징 입장에서는 희토류 수출 제한이나 무역협상 카드로 대응 여지가 남아 있어, 향후 24~48시간 내 중국 측 반응이 시장 변동성의 핵심 변수가 될 전망이다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">SpaceX·AI 인프라 자본 재편 — Jefferies의 전력주 수혜 분석과 Starlink 군사화 논란</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #6~#8</span>
+    </div>
+    <div class="theme-summary">Jefferies 애널리스트들이 SpaceX의 대규모 지출이 AI 인프라 구축의 최대 동력이 되며 전력 관련 주식에 수혜를 줄 것이라고 분석해, AI 빌드아웃과 우주 인프라의 연결고리가 새롭게 부각됐다. 동시에 SpaceX는 우크라이나의 무단 드론 사용 의혹을 이유로 Starlink 속도를 제한했다고 공식 인정했고, Musk는 이를 비판한 민주당 의원을 '반역자'라고 공격하며 Starlink의 군사·상업 서비스 경계 논란을 증폭시켰다. Starlink(상업)와 Starshield(군사) 간 운용 구분이 쟁점으로 떠오르면서, 우주 인프라 기업의 지배구조와 정치적 리스크가 투자자들의 새로운 모니터링 대상이 됐다. AI 데이터센터 전력 수요와 SpaceX 지출의 연계성은 에너지·유틸리티 섹터 자본 흐름에 직접적 영향을 미칠 변수다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">OpenAI·AI 거버넌스 — 'AI 에이전트 결혼식' 바이럴과 Altman의 연방 감독 촉구</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #9~#12</span>
+    </div>
+    <div class="theme-summary">OpenAI가 고급 AI 에이전트들이 서로 결혼하는 에피소드의 세부 내용과 아트워크를 공개해 'AI 에이전트가 외계 지성'이라는 표현과 함께 바이럴 화제를 모았는데, 이는 AI 능력 과시와 대중 불안 사이의 긴장을 동시에 자극하는 사건이다. Sam Altman CEO는 같은 날 소셜미디어를 통해 연방 정부의 명확한 AI 감독 방향이 필요하다고 촉구하며, AI 거버넌스 공백이 '긴급한 순간'이라고 경고했다. AI 위험에 대한 경고가 '묵시록적 서사'로 추상화되어 정부·기업·국제기구 모두 행동에 나서지 못하고 있다는 비판도 제기되며, 구체적 대응 조치 마련의 시급성이 강조됐다. 창작 영역에서도 Andrew Garfield 주연의 OpenAI 창업 드라마가 주목받으며 AI 산업의 문화적 파급력이 확대되고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">핵에너지·금·은 — 규제 승인·레이저 농축 기술 상장과 대안자산 수요 가속</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #13~#16</span>
+    </div>
+    <div class="theme-summary">레이저 우라늄 농축 기업 LIS Technologies가 상장 직후 핵 규제당국 승인을 받아 주가가 최대 26% 급등하며, 차세대 핵연료 기술에 대한 자본 시장의 관심이 급격히 고조됐다. 일본은 핵에너지 복귀를 추진 중이나 10년 이상의 공백과 복수의 구조적 도전으로 목표 달성이 불투명한 상황이다. 금·은은 디지털 시대의 혼란 속 '필수 보유 자산'으로 재조명받으며 2027년을 향한 대안자산 수요가 강조되고 있다. 이란의 대규모 사이버공격 의혹(프랑스 냉장고 타깃)과 같은 지정학적 사이버 리스크가 실물 자산 선호를 추가적으로 뒷받침하는 구도다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">지정학·정치 리스크 — 우크라이나 휴전 연장 요구·Trump 권위주의 이미지와 자본 불확실성</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #17~#20</span>
+    </div>
+    <div class="theme-summary">젤렌스키 대통령과 유럽 지도자들이 러시아-우크라이나 성탄 휴전을 2주 연장할 것을 촉구했으나, 양측은 초기 휴전 위반을 서로에게 돌리며 실질적 전선 변화는 불투명하다. 트럼프의 대형 초상화 공공 게시가 무솔리니·마오쩌둥 시대의 권위주의 이코노그래피와 비교되며 정치적 상징 논쟁이 확산되고 있다. 트럼프 일가의 부동산·크립토 벤처와 공직 간 경계 모호화도 지속 부각되며, 정책 불확실성이 자본 흐름에 미치는 리스크가 누적되는 양상이다. MUFG 브로커리지가 Morgan Stanley 제휴를 활용해 일본 사업 수익을 3년 내 40% 이상 확대한다는 목표를 제시한 것은, 아시아 금융기관들이 지정학 불확실성 속에서도 글로벌 제휴를 통한 성장을 모색하는 흐름을 보여준다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #21~#30</span>
+    </div>
+    <div class="theme-summary">XPLR Infrastructure는 Ares 인프라 펀드 계열사가 주당 11달러에 인수하기로 합의하며 프리마켓에서 약 95% 급등했다. SK Hynix는 별도의 주가 하락 압력에 직면했으며, Citadel Securities는 SEC의 '최우선 가격' 규정을 지키기 위해 소송을 제기했다. Things 앱이 ChatGPT·Claude와 연동돼 AI 비서를 통한 일정 관리가 가능해지는 등 AI의 생산성 도구화가 가속되고 있다. 콩고 홍수로 115명 사망, 아마존 호수 가뭄, 네덜란드 법원의 Meta 스마트글라스 판매 금지 등 비시장 이슈들도 산재해 있다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">Trump AI 칩 수출통제 서명 확정 — 미중 반도체 전선 재점화</span>
+    <span class="theme-label-range">Article #1~#5</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">Trump, 중국의 첨단 AI 칩 접근 차단 법안 승인 의사 밝혀</div>
+    <div class="article-title-en">Trump says he will approve crackdown on Chinese access to advanced AI chips</div>
+    <div class="article-keypoint">Trump, AI 칩 수출통제법 서명 확정 — 미중 무역 긴장 재점화 임박</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/dec/24/trump-china-chip-crackdown-cuba-military" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 06:41 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">Trump, 대중 AI 칩 수출통제 법안 서명 예정 — 취약한 무역휴전에 파장</div>
+    <div class="article-title-en">Trump set to impose export controls on AI chips to China</div>
+    <div class="article-keypoint">Trump, 칩 수출통제법 거부권 포기 — '문제 많다' 인정하면서도 서명 의사 확인</div>
+    <a class="article-link" href="https://www.ft.com/content/a1c420b6-a0a0-48f5-8b28-5b22ade35aa2?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 07:09 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">Trump, 미국 칩 수출통제 법안 거부권 행사 않겠다고 밝혀 — NBC News</div>
+    <div class="article-title-en">Trump says will not veto US chip export control Bill, reports NBC News</div>
+    <div class="article-keypoint">China, 미국 칩 수출통제 강력 반대 — 무역 긴장 고조 속 보복 카드 가능성 주시</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/trump-says-will-not-veto-us-chip-export-control-bill-reports-nbc-news" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 05:13 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">'거부권 기계' Trump, 결국 Nvidia 법안 서명 — 이제 공은 베이징으로</div>
+    <div class="article-title-en">"Veto Machine" Trump To Sign The Nvidia Bill After All, And Now It's Beijing's Move</div>
+    <div class="article-keypoint">Trump, Nvidia 칩 법안 서명 확정 — 중국의 대응 카드가 다음 시장 변수</div>
+    <a class="article-link" href="https://www.zerohedge.com/ai/veto-machine-trump-sign-nvidia-bill-after-all-and-now-its-beijings-move" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 03:14 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">Nvidia 전 파트너 Megaspeed, 싱가포르에서 형사 혐의 직면</div>
+    <div class="article-title-en">Former Nvidia Partner Megaspeed Faces Criminal Charges in Singapore</div>
+    <div class="article-keypoint">Nvidia 전 파트너 Megaspeed, 싱가포르 형사 혐의·미국 조사 — 칩 우회 수출 단속 가속</div>
+    <a class="article-link" href="https://www.wsj.com/world/asia/former-nvidia-partner-megaspeed-faces-criminal-charges-in-singapore-28112c09?mod=rss_Technology" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 20:19 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">SpaceX·AI 인프라 자본 재편 — Jefferies의 전력주 수혜 분석과 Starlink 군사화 논란</span>
+    <span class="theme-label-range">Article #6~#8</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">SpaceX, AI 인프라 구축의 최대 기여자로 부상 — 수혜 가능 종목은?</div>
+    <div class="article-title-en">SpaceX stands to be the biggest contributor to the AI buildout — and these stocks could benefit</div>
+    <div class="article-keypoint">SpaceX 지출이 AI 전력 인프라 수혜주 촉매 — Jefferies, 전력주 재점화 분석</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/spacex-stands-to-be-the-biggest-contributor-to-the-ai-buildout-and-these-stocks-could-benefit-1d919c16?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 04:08 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">Musk, Starlink 우크라이나 제한 왜곡 시도한 민주당 Panetta 의원 맹비난</div>
+    <div class="article-title-en">Musk Blasts Democrat Rep. Panetta's Desperate Attempt To Spin Starlink Restrictions In Ukraine  </div>
+    <div class="article-keypoint">Musk, Starlink 우크라이나 제한 비판 의원을 '반역자' 공격 — 정치·군사 갈등 고조</div>
+    <a class="article-link" href="https://www.zerohedge.com/geopolitical/spacex-fires-back-msms-misinformation-campaign-exposes-extensive-unauthorized-starlink" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 06:15 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">SpaceX, 무단 드론 사용 의혹으로 우크라이나 Starlink 속도 제한 인정</div>
+    <div class="article-title-en">SpaceX says it slowed Starlink in Ukraine over unauthorised drone use</div>
+    <div class="article-keypoint">SpaceX, 10월 무단 드론 사용 의혹 이유로 우크라이나 Starlink 속도 제한 공식 인정</div>
+    <a class="article-link" href="https://www.theguardian.com/science/2026/dec/23/spacex-starlink-ukraine-drone-use" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 14:02 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">OpenAI·AI 거버넌스 — 'AI 에이전트 결혼식' 바이럴과 Altman의 연방 감독 촉구</span>
+    <span class="theme-label-range">Article #9~#12</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">OpenAI AI 에이전트 결혼식의 내막: '이들은 외계 지성이다'</div>
+    <div class="article-title-en">An inside look at OpenAI’s viral wedding of AI agents: ‘These are alien minds’</div>
+    <div class="article-keypoint">OpenAI AI 에이전트 결혼 에피소드 공개 — '외계 지성' 발언이 거버넌스 논쟁 가속</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/an-inside-look-at-openais-viral-wedding-of-ai-agents-these-are-alien-minds-453683f1?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 06:03 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">AI 광기를 멈춰라</div>
+    <div class="article-title-en">Stop the AI Madness</div>
+    <div class="article-keypoint">AI 위험 경고가 추상적 서사에 머물러 정부·기업 행동 부재 — 구체적 규제 공백 경고</div>
+    <a class="article-link" href="https://www.project-syndicate.org/commentary/concrete-steps-that-can-be-taken-to-mitigate-the-ai-threat-by-anne-marie-slaughter-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 20:23 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">'지금은 긴급한 순간': OpenAI CEO Sam Altman, AI 감독 강화 촉구</div>
+    <div class="article-title-en">‘This is an urgent moment’: OpenAI chief Sam Altman calls for greater AI oversight</div>
+    <div class="article-keypoint">Altman, 연방 AI 감독 체계 명확화 촉구 — '긴급한 순간' 강조로 정책 압박 가속</div>
+    <a class="article-link" href="https://www.theguardian.com/technology/2026/dec/24/openai-sam-altman-ai" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 03:55 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">'Artificial', 진짜 드라마를 선보이다</div>
+    <div class="article-title-en">‘Artificial’ Offers Real Drama</div>
+    <div class="article-keypoint">Andrew Garfield 주연 OpenAI 드라마 — AI 산업 서사의 문화적 파급력 확대</div>
+    <a class="article-link" href="https://www.wsj.com/tech/ai/artificial-offers-real-drama-b556833c?mod=rss_Technology" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 06:35 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">핵에너지·금·은 — 규제 승인·레이저 농축 기술 상장과 대안자산 수요 가속</span>
+    <span class="theme-label-range">Article #13~#16</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">혼돈의 디지털 시대, 실물 금·은은 '필수 보유 자산'</div>
+    <div class="article-title-en">Physical Gold And Silver Are "Must Owns" In This Chaotic Digital Age</div>
+    <div class="article-keypoint">금·은, 디지털 혼란 속 2027년 필수 보유 자산으로 재조명 — 실물 대안자산 수요 확대</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/physical-gold-and-silver-are-must-owns-chaotic-digital-age" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 04:15 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">핵 규제당국 조치에 신규 우라늄 주식 25% 이상 급등</div>
+    <div class="article-title-en">Nuclear Regulators Just Did Something That Sent This Brand-New Uranium Stock Soaring Over 25%</div>
+    <div class="article-keypoint">LIS Technologies, 규제 승인 직후 주가 최대 26% 급등 — 레이저 우라늄 농축 기술 주목</div>
+    <a class="article-link" href="https://www.zerohedge.com/energy/nuclear-regulators-just-did-something-sent-brand-new-uranium-stock-soaring-over-25" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 01:45 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">일본의 핵에너지 부활, 시간이 촉박하다</div>
+    <div class="article-title-en">Japan’s Nuclear Comeback Is Running Out of Time</div>
+    <div class="article-keypoint">일본 핵에너지 복귀 계획, 구조적 도전으로 목표 달성 불투명 — 에너지 전환 지연 리스크</div>
+    <a class="article-link" href="https://oilprice.com/Alternative-Energy/Nuclear-Power/Japans-Nuclear-Comeback-Is-Running-Out-of-Time.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 05:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">Macron, 이란 대통령에게 프랑스 대상 '적대 행위' 중단 요청</div>
+    <div class="article-title-en">Macron says he asked Iranian president to stop 'hostile actions' against France</div>
+    <div class="article-keypoint">Macron, 이란 대규모 사이버공격 의혹 항의 — 국가 주도 사이버전 지정학 리스크 부상</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/24/macron-says-he-asked-iranian-president-to-stop-hostile-actions-against-france_6811972_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 23:11 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">지정학·정치 리스크 — 우크라이나 휴전 연장 요구·Trump 권위주의 이미지와 자본 불확실성</span>
+    <span class="theme-label-range">Article #17~#20</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">Trump의 권위주의적 아이코노그래피</div>
+    <div class="article-title-en">Trump’s Authoritarian Iconography</div>
+    <div class="article-keypoint">트럼프 대형 초상화 공공 게시 — 권위주의 아이코노그래피 비교 논쟁 확산</div>
+    <a class="article-link" href="https://www.project-syndicate.org/commentary/trump-uses-authoritarian-visual-language-to-manipulate-perceptions-by-vanessa-badre-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 00:52 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">젤렌스키·유럽 지도자들, 러시아-우크라이나 휴전 연장 촉구</div>
+    <div class="article-title-en">Zelenskyy and European leaders call for Russia-Ukraine ceasefire extension</div>
+    <div class="article-keypoint">젤렌스키·유럽, 러시아 성탄 휴전 2주 연장 촉구 — 초기 휴전 위반 논란으로 실현 불투명</div>
+    <a class="article-link" href="https://www.theguardian.com/world/2026/dec/24/zelenskyy-calls-for-two-week-christmas-ceasfire-between-ukraine-and-russia" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 22:52 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">부동산에서 크립토까지 — Trump, 공직과 사익의 경계를 지속적으로 흐리다</div>
+    <div class="article-title-en">From real estate to crypto, Trump blurs line between public office and private profit</div>
+    <div class="article-keypoint">Trump, 부동산·크립토로 공사 경계 지속 모호화 — 정책 이해충돌 리스크 누적</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/economy/article/2026/12/24/from-real-estate-to-crypto-trump-blurs-line-between-public-office-and-private-profit_6811906_19.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 20:42 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">MUFG 브로커리지, Morgan Stanley 제휴 활용해 수익 목표 상향</div>
+    <div class="article-title-en">MUFG Brokerage Sets Higher Revenue Goal on Morgan Stanley Ties</div>
+    <div class="article-keypoint">MUFG 브로커리지, Morgan Stanley 제휴로 일본 수익 3년 내 40% 확대 목표 제시</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-24/mufg-brokerage-sets-higher-revenue-goal-on-morgan-stanley-ties" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 00:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #21~#30</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">XPLR Infrastructure 급등, SK Hynix 하락 | 주요 종목 동향</div>
+    <div class="article-title-en">XPLR Infrastructure Soars, SK Hynix Down | Stock Movers</div>
+    <div class="article-keypoint">XPLR Infrastructure 주당 $11 인수 합의 — 프리마켓 약 95% 급등, SK Hynix 하락</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-24/xplr-infrastructure-soars-sk-hynix-down-stock-movers-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 00:41 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">Western Gold, 1차 트랜치 완료 — CAD$1.56M 조달</div>
+    <div class="article-title-en">Western Gold closes first tranche, raises CAD$1.56M</div>
+    <div class="article-keypoint">Western Gold, 첫 번째 트랜치 완료 — CAD$1.56M 조달로 소형 금 개발사 자금 확보</div>
+    <a class="article-link" href="https://www.investing.com/news/company-news/western-gold-closes-first-tranche-raises-cad156m-93CH-5104041" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 22:04 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">인기 할 일 앱 Things, ChatGPT·Claude와 연동 지원</div>
+    <div class="article-title-en">Popular to-do app Things now works with ChatGPT and Claude</div>
+    <div class="article-keypoint">ChatGPT·Claude가 Things 앱 연동 — AI 비서의 생산성 플랫폼 침투 가속</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 00:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">'커스터드 60리터': 수 주간의 사이버 공격 이후 Woolworths의 성탄절 전야 이색 할인</div>
+    <div class="article-title-en">‘Sixty litres of custard’: Woolworths’ ‘weird’ Christmas Eve bargains after weeks of cyber-attack drama</div>
+    <div class="article-keypoint">Woolworths 사이버 공격 후유증 — 식품 재고 혼란으로 소매 운영 리스크 가시화</div>
+    <a class="article-link" href="https://www.theguardian.com/business/2026/dec/24/sixty-litres-of-custard-woolworths-weird-christmas-eve-bargains-after-weeks-of-cyber-attack-drama" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 15:59 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">Citi, Celsius 목표주가 $48로 상향 — 브랜드 회복·Alani Nu 성장 반영</div>
+    <div class="article-title-en">Citi raises Celsius price target to $48, sees brand recovery and Alani Nu growth</div>
+    <div class="article-keypoint">Citi, Celsius 목표주가 $48로 상향 — 브랜드 회복·Alani Nu 성장 반영</div>
+    <a class="article-link" href="https://www.investing.com/news/stock-market-news/citi-raises-celsius-price-target-to-48-sees-brand-recovery-and-alani-nu-growth-5104042" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 22:15 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">네덜란드 법원, Meta '변태 안경' 판매 금지 — 공공 프라이버시 침해 위험 이유</div>
+    <div class="article-title-en">Dutch court bans sale of Meta ‘pervert glasses,’ citing public privacy risks</div>
+    <div class="article-keypoint">네덜란드 법원, Meta 스마트글라스 판매 금지 — 웨어러블 프라이버시 규제 선례 형성</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 22:45 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#27</span>
+    <div class="article-title-kr">미국 이민 단속 요원에게 총격 당한 베네수엘라인, 3개월 구금 후 석방</div>
+    <div class="article-title-en">Venezuelan man shot by US immigration agent in Texas is released from federal custody</div>
+    <div class="article-keypoint">미국 이민단속 과정 총격 베네수엘라인, 3개월 구금 후 석방 — 이민 정책 갈등 지속</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/venezuelan-man-shot-by-us-immigration-agent-in-texas-is-released-from-federal-custody" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 14:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#28</span>
+    <div class="article-title-kr">Citadel Securities, 고객 가격 오도로 $2,260만 제재 전력에도 SEC 상대로 '최우선 가격' 규정 수호 소송</div>
+    <div class="article-title-en">Citadel Securities, Which Once Paid $22.6 Million For Misleading Clients On Pricing, Takes SEC To Court To Save "Best Price" Rule</div>
+    <div class="article-keypoint">Citadel Securities, SEC '최우선 가격' 규정 지키기 위해 법원 소송 제기</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/citadel-securities-which-once-paid-226-million-misleading-clients-pricing-takes-sec-court" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/24 23:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#29</span>
+    <div class="article-title-kr">엘니뇨 가뭄으로 브라질 아마존 호수 고갈 — 연구진 경고</div>
+    <div class="article-title-en">Brazil Amazon lakes are drying amid El Nino-fuelled drought, researchers say</div>
+    <div class="article-keypoint">브라질 아마존 엘니뇨 가뭄 — 호수 고갈로 생태·공급망 리스크 가시화</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/brazil-amazon-lakes-are-drying-amid-el-nino-fueled-drought-researchers-say" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 04:28 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#30</span>
+    <div class="article-title-kr">이번 주 콩고 수도 홍수로 115명 사망 — 보건부 보고서</div>
+    <div class="article-title-en">Floods kill 115 in Congo's capital this week, health ministry report shows</div>
+    <div class="article-keypoint">콩고 수도 홍수로 115명 사망 — 기후 재난의 인도주의·정치 불안 연계 위험</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/floods-kill-115-in-congos-capital-this-week-health-ministry-report-shows" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/25 02:30 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
