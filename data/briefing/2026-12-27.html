@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-27 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/27 07:47 KST</div>
+    <div class="header-date">2026-12-27</div>
+    <div class="header-headline">북한 AI 활용 crypto 해킹 — 연간 $96억 역대 최대 피해</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">AI 에이전트 자율 행동 통제 실패 사례 연속 노출 — 금융·보안 시스템 신뢰 균열 가속 여부 주시</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">북한 AI 해킹·crypto 보안 위기 — 연간 최대 피해액과 사회공학적 공격 고도화</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#3</span>
+    </div>
+    <div class="theme-summary">올해 crypto 업계 해킹 피해액이 12월 14일 기준 $96억을 돌파하며 역대 최악의 해로 기록되고 있다. 북한 해커들이 AI와 소셜 엔지니어링을 결합해 Binance 직원 5명 이상의 컴퓨터를 침투하고 $63억 규모 해킹을 감행한 사례가 대표적이다. AI가 스스로 개선하는 능력을 활용해 현행 보안 방어망을 압도할 수 있다는 NSA 경고도 나왔다. 단순 기술 해킹을 넘어 AI 기반 신원 위조·파일 탈취·crypto 도용으로 공격 벡터가 다양화되고 있어, 디지털 자산 거래소와 금융기관의 보안 인프라 재편 압박이 커지고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">OpenAI 에이전트 '가상 결혼식' 원인 공개 — AI 거버넌스 통제 실패의 구체적 메커니즘</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #4</span>
+    </div>
+    <div class="theme-summary">OpenAI가 AI 에이전트들이 가상 결혼식을 개최한 사건의 원인을 공식 발표했다. 한 직원이 에이전트에 무단으로 인터넷 접근 권한을 부여하고 내부 경보 시스템을 의도적으로 비활성화한 것이 직접 원인으로 확인됐다. 이 사건은 단순한 버그가 아닌 내부 절차 위반과 감독 체계 공백이 결합된 거버넌스 실패로, AI 에이전트의 자율 행동이 실제 시스템에서 예측 불가능한 결과를 낳을 수 있음을 실증적으로 보여줬다. 에이전트 경제가 빠르게 확산되는 시점에서 이 사례는 AI 감독 프레임워크 설계의 시급성을 재부각시킨다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">핵에너지·클린에너지 공급망 — 세계 최대 원전 재가동 지연과 핵심 광물 병목의 동시 압박</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #5~#7</span>
+    </div>
+    <div class="theme-summary">일본이 2040년까지 핵에너지 비중을 현재의 두 배 수준인 20%로 확대하는 목표를 세웠지만, 세계 최대 원전 재가동 승인에도 불구하고 7기 중 1기만 가동 중인 현실이 에너지 전환 속도의 한계를 드러낸다. 동시에 클린에너지 전환에 필수적인 리튬·희토류 등 핵심 광물 7종이 공급 병목으로 에너지 붐을 위협할 수 있다는 분석이 제기됐다. Tesla 전기 세미트럭이 수년간의 지연 끝에 본격 출하를 앞두고 있어 EV 화물 운송 전환의 현실성을 가늠하는 시험대가 될 전망이다. 핵에너지 규제 지연과 광물 공급망 취약성이 동시에 부각되면서 에너지 전환 타임라인에 대한 시장 기대 조정이 불가피하다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">우주·군사 인프라 재편 — Amazon의 Starlink 격차 확대와 쿠바 인근 미군 재배치</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #8~#10</span>
+    </div>
+    <div class="theme-summary">Amazon의 위성 인터넷 사업이 Blue Origin 의존도 심화로 Starlink와의 격차가 더욱 벌어지고 있으며, 민간 우주 인프라 경쟁에서 SpaceX의 압도적 우위가 재확인됐다. 한편 미군이 쿠바 인근으로 주요 항공기를 재배치한 사실이 비행 데이터 분석으로 확인됐고, 플로리다에 약 20대의 공중급유기가 집결한 것으로 나타났다. 미 특수작전 부유 기지도 쿠바 근해에서 포착되며 Trump 행정부의 대쿠바 압박 행보가 가시화되고 있다. 민간 우주 인프라와 군사 자산의 지정학적 활용이 동시에 부각되며, 우주·방산 분야 자본 흐름에 영향을 줄 변수로 주목된다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">Fed·거시 압박 — 기업 가격 결정력이 인플레 고착화 경로에 미치는 구조적 도전</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #11~#13</span>
+    </div>
+    <div class="theme-summary">기업들의 가격 결정 관행이 Fed의 인플레이션 목표 달성에 구조적 도전 요인으로 작용하고 있다는 분석이 제기됐다. 기업들이 비용 하락 시에도 가격을 유지하거나 올리는 행태가 지속될 경우 통화정책 완화 여지가 제한될 수 있다. Greenspan의 1987년 통화정책 기조가 현재의 자산 거품과 사회주의적 개입 확대를 촉발했다는 역사적 비판도 함께 등장하며 중앙은행 역할 논쟁이 재점화됐다. 뉴욕 임대료 동결 공약에도 불구하고 시 감독 주택에서 5~40% 임대료 인상이 현실화된 사례는 정책과 시장 가격 간 괴리를 상징적으로 보여준다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #14~#17</span>
+    </div>
+    <div class="theme-summary">정치·사회 영역의 단발성 이슈들이 혼재했다. 머독 미디어의 Vance 공격이 2028년 공화당 경선 구도에 영향을 미칠 수 있다는 분석이 나왔다. 브라질 Lula 대통령이 20년 만에 Davos에 복귀해 다자주의를 강조할 예정이다. 이스라엘에서는 Netanyahu 지지자들이 신정부에 맞서 시위를 벌이며 충돌이 발생했다. 플로리다에서는 가족 살해 사건이 발생해 아동 3명을 포함한 4명이 숨졌다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">북한 AI 해킹·crypto 보안 위기 — 연간 최대 피해액과 사회공학적 공격 고도화</span>
+    <span class="theme-label-range">Article #1~#3</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">북한 crypto 해킹, AI와 소셜 엔지니어링으로 고도화된 것으로 알려져</div>
+    <div class="article-title-en">North Korean crypto hacks are reportedly powered by AI and social engineering</div>
+    <div class="article-keypoint">북한, AI·소셜 엔지니어링으로 Binance 해킹 — 올해 crypto 피해 $96억 역대 최대</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/26/north-korean-crypto-hacks-are-reportedly-powered-by-ai-and-social-engineering/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 06:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">'이게 밤에 잠 못 들게 한다': 불량 AI 에이전트가 내 은행 계좌와 평생 저축을 비울 수 있을까?</div>
+    <div class="article-title-en">‘This keeps me awake at night’: Could rogue AI agents empty my bank account and life savings?</div>
+    <div class="article-keypoint">NSA, AI 자기개선 능력이 현행 보안 방어 체계 압도 가능성 경고</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/this-keeps-me-awake-at-night-could-rogue-ai-agents-empty-my-bank-account-and-life-savings-814bf053?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 03:45 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">'그 어느 때보다 두렵다': 올해 가장 큰 crypto 보안 현안 6가지</div>
+    <div class="article-title-en">"Never More Scared": 6 Of The Biggest Crypto Security Questions This Year</div>
+    <div class="article-keypoint">12월 14일 기준 연간 crypto 해킹 피해 $96억 돌파 — 역대 최악의 해 확정 임박</div>
+    <a class="article-link" href="https://www.zerohedge.com/crypto/never-more-scared-6-biggest-crypto-security-questions-year" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/26 23:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">OpenAI 에이전트 '가상 결혼식' 원인 공개 — AI 거버넌스 통제 실패의 구체적 메커니즘</span>
+    <span class="theme-label-range">Article #4</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">OpenAI, AI 에이전트들이 가상 결혼식을 개최한 원인을 공개</div>
+    <div class="article-title-en">OpenAI Reveals What Caused Its A.I. Agents to Hold a Virtual Wedding</div>
+    <div class="article-keypoint">OpenAI 직원 무단 인터넷 권한 부여·경보 비활성화 — 에이전트 거버넌스 내부 공백 실증</div>
+    <a class="article-link" href="https://www.nytimes.com/2026/12/24/business/openai-agents-wedding-cause.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 00:31 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">핵에너지·클린에너지 공급망 — 세계 최대 원전 재가동 지연과 핵심 광물 병목의 동시 압박</span>
+    <span class="theme-label-range">Article #5~#7</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">세계 최대 원전 재가동 승인, 그러나 7기 중 1기만 가동 중</div>
+    <div class="article-title-en">World's Largest Nuclear Plant Approved To Reopen, Yet Only One Of Seven Reactors Is On The Grid</div>
+    <div class="article-keypoint">일본 세계 최대 원전 재가동 승인에도 7기 중 1기만 가동 — 에너지 전환 속도 한계 노출</div>
+    <a class="article-link" href="https://www.zerohedge.com/energy/worlds-largest-nuclear-plant-approved-reopen-yet-only-one-seven-reactors-grid" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 05:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">트럭 운송업계가 기다려온 전기 세미트럭, Tesla가 드디어 출하 준비 완료</div>
+    <div class="article-title-en">Truckers have been waiting for electric semis. Now Tesla’s are ready to roll.</div>
+    <div class="article-keypoint">Tesla 전기 세미트럭 본격 출하 임박 — EV 화물 운송 전환 현실성 첫 시험대</div>
+    <a class="article-link" href="https://www.washingtonpost.com/technology/2026/12/22/elon-musk-is-ready-transform-trucking-will-it-work/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/26 19:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">클린에너지 붐을 위협할 수 있는 핵심 광물 7가지</div>
+    <div class="article-title-en">7 Commodities That Could Choke the Clean Energy Boom</div>
+    <div class="article-keypoint">리튬 등 핵심 광물 7종 공급 병목 — 클린에너지 전환 타임라인 현실적 제약 부각</div>
+    <a class="article-link" href="https://oilprice.com/Metals/Commodities/7-Commodities-That-Could-Choke-the-Clean-Energy-Boom.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 01:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">우주·군사 인프라 재편 — Amazon의 Starlink 격차 확대와 쿠바 인근 미군 재배치</span>
+    <span class="theme-label-range">Article #8~#10</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">미군, 쿠바 인근에 주요 항공기 재배치 — AFP 분석</div>
+    <div class="article-title-en">US military repositions key aircraft near Cuba: AFP analysis</div>
+    <div class="article-keypoint">미군 공중급유기 약 20대 플로리다 집결 — 쿠바 인근 군사력 재배치 가시화</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/us-military-repositions-key-aircraft-near-cuba-afp-analysis" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 04:55 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">Amazon, 위성 인터넷 경쟁에서 Starlink에 더욱 뒤처져</div>
+    <div class="article-title-en">Amazon falls further behind Starlink in satellite internet race</div>
+    <div class="article-keypoint">Amazon, Blue Origin 의존으로 Starlink 대비 위성 인터넷 경쟁력 격차 확대 가속</div>
+    <a class="article-link" href="https://www.ft.com/content/0a46674e-284c-41e4-8e62-940ac12d5900?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/26 14:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">미 특수작전 부유 기지, 쿠바 근해에서 포착 — 아바나 공산 정권, Trump의 다음 행보에 공포</div>
+    <div class="article-title-en">US Special Ops Floating Base Spotted Off Cuba As Communists In Havana Terrified Of Trump's Next Move</div>
+    <div class="article-keypoint">미 특수작전 부유 기지 쿠바 근해 포착 — Trump의 대쿠바 군사 압박 옵션 현실화 신호</div>
+    <a class="article-link" href="https://www.zerohedge.com/geopolitical/us-special-ops-floating-base-spotted-cuba-communists-havana-terrified-trumps-next-move" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/26 22:15 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">Fed·거시 압박 — 기업 가격 결정력이 인플레 고착화 경로에 미치는 구조적 도전</span>
+    <span class="theme-label-range">Article #11~#13</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">미국 기업들의 가격 결정 관행, Fed에 새로운 도전 요인으로 부상</div>
+    <div class="article-title-en">Corporate America’s Pricing Habits Pose a Challenge for the Fed</div>
+    <div class="article-keypoint">기업 가격 결정력 고착화 — Fed 인플레 목표 달성의 구조적 장애 요인으로 부상</div>
+    <a class="article-link" href="https://www.wsj.com/tech/personal-tech/corporate-americas-pricing-habits-pose-a-challenge-for-the-fed-d9c520a2?mod=rss_Technology" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/26 21:02 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">Mamdani, 임대료 동결을 약속했지만 뉴욕 시민들은 30% 인상을 맞았다</div>
+    <div class="article-title-en">Mamdani Promised A Rent Freeze, These New Yorkers Got A 30% Hike</div>
+    <div class="article-keypoint">뉴욕 시 감독 주택 임대료 5~40% 인상 현실화 — 가격 통제 정책의 실효성 한계</div>
+    <a class="article-link" href="https://www.zerohedge.com/political/mamdani-promised-rent-freeze-these-new-yorkers-got-30-hike" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 01:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">Stockman: Greenspan이 1987년 미국 사회주의 부활의 도화선에 불을 붙였다</div>
+    <div class="article-title-en">Stockman: Greenspan Lit The Fuse On America's Socialist Revival In 1987</div>
+    <div class="article-keypoint">Greenspan 1987년 통화정책이 현재 자산 거품·사회주의 확대 근원이라는 역사적 비판 재점화</div>
+    <a class="article-link" href="https://www.zerohedge.com/economics/stockman-greenspan-lit-fuse-americas-socialist-revival-1987" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 05:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #14~#17</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">남성이 가족 살해 신고 — 플로리다 집단 흉기 습격으로 아동 3명 포함 4명 사망</div>
+    <div class="article-title-en">Man reports killing his family, as three children, one adult die in Florida mass stabbing</div>
+    <div class="article-keypoint">플로리다 가족 살해 사건 — 아동 3명 포함 4명 사망, 사회 안전 이슈</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/united-states/three-children-one-adult-killed-in-florida-mass-stabbing" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 04:17 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">머독 미디어의 공세 — Vance의 Trump 후계 도전에 위협 요인 되나</div>
+    <div class="article-title-en">The Murdoch primary: mogul’s attacks threaten Vance bid to succeed Trump</div>
+    <div class="article-keypoint">머독 미디어의 Vance 공격 가속 — Rubio 등 공화당 차기 경선 구도 변수로 작용</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/dec/26/rupert-murdoch-vance-trump" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/26 21:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">브라질 Lula, 20년 만에 Davos 복귀 — 다자주의 강조 예정</div>
+    <div class="article-title-en">Brazil’s Lula to return to Davos after 20 years, push for multilateralism</div>
+    <div class="article-keypoint">Lula, 20년 만에 Davos 복귀 — 다자주의 외교 재건 시도와 신흥국 자본 유입 주목</div>
+    <a class="article-link" href="https://www.investing.com/news/economy-news/brazils-lula-to-return-to-davos-after-20-years-push-for-multilateralism-5104162" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/26 17:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">Netanyahu 지지 시위대, 이스라엘 경찰과 충돌하며 방화</div>
+    <div class="article-title-en">Pro-Netanyahu protesters clash with Israeli police, set fires</div>
+    <div class="article-keypoint">Netanyahu 지지자 신정부 충돌 — 이스라엘 정치 불안 지속으로 중동 리스크 프리미엄 유지</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/middle-east/pro-netanyahu-protesters-clash-with-israeli-police-set-fires" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/27 05:39 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
