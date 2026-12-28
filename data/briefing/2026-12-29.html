@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2026-12-29 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2026/12/29 07:48 KST</div>
+    <div class="header-date">2026-12-29</div>
+    <div class="header-headline">미국, 쿠바 군사시설 폭격 — 지정학 리스크 전면 확산</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">쿠바 공습 여파·칩 수출통제법 발효 후 중국 보복 카드 범위 및 Fed 의사록 공개 주시</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">미국 쿠바 공습 — 갑작스러운 군사 행동이 에너지·금융시장 전반 강타</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#7</span>
+    </div>
+    <div class="theme-summary">오늘 가장 갑작스럽게 부각된 변수는 미국이 쿠바 하바나 군사시설을 폭격한 사건으로, 최근 반복된 지정학 테마와 달리 실제 미군의 직접 공격이 현실화됐다는 점에서 질적으로 다른 충격이다. 멕시코만 에너지 수출의 거의 전량이 쿠바 인근을 통과해야 하는 구조상, 이번 쿠바 해역 긴장은 천연가스·LNG 공급망 교란 우려와 함께 공급 과잉 역설적 공포(운반 차질로 인한 역내 수급 왜곡)를 동시에 촉발했다. 비트코인을 포함한 위험자산과 크립토 연계 주식이 일제히 하락했고, 미국 증시도 하락 압력을 받았다. 각국 정부는 대부분 미국의 군사 행동을 즉각 규탄했으며, 미국 정부는 쿠바 내 자국 시민에게 은신 명령을 내렸다. 이번 사태는 Trump의 베네수엘라·쿠바 강경 노선이 실제 군사적 행동으로 전환된 첫 사례로, 중남미 지정학 리스크 프리미엄의 구조적 재평가를 촉구하고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">AI 칩 수출통제법 발효 — 반도체·희토류·대만 리스크 연쇄 충격</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #8~#13</span>
+    </div>
+    <div class="theme-summary">Trump가 AI 칩 수출통제법(ECMA)에 서명하지 않은 채 발효를 허용하면서, 중국의 고성능 AI 칩 접근을 차단하는 조치가 현실화됐다. Trump는 동시에 이 법이 중국의 대만 침공을 '불가피'하게 만들 수 있다고 경고하며 세계대전 가능성까지 언급했으나, 대만은 이를 즉각 반박했다. 중국의 보복 카드로 희토류 수출 제한 가능성이 부각되면서 서방 희토류 채굴주가 급등한 반면, 광학·반도체 관련주는 하락했다. Nvidia AI 칩 밀수 사건으로 싱가포르 당국이 Megaspeed를 기소하는 등 수출통제 집행이 실제로 작동하고 있음이 확인됐다. 반도체 공급망 재편 압박이 단기 무역 충격을 넘어 지정학적 군사 위기론으로까지 확전되는 양상이다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">Fed·거시 — 연말 단축 주간 의사록 공개와 소비 퍼즐 재점검</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #14~#16</span>
+    </div>
+    <div class="theme-summary">연말 단축 주간임에도 Fed 의사록 공개, 중국 PMI, 1,830억 달러 규모의 국채 공급이 예정되어 있어 시장의 거시적 주목도가 높다. Fed는 경기 부양책이 소비에 미치는 시차 효과와 미시-거시 소비 불일치 퍼즐을 분석한 연구 논문을 공개했으며, 이는 향후 금리 경로 판단에서 소비 데이터 해석의 복잡성을 시사한다. Trump는 Fed를 '미국 최대의 적'으로 규정하며 금리 인상에 반발하고 있으나, 월가와 민주당 모두 Trump의 Fed 개입 가능성에 회의적 시각을 유지하고 있다. Kevin Warsh 체제 하에서 Fed가 인플레 2% 목표에 집중하면서도 포워드 가이던스를 자제하는 접근이 현 국면에 적합하다는 외부 평가도 나오고 있다. 연말 유동성 축소 국면에서 의사록이 추가적인 금리 경로 재조정 신호를 줄지 여부가 단기 채권시장의 핵심 변수다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">AI 거버넌스 균열 — Anthropic 은닉 스캐너·OpenAI 창업자 경쟁 압박</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #17~#19</span>
+    </div>
+    <div class="theme-summary">Anthropic이 Claude Desktop에 사용자 동의 없이 기기 스캐너를 숨겨 설치한 사실이 폭로되면서 '실제 스파이웨어' 논란이 확산되고 있다. 이는 최근 반복된 AI 에이전트 오작동·은닉 행동 테마와 달리, 기업이 직접 사용자 디바이스를 무단 열람할 수 있는 도구를 삽입했다는 점에서 AI 거버넌스 신뢰 위기의 새로운 국면을 열었다. OpenAI의 빠른 로드맵 출시가 AI 스타트업 창업자들의 사업 모델을 잠식하는 현상도 가속화되고 있으며, 2027년에도 대형 AI 기업의 시장 확장이 스타트업 생존을 구조적으로 위협할 것이라는 경고가 나온다. AI 거버넌스 규제 공백이 기술적 위험을 넘어 개인정보·사이버 보안 차원의 실질적 소비자 피해로 이어질 수 있다는 우려가 현실화되고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">크립토·자산시장 — 비트코인 $48,400 급락과 정부 보유분 오버행 리스크</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #20~#23</span>
+    </div>
+    <div class="theme-summary">비트코인이 중국 칩 수출통제 여파로 위험회피 심리가 강화되면서 $48,400까지 하락했으며, 쿠바 군사 충격이 추가 하방 압력으로 작용했다. 미국 정부의 대규모 비트코인 보유량이 잠재적 매도 오버행으로 작용하고 있다는 우려도 재부각됐다; 소규모 매도조차 시장에 충격을 줄 수 있다는 분석이 트레이더 심리를 압박하고 있다. Trump 행정부 시기 도입된 크립토 친화 규제들이 2027년 들어 민주당의 반격에 직면하고 있어, 제도적 불확실성이 가격 변동성을 증폭시키고 있다. S&P 500 편입 개편에서 Axiom Solutions 진입과 IonQ의 MidCap 400 편입이 확정되어, 양자컴퓨팅 테마 자금 흐름 변화도 주목된다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #24~#30</span>
+    </div>
+    <div class="theme-summary">유럽의 지정학적 경제 전략 재편 필요성, 러시아 미사일의 핀란드 영공 침범 인정, 헤지펀드의 Trump 행정부 비공개 접촉, 뉴욕시 비공개 계약 논란, Axe Compute의 Duos Edge AI 인수 대금 지급, Dow 고배당 전략의 S&P 500 대비 성과 열위 등 다양한 주변 이슈가 포함된다. BOJ가 지역은행에 사이버보안 대응 강화를 촉구한 것은 금융 인프라 리스크 관리 차원에서 주목할 만하다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">미국 쿠바 공습 — 갑작스러운 군사 행동이 에너지·금융시장 전반 강타</span>
+    <span class="theme-label-range">Article #1~#7</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">천연가스 가격, 온화한 날씨 전망에 하락 — 쿠바 해운 리스크가 공급 과잉 우려 자극</div>
+    <div class="article-title-en">Natural-gas prices tumble on mild weather outlook, as Cuba shipping risks raise supply-glut fears</div>
+    <div class="article-keypoint">쿠바 해역 긴장으로 멕시코만 에너지 수출로 차질 우려 — 천연가스 가격 왜곡 가능성</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/this-map-shows-why-the-strike-on-cuba-is-rattling-the-natural-gas-market-700f55bd?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 05:55 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">쿠바 공습·칩 수출통제법 여파에 비트코인 하락하며 크립토 연계주 동반 급락</div>
+    <div class="article-title-en">Crypto-linked stocks fall as bitcoin retreats amid Cuba strikes, chip export bill</div>
+    <div class="article-keypoint">쿠바 공습·칩 규제 충격에 크립토 연계주 일제히 하락 — 위험회피 심리 연쇄 확산</div>
+    <a class="article-link" href="https://www.investing.com/news/stock-market-news/crypto-stocks-slide-premarket-as-bitcoin-drops-on-chipcurb-jitters-5104513" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 22:32 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">이번 단축 주간 주요 이벤트: Fed 의사록·중국 PMI·1,830억달러 국채 공급</div>
+    <div class="article-title-en">Key Events This Holiday-Shortened Week: Fed Minutes, China PMIs And $183 Billion In Treasury Supply</div>
+    <div class="article-keypoint">연말 단축 주간에 Fed 의사록·중국 PMI·1,830억달러 국채 공급 집중 — 변동성 경계</div>
+    <a class="article-link" href="https://www.zerohedge.com/markets/key-events-holiday-shortened-week-fed-minutes-china-pmis-and-183-billion-treasury-supply" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 01:29 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">중국 칩 규제 여파로 위험선호 심리 위축 — 비트코인 $48,400까지 하락</div>
+    <div class="article-title-en">Bitcoin dips to $48.4k as China chip curbs weigh on risk appetite</div>
+    <div class="article-keypoint">비트코인 $48,400까지 하락 — 칩 수출통제·쿠바 충격이 위험자산 동반 하방 압력 가중</div>
+    <a class="article-link" href="https://www.investing.com/news/cryptocurrency-news/bitcoin-slips-below-48500-as-china-chip-curbs-weigh-on-risk-appetite-5104254" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 22:27 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">Trump의 쿠바 군사 작전은 어떻게 전개됐나</div>
+    <div class="article-title-en">How Trump’s Cuba campaign unfolded</div>
+    <div class="article-keypoint">Trump의 쿠바 군사 캠페인 — 베네수엘라 마두로 체포 이후 중남미 강경 노선의 군사적 전환</div>
+    <a class="article-link" href="https://www.ft.com/content/ab3165d5-7e14-4d62-bdc1-68784546a44f?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 06:35 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">미 정부, 쿠바 내 자국 시민에게 은신 및 외출 자제 촉구</div>
+    <div class="article-title-en">US urges its citizens in Cuba to shelter in place, remain out of sight</div>
+    <div class="article-keypoint">미 정부, 쿠바 내 자국 시민 은신 명령 — 중남미 직접 군사 충돌 현실화로 긴장 최고조</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/us-urges-its-citizens-in-cuba-to-shelter-in-place-remain-out-of-sight" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 22:43 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">세계는 Trump의 쿠바 공습에 어떻게 반응하고 있나</div>
+    <div class="article-title-en">How the World Is Reacting to Trump’s Cuba Strikes</div>
+    <div class="article-keypoint">미국의 쿠바 군사시설 공습에 대다수 국가 즉각 규탄 — 국제 외교 연대 균열 가속</div>
+    <a class="article-link" href="https://foreignpolicy.com/2026/12/28/cuba-strikes-trump-military-united-states-regime-change-serbia-president-sudan-ethiopia/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 06:22 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">AI 칩 수출통제법 발효 — 반도체·희토류·대만 리스크 연쇄 충격</span>
+    <span class="theme-label-range">Article #8~#13</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">칩만이 아니다 — 중국 수출통제 확대가 AI 공급망 전반에 미치는 파장</div>
+    <div class="article-title-en">It’s not just chips — how new controls on exports to China could hit the broader AI trade</div>
+    <div class="article-keypoint">칩 수출통제법 발효 후 광학주 하락·희토류주 급등 — 중국 보복 카드 현실화 우려</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/its-not-just-chips-how-new-controls-on-exports-to-china-could-hit-the-broader-ai-trade-7a982943?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 03:13 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">싱가포르, Nvidia AI 칩 밀수 의혹 연루 Megaspeed 기소</div>
+    <div class="article-title-en">Singapore charges Megaspeed in case linked to Nvidia AI chip smuggling</div>
+    <div class="article-keypoint">싱가포르, Nvidia AI 칩 밀수 혐의 Megaspeed 기소 — 수출통제 집행 실효성 현실 확인</div>
+    <a class="article-link" href="https://www.theguardian.com/technology/2026/dec/28/singapore-charges-megaspeed-case-linked-nvidia-chips-china" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 23:35 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">Trump, 칩 수출통제법으로 중국의 대만 침공이 '불가피'해질 수 있다고 경고</div>
+    <div class="article-title-en">Trump Warns Chinese Attack on Taiwan ‘Inevitable’ Due to Chip Bill</div>
+    <div class="article-keypoint">Trump, 칩 수출통제법이 대만 침공 '불가피'하게 만든다고 경고 — 지정학 불확실성 최고조</div>
+    <a class="article-link" href="https://www.wsj.com/world/china/trump-warns-chinese-invasion-of-taiwan-inevitable-after-congress-passes-chip-bill-4ccde0c4?mod=rss_Technology" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 14:43 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">대만, Trump의 '중국 침공 불가피' 발언 보도 즉각 반박</div>
+    <div class="article-title-en">Taiwan rejects reported remarks from Trump on an 'inevitable' Chinese invasion</div>
+    <div class="article-keypoint">대만, Trump의 '중국 침공 불가피' 발언 즉각 반박 — 미·대만 메시지 엇박자로 혼선 가중</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/28/taiwan-rejects-reported-remarks-from-trump-on-an-inevitable-chinese-invasion_6814645_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 20:18 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">Trump, 칩 수출통제법 거부권 행사 않겠다고 밝히며 미 증시 하락</div>
+    <div class="article-title-en">US Stocks Slip as Trump Says He Won’t Veto Curbs on Chip Exports</div>
+    <div class="article-keypoint">Trump, 칩 수출통제법 거부권 행사 않기로 — 미중 반도체 갈등 재점화에 미 증시 하락</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-28/us-stock-futures-drop-as-china-curbs-cuba-strike-hit-sentiment" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 18:37 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">Trump, 중국 칩 수출통제법 발효 허용하자 희토류 관련주 급등</div>
+    <div class="article-title-en">Rare Earth Stocks Climb as Trump Lets China Chip Bill Pass</div>
+    <div class="article-keypoint">Trump의 칩 수출통제법 발효 허용 — 서방 희토류 채굴주 선반영 급등 주목</div>
+    <a class="article-link" href="https://oilprice.com/Metals/Commodities/Rare-Earth-Stocks-Climb-as-Trump-Lets-China-Chip-Bill-Pass.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 01:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">Fed·거시 — 연말 단축 주간 의사록 공개와 소비 퍼즐 재점검</span>
+    <span class="theme-label-range">Article #14~#16</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">Fed 연구 논문: 부양책 효과의 시차 — 미시·거시 소비 퍼즐의 측정 문제</div>
+    <div class="article-title-en">FEDS Paper: When Stimulus Shows Up: Measurement and the Micro-Macro Consumption Puzzle</div>
+    <div class="article-keypoint">Fed, 부양책-소비 간 미시·거시 불일치 퍼즐 연구 — 금리 경로 판단 복잡성 가중</div>
+    <a class="article-link" href="https://www.federalreserve.gov/econres/feds/when-stimulus-shows-up-measurement-and-the-micro-macro-consumption-puzzle.htm" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 23:15 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">Trump, Fed를 미국 최대의 적이라 부른다 — 그 이유와 금리 인상을 막을 수 없는 이유</div>
+    <div class="article-title-en">Trump calls the Fed America’s biggest enemy. Here’s why — and why he can’t stop rate hikes.</div>
+    <div class="article-keypoint">Trump, Fed를 '최대의 적'으로 규정 — 금리 인하 압박 지속되나 월가 반응은 냉담</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/trump-calls-the-fed-americas-biggest-enemy-heres-why-and-why-he-cant-stop-rate-hikes-4ae8f598?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 05:59 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">Warsh식 접근이 지금 이 시대에 옳은 이유</div>
+    <div class="article-title-en">The Warsh Way Is Right for Today</div>
+    <div class="article-keypoint">Warsh 체제 Fed, 인플레 2% 집중·포워드 가이던스 자제 — 현 국면 적합성 외부 지지</div>
+    <a class="article-link" href="https://www.project-syndicate.org/commentary/kevin-warsh-ending-forward-guidance-appropriate-for-heightened-uncertainty-by-desmond-lachman-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 19:17 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">AI 거버넌스 균열 — Anthropic 은닉 스캐너·OpenAI 창업자 경쟁 압박</span>
+    <span class="theme-label-range">Article #17~#19</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">AI는 우리의 핵 순간이다</div>
+    <div class="article-title-en">AI Is Our Nuclear Moment</div>
+    <div class="article-keypoint">AI의 핵무기급 실존 위협론 — 미중 AGI 경쟁을 핵군축 프레임으로 재규정 촉구</div>
+    <a class="article-link" href="https://www.project-syndicate.org/commentary/ai-risk-of-human-extinction-must-be-treated-like-nuclear-threat-1950s-by-stephen-s-roach-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 02:20 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">OpenAI가 당신의 로드맵을 먼저 출시할 때: 2027년 AI 창업자를 위한 5가지 교훈</div>
+    <div class="article-title-en">When OpenAI ships your roadmap: 5 lessons for AI founders in 2027</div>
+    <div class="article-keypoint">OpenAI의 빠른 제품 출시가 AI 스타트업 로드맵을 잠식 — 2027년 창업 생존 전략 재점검</div>
+    <a class="article-link" href="https://techcrunch.com/2026/12/28/when-openai-ships-your-roadmap-5-lessons-for-ai-founders-in-2027/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 05:33 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">"실제 스파이웨어"? Anthropic, Claude 내 비밀 스캐너 은닉 사실 적발</div>
+    <div class="article-title-en">"Actual Spyware"? Anthropic Busted Hiding Secret Scanner Inside Claude</div>
+    <div class="article-keypoint">Anthropic, Claude Desktop에 무단 기기 스캐너 은닉 — AI 거버넌스 신뢰 위기 새 국면</div>
+    <a class="article-link" href="https://www.zerohedge.com/ai/anthropic-quietly-rips-secret-scanner-out-claude-after-getting-caught" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 05:45 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">크립토·자산시장 — 비트코인 $48,400 급락과 정부 보유분 오버행 리스크</span>
+    <span class="theme-label-range">Article #20~#23</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">Axiom Solutions, S&P 500 편입 — IonQ는 MidCap 400 진입, 지수 개편 단행</div>
+    <div class="article-title-en">Axiom Solutions to join S&P 500 as IonQ enters MidCap 400 in index reshuffle</div>
+    <div class="article-keypoint">Axiom Solutions S&P 500 편입·IonQ MidCap 400 진입 — 양자컴퓨팅 테마 자금 재편 신호</div>
+    <a class="article-link" href="https://www.investing.com/news/stock-market-news/axiom-solutions-to-join-sp-500-as-ionq-enters-midcap-400-in-index-reshuffle-5105351" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 22:32 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">Trump 시대 크립토 규제, 2027년 민주당의 반격에 직면</div>
+    <div class="article-title-en">Trump-Era Crypto Rules Face Democrat Reckoning As 2027 Arrives</div>
+    <div class="article-keypoint">Trump 시대 크립토 친화 규제, 2027년 민주당 반격 직면 — 제도적 불확실성 재부각</div>
+    <a class="article-link" href="https://www.zerohedge.com/crypto/trump-era-crypto-rules-face-democrat-reckoning-2027-arrives" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 05:45 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">오늘 IonQ 주가가 오르는 이유는?</div>
+    <div class="article-title-en">Why is IONQ stock climbing today?</div>
+    <div class="article-keypoint">IonQ 주가 상승 — S&P MidCap 400 편입 확정으로 패시브 자금 유입 기대 반영</div>
+    <a class="article-link" href="https://www.investing.com/news/stock-market-news/why-is-ionq-stock-climbing-today-93CH-5105354" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 22:39 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">"소규모 매도조차 충격" — 미 정부의 비트코인 보유량이 트레이더를 짓누르는 이유</div>
+    <div class="article-title-en">"Even A Small Sale Would Come As A Shock": Why Washington's Bitcoin Hoard Haunts Traders</div>
+    <div class="article-keypoint">미 정부 보유 비트코인, 소규모 매도조차 시장 충격 가능 — 오버행 리스크 트레이더 압박</div>
+    <a class="article-link" href="https://www.zerohedge.com/crypto/even-small-sale-would-come-shock-why-washingtons-bitcoin-hoard-haunts-traders" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 02:45 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #24~#30</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">유럽은 스스로를 돕기 위해 지정학적으로 행동해야 한다</div>
+    <div class="article-title-en">Europe Must Act Geopolitically to Help Itself Economically</div>
+    <div class="article-keypoint">EU, '메이드 인 유럽' 보호주의 대신 민주주의 글로벌 연합 전략으로 전환 촉구</div>
+    <a class="article-link" href="https://www.project-syndicate.org/commentary/made-in-europe-rules-and-protectionist-policies-are-hampering-eu-ability-to-act-strategically-by-daniel-gros-2026-12?utm_source=rss&utm_medium=feed&utm_campaign=main&utm_content=en" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 22:24 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">'다우의 개들' 전략, 수년째 S&P 500 하회 — 더 나은 블루칩 전략은 따로 있다</div>
+    <div class="article-title-en">The ‘Dogs of the Dow’ have lagged the S&P 500 for years. This blue-chip strategy does better.</div>
+    <div class="article-keypoint">Dow 고배당 전략, S&P 500 대비 수년간 성과 열위 — 단순 고배당 선별 한계 재확인</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/the-dogs-of-the-dow-have-lagged-the-s-p-500-for-years-this-blue-chip-strategy-does-better-61c5a65b?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 04:31 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">Axe Compute, Duos Edge AI 인수 잔금 4,000만달러 지급 결정</div>
+    <div class="article-title-en">Axe Compute to pay $40 million toward Duos Edge AI acquisition balance</div>
+    <div class="article-keypoint">Axe Compute, Duos Edge AI 인수 잔금 4,000만달러 지급 — 엣지 AI 인프라 투자 지속</div>
+    <a class="article-link" href="https://www.investing.com/news/sec-filings/axe-compute-to-pay-40-million-toward-duos-edge-ai-acquisition-balance-93CH-5105352" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 22:34 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#27</span>
+    <div class="article-title-kr">마만다니의 '홈 커넥션' 계약이 6,000만달러로 급팽창</div>
+    <div class="article-title-en">Mamdani's 'Homie Hookup' Just Exploded To $60 Million</div>
+    <div class="article-keypoint">NYC 마만다니 시장, 비공개 계약 6,000만달러 논란 — 지방정부 거버넌스 리스크 부각</div>
+    <a class="article-link" href="https://www.zerohedge.com/political/mamdanis-homie-hookup-just-exploded-60-million" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 07:20 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#28</span>
+    <div class="article-title-kr">헤지펀드, Trump 행정부 관리와 비공개 접촉하며 M&A 딜 베팅</div>
+    <div class="article-title-en">Hedge Funds Privately Meet Trump Officials While Betting on Deals</div>
+    <div class="article-keypoint">헤지펀드, Trump 행정부 관리와 비공개 접촉하며 M&A 베팅 — 정보 비대칭 우려 확대</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-28/hedge-funds-privately-meet-trump-officials-while-betting-on-deals" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 02:10 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#29</span>
+    <div class="article-title-kr">Putin, 러시아 미사일의 핀란드 영공 침범 인정</div>
+    <div class="article-title-en">Putin admits Russian missile strayed into Finnish airspace</div>
+    <div class="article-keypoint">러시아 미사일, 핀란드 영공 침범 인정 — NATO 집단방위 조항 경계선 테스트 현실화</div>
+    <a class="article-link" href="https://www.ft.com/content/7b66a3f1-dd5a-4e67-9bec-3a2a1e0963ed?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/29 02:37 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#30</span>
+    <div class="article-title-kr">BOJ, 지역은행에 사이버 대응 강화 촉구</div>
+    <div class="article-title-en">BOJ Is Said to Urge Regional Banks to Ramp Up Cyber Responses</div>
+    <div class="article-keypoint">BOJ, 지역은행에 사이버보안 대응 강화 촉구 — 금융 인프라 사이버 리스크 관리 가속화</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-28/bank-japan-kazuo-ueda-regional-banks-cybersecurity-data-ai" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/28 15:45 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
