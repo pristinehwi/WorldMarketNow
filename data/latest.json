@@ -2,64 +2,71 @@
   "threads": [
     {
       "id": "thread_001",
-      "title": "원유재고급증·유가압박",
+      "title": "FOMC매파 EM충격",
       "priority": 1,
       "frequency": "NOW",
       "nodes": [
         {
           "id": "n1",
-          "label": "원유재고급증",
-          "value": "EIA 재고 예상치 초과 급증",
+          "label": "FOMC매파의사록",
+          "value": "12월 의사록 금리인하 신중론 재확인",
           "source": "concept",
           "timestamp": null
         },
         {
           "id": "n2",
-          "label": "공급과잉우려",
-          "value": "OPEC+ 감산 불구 미국 증산 압박",
+          "label": "장기금리상방압력",
+          "value": "10Y 명목금리 5% 상회·긴축 장기화 고착",
           "source": "concept",
           "timestamp": null
         },
         {
+          "id": "n2_tlt",
+          "label": "미국장기채(TLT)",
+          "value": "[12/29] $79.45→[12/30] $79.17 (-0.35%)",
+          "source": "layer_T0_us_prev_close",
+          "timestamp": null
+        },
+        {
           "id": "n3",
-          "label": "원유ETF(USO)",
-          "value": "[12/28] $132.28->[12/29] $129.97 (-1.75%)",
+          "label": "달러강세",
+          "value": "고금리 차별화→달러 수요 확대",
+          "source": "concept",
+          "timestamp": null
+        },
+        {
+          "id": "n3_uup",
+          "label": "달러인덱스(UUP)",
+          "value": "[12/29] $29.92→[12/30] $29.96 (+0.13%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
           "id": "n4",
-          "label": "쿠바지정학리스크",
-          "value": "트럼프 쿠바 타격→LNG항로 혼란",
+          "label": "신흥국자본유출",
+          "value": "달러강세→EM 통화약세·자금이탈 압력",
           "source": "concept",
           "timestamp": null
         },
         {
+          "id": "n4_eem",
+          "label": "신흥국ETF(EEM)",
+          "value": "[12/29] $56.73→[12/30] $56.37 (-0.63%)",
+          "source": "layer_T0_us_prev_close",
+          "timestamp": null
+        },
+        {
           "id": "n5",
-          "label": "에너지섹터압박",
-          "value": "유가 하락→E&P 마진 훼손",
+          "label": "외국인이탈",
+          "value": "원화약세·외인 주식 동반 이탈 압력",
           "source": "concept",
           "timestamp": null
         },
         {
           "id": "n6",
-          "label": "에너지ETF(XLE)",
-          "value": "[12/28] $62.04->[12/29] $62.85 (+1.30%)",
-          "source": "layer_T0_us_prev_close",
-          "timestamp": null
-        },
-        {
-          "id": "n7",
-          "label": "한국경상수지개선",
-          "value": "유가하락→수입단가↓→경상흑자",
-          "source": "concept",
-          "timestamp": null
-        },
-        {
-          "id": "n8",
-          "label": "원/달러환율",
-          "value": "1333원 (원화 완만 강세 경로)",
-          "source": "concept",
+          "label": "KOSPI",
+          "value": "5177.80 (-1.16%)",
+          "source": "layer_T1_asia_today",
           "timestamp": null
         }
       ],
@@ -67,132 +74,115 @@
         {
           "from": "n1",
           "to": "n2",
-          "label": "촉발",
-          "mechanism": "재고 급증은 수급 불균형 신호로 공급과잉 내러티브를 형성한다"
+          "label": "금리상방",
+          "mechanism": "매파 의사록이 금리인하 기대를 후퇴시켜 명목 장기금리 상방 압력 형성"
+        },
+        {
+          "from": "n2",
+          "to": "n2_tlt",
+          "label": "실증",
+          "mechanism": "장기금리 상승 압력이 국채가격 하락(TLT 하락)으로 직접 반영"
         },
         {
           "from": "n2",
           "to": "n3",
+          "label": "금리차확대",
+          "mechanism": "미 금리 상승이 타국 대비 금리 차별화를 심화시켜 달러 수요 확대"
+        },
+        {
+          "from": "n3",
+          "to": "n3_uup",
           "label": "실증",
-          "mechanism": "공급과잉 우려가 선물 매도세를 유발해 USO -1.75% 반영"
+          "mechanism": "달러 강세 압력이 달러인덱스 ETF 상승으로 실증"
+        },
+        {
+          "from": "n3",
+          "to": "n4",
+          "label": "자금이탈",
+          "mechanism": "달러 강세는 EM 통화 약세 유발 및 자본유출 압력 증대"
         },
         {
           "from": "n4",
-          "to": "n2",
-          "label": "증폭",
-          "mechanism": "쿠바 지정학 리스크가 에너지 불확실성을 증폭하나 재고 압박이 하락 방향 우위"
+          "to": "n4_eem",
+          "label": "실증",
+          "mechanism": "EM 자금이탈 압력이 신흥국 ETF 하락으로 실증"
         },
         {
-          "from": "n2",
+          "from": "n4",
           "to": "n5",
-          "label": "전이",
-          "mechanism": "유가 하락 압력이 E&P 기업 마진 훼손 우려로 에너지 섹터에 전이"
+          "label": "한국이탈",
+          "mechanism": "한국은 EM 중 외국인 비중 높아 자금이탈 시 원화·주식 동반 약세"
         },
         {
           "from": "n5",
           "to": "n6",
-          "label": "반증",
-          "mechanism": "XLE +1.30% 상승은 단기 저가매수 또는 쿠바 리스크 프리미엄 반영으로 개념과 방향 불일치"
-        },
-        {
-          "from": "n2",
-          "to": "n7",
-          "label": "경로",
-          "mechanism": "한국 순수입국 구조상 유가 하락이 수입단가 절감→경상수지 개선으로 연결"
-        },
-        {
-          "from": "n7",
-          "to": "n8",
-          "label": "귀결",
-          "mechanism": "경상흑자 확대가 달러 공급 증가로 원화 완만 강세 압력 형성"
+          "label": "지수하방",
+          "mechanism": "외인 순매도 집중이 KOSPI 수급 악화 및 지수 하방 압력으로 귀결"
         }
       ],
-      "korea_terminal_node": "n8",
-      "briefing": "EIA 원유재고 서프라이즈로 USO -1.75% 급락. 쿠바 지정학 불확실성에도 재고 압박이 하락 방향 우위. XLE는 저가매수 반발 반증. 한국 순수입국 구조상 유가 하락→경상수지 개선→원화 완만 강세 경로 주시.",
+      "korea_terminal_node": "n6",
+      "briefing": "공통원인 '달러강세·EM자금이탈' 구조: FOMC 매파 의사록→미 10Y 5% 고착·TLT -0.35%→달러강세(UUP +0.13%)→EEM -0.63%→외국인이탈→KOSPI -1.16% 귀결.",
       "_warnings": [
-        "[한국 종착 비율] 3/4 (50% 초과)"
-      ],
-      "feedbackRisk": {
-        "hasFeedback": true,
-        "loop": "n2(공급과잉 내러티브) -> n5(에너지섹터 마진 훼손) -> n6(XLE 저가매수 반등) -> n4(지정학 불확실성 재점화) -> n2(공급과잉 내러티브 재강화)",
-        "riskLevel": "medium",
-        "commentary": "XLE의 역방향 반등(n5->n6 반증 경로)이 에너지 섹터 센티먼트를 일시 안정시키면서 쿠바 리스크 프리미엄(n4)의 증폭 경로를 단기적으로 재활성화할 수 있다. 단, 현물 재고 압박(n1->n2)이 구조적 하락 방향을 유지하므로 루프 강도는 중간 수준에 그친다."
-      },
-      "chainFragility": {
-        "fragileEdge": "n7->n8",
-        "fragileReason": "유가 하락이 경상흑자 개선(n7)으로 이어지더라도, 한국 수출 경기 동반 둔화(글로벌 수요 위축) 또는 외국인 주식·채권 자금 이탈이 동시에 발생할 경우 경상흑자의 원화 강세 전환 메커니즘이 상쇄되어 링크가 단절된다.",
-        "alternativePath": "유가 하락 → 국내 정유·항공·해운 기업 비용 절감 → 실적 개선 기대 → 해당 섹터 주가 선반영 상승 (경상수지 경로 우회, lag 약 5~10일)"
-      },
-      "missingHops": [
-        {
-          "to": "한국 국고채 (KTB 3년/10년)",
-          "via": "유가 하락 → 국내 소비자물가(CPI) 에너지 항목 하방 압력 → 한국은행 추가 긴축 필요성 약화 → 금리 인하 기대 선반영 → 국고채 금리 하락·가격 상승",
-          "lag_days": 7
-        },
-        {
-          "to": "항공·LCC 섹터 주가 (대한항공, 제주항공 등)",
-          "via": "원유 수입단가 하락 → 항공유(Jet Fuel) 헤지 비용 감소 및 운영원가 절감 → 영업이익률 직접 개선 기대 → 기관 섹터 로테이션 매수 유입",
-          "lag_days": 3
-        }
+        "[한국 종착 비율] 4/4 (50% 초과)"
       ]
     },
     {
       "id": "thread_002",
-      "title": "달러강세·신흥국자본이탈",
+      "title": "고실질금리성장주충격",
       "priority": 2,
       "frequency": "NOW",
       "nodes": [
         {
-          "id": "n1",
-          "label": "FOMC동결재확인",
-          "value": "2027년 금리경로 불확실성 유지",
-          "source": "concept",
-          "timestamp": null
-        },
-        {
-          "id": "n2",
-          "label": "고실질금리지속",
-          "value": "2.87%",
+          "id": "m1",
+          "label": "고실질금리고착",
+          "value": "2.87→2.89 (+0.02%p)",
           "source": "layer_T0_macro",
           "timestamp": null
         },
         {
-          "id": "n3",
-          "label": "미달러강세",
-          "value": "고금리 장기화→달러 캐리 매력↑",
+          "id": "m2",
+          "label": "성장주밸류압박",
+          "value": "DCF 할인율 상승→기술주 P/E 압축",
           "source": "concept",
           "timestamp": null
         },
         {
-          "id": "n4",
-          "label": "달러인덱스(UUP)",
-          "value": "[12/28] $29.78->[12/29] $29.92 (+0.47%)",
+          "id": "m2_iwf",
+          "label": "성장주ETF(IWF)",
+          "value": "$111.92 (-0.92%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
-          "id": "n5",
-          "label": "유로화(FXE)",
-          "value": "[12/28] $98.44->[12/29] $98.05 (-0.40%)",
+          "id": "m2_arkk",
+          "label": "혁신성장(ARKK)",
+          "value": "[12/29] $75.56→[12/30] $74.67 (-1.18%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
-          "id": "n6",
-          "label": "외국인이탈압력",
-          "value": "달러강세+EM리스크오프 동시 발생",
+          "id": "m3",
+          "label": "AI테크섹터조정",
+          "value": "고밸류 AI·테크 차익실현 집중",
           "source": "concept",
           "timestamp": null
         },
         {
-          "id": "n7",
-          "label": "신흥국ETF(EEM)",
-          "value": "[12/28] $56.70->[12/29] $56.66 (-0.07%)",
+          "id": "m3_soxx",
+          "label": "반도체ETF(SOXX)",
+          "value": "[12/29] $139.97→[12/30] $137.82 (-1.54%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
-          "id": "n8",
+          "id": "m3_qqq",
+          "label": "나스닥100(QQQ)",
+          "value": "[12/29] $674.65→[12/30] $669.63 (-0.75%)",
+          "source": "layer_T0_us_prev_close",
+          "timestamp": null
+        },
+        {
+          "id": "m4",
           "label": "KOSPI",
           "value": "5177.80 (-1.16%)",
           "source": "layer_T1_asia_today",
@@ -201,325 +191,296 @@
       ],
       "edges": [
         {
-          "from": "n1",
-          "to": "n3",
-          "label": "촉발",
-          "mechanism": "FOMC 동결 장기화 시사가 미국 금리차 프리미엄 유지→달러 강세 지속"
+          "from": "m1",
+          "to": "m2",
+          "label": "할인율상승",
+          "mechanism": "DFII10 2.89% 고착이 DCF 할인율을 높여 성장주 밸류에이션 직격"
         },
         {
-          "from": "n2",
-          "to": "n6",
-          "label": "증폭",
-          "mechanism": "DFII10 2.87% 고실질금리가 EM 성장 프리미엄 소멸시켜 자본 유출 구조화"
-        },
-        {
-          "from": "n3",
-          "to": "n4",
+          "from": "m2",
+          "to": "m2_iwf",
           "label": "실증",
-          "mechanism": "달러강세 개념이 UUP +0.47% 상승으로 실증"
+          "mechanism": "성장주 P/E 압축이 Russell1000 성장 ETF 하락으로 반영"
         },
         {
-          "from": "n3",
-          "to": "n5",
+          "from": "m2",
+          "to": "m2_arkk",
           "label": "실증",
-          "mechanism": "달러강세 국면에서 FXE -0.40% 유로화 약세로 실증"
+          "mechanism": "고밸류 혁신성장 ETF가 실질금리 상승 충격을 가장 크게 흡수"
         },
         {
-          "from": "n3",
-          "to": "n6",
-          "label": "심화",
-          "mechanism": "달러강세가 EM 통화 약세→외채 상환 부담 증가→자본 역류 유발"
+          "from": "m2",
+          "to": "m3",
+          "label": "차익실현",
+          "mechanism": "P/E 압축 우려로 AI·반도체 고평가 종목에 차익실현 매물 집중"
         },
         {
-          "from": "n6",
-          "to": "n7",
+          "from": "m3",
+          "to": "m3_soxx",
           "label": "실증",
-          "mechanism": "EM 자본 유출 압력이 EEM -0.07% 소폭 하락으로 반영"
+          "mechanism": "AI 테크 조정이 반도체 ETF 하락(-1.54%)으로 가장 선명하게 실증"
         },
         {
-          "from": "n6",
-          "to": "n8",
-          "label": "귀결",
-          "mechanism": "외국인 이탈 압력(달러강세+EM리스크오프 공통원인)이 KOSPI -1.16% 하락에 직결"
+          "from": "m3",
+          "to": "m3_qqq",
+          "label": "실증",
+          "mechanism": "AI·테크 섹터 조정이 나스닥100 ETF 하락으로 실증"
+        },
+        {
+          "from": "m3",
+          "to": "m4",
+          "label": "동조하락",
+          "mechanism": "미국 AI 테크 조정(T0 SOXX -1.54%)이 한국 반도체 대형주 동조 하락 경유 KOSPI 압박"
         }
       ],
-      "korea_terminal_node": "n8",
-      "briefing": "공통원인: 달러강세+EM리스크오프 동시 작용. FOMC 동결·고실질금리(2.87%)가 UUP +0.47%, FXE -0.40%로 실증. EEM 소폭 하락 속 외국인 순매수 이탈 압력이 KOSPI -1.16% 하락에 복합 기여.",
-      "_warnings": [
-        "[규칙22 중립] thread=thread_002 \"외국인이탈압력\"→\"신흥국ETF(EEM)\" 변화율 -0.07% — ETF 노드 제외 권장"
-      ],
-      "feedbackRisk": {
-        "hasFeedback": true,
-        "loop": "n3(달러강세) -> n6(EM 자본 유출 구조화) -> n8(KOSPI 하락) -> 외국인 원화 매도 증가 -> n3(달러 추가 강세 재강화)",
-        "riskLevel": "high",
-        "commentary": "KOSPI 하락(n8) 과정에서 외국인 투자자의 주식 매도 대금이 달러로 환전되어 원·달러 환율 상승을 초래하고, 이것이 달러강세(n3) 내러티브를 재강화하는 자기실현적 피드백 루프를 형성한다. 고실질금리(n2, DFII10 2.87%) 환경이 지속되는 한 루프 탈출 조건이 형성되기 어려우므로 위험 수준을 high로 평가한다."
-      },
-      "chainFragility": {
-        "fragileEdge": "n2->n6",
-        "fragileReason": "DFII10 고실질금리가 EM 자본 유출의 구조적 원인으로 작동하지만, EM 국가(특히 한국)의 자국 금리가 미국 실질금리 상승분 이상으로 동반 상승하거나 경상흑자·외환보유고 등 펀더멘털 방어막이 작동할 경우, 금리차 프리미엄 소멸 메커니즘이 무력화되어 자본 유출 구조화 링크가 단절된다.",
-        "alternativePath": "FOMC 동결 장기화 → 미국 장기채 매력도 상대 부각 → 글로벌 채권 자금의 미국 국채 직접 유입 → EM 주식 시장 영향 경로 우회 (달러강세는 유지되나 EM 주식 직접 타격 경로는 약화, lag 약 5일)"
-      },
-      "missingHops": [
-        {
-          "to": "원·달러 환율 (KRW/USD)",
-          "via": "달러강세(n3) + KOSPI 외국인 순매도(n8) 동시 발생 → 외국인 주식 매도 대금의 역송금 수요 집중 → 역외 차익거래(NDF) 매수 압력 가중 → 현물 환율 상단 돌파 가속",
-          "lag_days": 1
-        },
-        {
-          "to": "한국 크레딧 스프레드 (회사채 AA- 3년, 국고채 대비)",
-          "via": "달러강세 + EM 리스크오프(n6) → 외국인 원화채 보유 비중 축소 우려 → 국내 기관의 선제적 신용물 비중 축소 → 크레딧 스프레드 확대 → 기업 조달 비용 상승 압력",
-          "lag_days": 5
-        }
-      ]
+      "korea_terminal_node": "m4",
+      "briefing": "DFII10 2.89% 고착→성장주 할인율 급등→IWF -0.92%, ARKK -1.18%, SOXX -1.54%, QQQ -0.75% 동반 하락→한국 반도체 대형주 동조→KOSPI -1.16% 귀결."
     },
     {
       "id": "thread_003",
-      "title": "은행규제·금융주약세",
+      "title": "은행규제완화크레딧",
       "priority": 3,
       "frequency": "WEEKLY",
       "nodes": [
         {
-          "id": "n1",
-          "label": "은행자본규제확정",
-          "value": "2027년말 현행 자본요건 유지",
+          "id": "e1",
+          "label": "Fed자본규제동결",
+          "value": "대형은행 SCB 2027말까지 동결",
           "source": "concept",
           "timestamp": null
         },
         {
-          "id": "n2",
-          "label": "규제불확실성지속",
-          "value": "최종 규칙 미확정→주주환원 보류",
-          "source": "concept",
-          "timestamp": null
-        },
-        {
-          "id": "n3",
-          "label": "은행NIM압박",
-          "value": "평탄커브+고자본요건→NIM 개선 제한",
-          "source": "concept",
-          "timestamp": null
-        },
-        {
-          "id": "n4",
-          "label": "장단기금리차",
-          "value": "0.19 -> 0.22 (+0.03%p)",
-          "source": "layer_T0_macro",
-          "timestamp": null
-        },
-        {
-          "id": "n5",
-          "label": "금융ETF(XLF)",
-          "value": "[12/22] $55.98->[12/29] $55.78 (-0.34%)",
+          "id": "e1_xlf",
+          "label": "금융섹터(XLF)",
+          "value": "$55.43 (-0.96%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
-          "id": "n6",
-          "label": "신용공급억제",
-          "value": "자본 여력 소진 우려→기업대출 위축",
+          "id": "e2",
+          "label": "글로벌금융완화",
+          "value": "미·EU 동조 완화→글로벌 크레딧 리스크온",
           "source": "concept",
           "timestamp": null
         },
         {
-          "id": "n7",
+          "id": "e3",
+          "label": "신용환경완화",
+          "value": "3.52→3.51 (-0.01%p)",
+          "source": "layer_T0_macro",
+          "timestamp": null
+        },
+        {
+          "id": "e3_hyg",
+          "label": "하이일드채(HYG)",
+          "value": "[12/23] $76.20→[12/30] $76.08 (-0.16%)",
+          "source": "layer_T0_us_prev_close",
+          "timestamp": null
+        },
+        {
+          "id": "e3_lqd",
           "label": "투자등급채(LQD)",
-          "value": "[12/22] $102.92->[12/29] $102.81 (-0.14%)",
+          "value": "[12/23] $103.03→[12/30] $102.67 (-0.35%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
-          "id": "n8",
-          "label": "투자등급스프레드",
-          "value": "0.96 -> 0.96 (±0.00%p)",
-          "source": "layer_T0_macro",
+          "id": "e4",
+          "label": "한국금융주모멘텀",
+          "value": "글로벌 금융 리스크온→한국 금융주 재평가",
+          "source": "concept",
           "timestamp": null
         }
       ],
       "edges": [
         {
-          "from": "n1",
-          "to": "n2",
-          "label": "촉발",
-          "mechanism": "최종 규칙 미완성 상태 현행 유지 결정이 경영전략 불확실성 연장"
+          "from": "e1",
+          "to": "e1_xlf",
+          "label": "반증",
+          "mechanism": "규제 완화 기대에도 불구 고금리 압박이 지속되며 주간 XLF 하락으로 반증"
         },
         {
-          "from": "n2",
-          "to": "n3",
-          "label": "전이",
-          "mechanism": "규제 불확실성이 주주환원 보류와 대출 성장 제한으로 NIM 개선 경로 차단"
+          "from": "e1",
+          "to": "e2",
+          "label": "동조완화",
+          "mechanism": "Fed·ECB 자본버퍼 완화 동조가 글로벌 신용 완화 모멘텀 형성"
         },
         {
-          "from": "n4",
-          "to": "n3",
-          "label": "증폭",
-          "mechanism": "10Y-2Y 0.22%p 여전히 평탄→단기 조달비용 대비 장기 운용수익 개선 제한"
+          "from": "e2",
+          "to": "e3",
+          "label": "스프레드압축",
+          "mechanism": "글로벌 금융 완화 기대가 HY 스프레드 소폭 압축으로 연결"
         },
         {
-          "from": "n3",
-          "to": "n5",
-          "label": "실증",
-          "mechanism": "NIM 압박 구조화가 XLF -0.34% 주간 하락으로 실증"
+          "from": "e3",
+          "to": "e3_hyg",
+          "label": "반증",
+          "mechanism": "스프레드 미세 개선에도 고금리 환경 지속으로 HYG 주간 소폭 하락"
         },
         {
-          "from": "n3",
-          "to": "n6",
-          "label": "심화",
-          "mechanism": "NIM 압박 하에서 위험가중자산 억제→기업 신용 공급 선별적 축소"
+          "from": "e3",
+          "to": "e3_lqd",
+          "label": "반증",
+          "mechanism": "투자등급 신용도 개선 기대 대비 금리 상승 압력이 우세하여 LQD 하락"
         },
         {
-          "from": "n6",
-          "to": "n7",
-          "label": "실증",
-          "mechanism": "은행 대출 위축이 기업의 자본시장 조달 증가→LQD 주간 소폭 하락"
-        },
-        {
-          "from": "n6",
-          "to": "n8",
-          "label": "모니터",
-          "mechanism": "투자등급 스프레드 0.96%p 현행 유지로 아직 확산 미진, 선제 모니터링 필요"
+          "from": "e2",
+          "to": "e4",
+          "label": "리스크온",
+          "mechanism": "글로벌 금융 규제 완화 동조가 한국 은행·보험주 밸류에이션 재평가 모멘텀 제공"
         }
       ],
-      "korea_terminal_node": null,
-      "briefing": "Fed 대형은행 추가자본요건 현행 유지로 규제 불확실성 2027년말까지 연장. T10Y2Y 0.22%p 평탄커브와 맞물려 XLF -0.34% 약세 실증. 투자등급 스프레드 0.96%p 안정적이나 신용 공급 위축 경로 선제 모니터링 필수."
+      "korea_terminal_node": "e4",
+      "briefing": "Fed·ECB 은행 자본규제 완화 동조로 글로벌 신용환경 개선 기대 형성. HY스프레드 3.51%로 소폭 압축되나, 고금리 압박으로 HYG(-0.16%)·LQD(-0.35%) 주간 반증. 한국 금융주 재평가 모멘텀 잠재."
     },
     {
       "id": "thread_004",
-      "title": "AI인프라투자·테크패권",
+      "title": "고실질금리달러·원화",
       "priority": 4,
       "frequency": "MONTHLY",
       "nodes": [
         {
-          "id": "n1",
-          "label": "AI투자경쟁가속",
-          "value": "빅테크 AI 인프라 투자 확대 경쟁",
+          "id": "f1",
+          "label": "고실질금리체제",
+          "value": "2.87→2.89 (+0.02%p)",
+          "source": "layer_T0_macro",
+          "timestamp": null
+        },
+        {
+          "id": "f2",
+          "label": "달러강세구조화",
+          "value": "고금리 차별화→달러 구조적 강세 지속",
           "source": "concept",
           "timestamp": null
         },
         {
-          "id": "n2",
-          "label": "AI보안리스크부상",
-          "value": "AI모델 보안 취약성 현실화",
-          "source": "concept",
-          "timestamp": null
-        },
-        {
-          "id": "n3",
-          "label": "반도체수요구조화",
-          "value": "AI 가속기·HBM 장기 고성장 구조",
-          "source": "concept",
-          "timestamp": null
-        },
-        {
-          "id": "n4",
-          "label": "반도체ETF(SOXX)",
-          "value": "[11/27] $134.07->[12/29] $139.11 (+4.40%)",
+          "id": "f2_uup",
+          "label": "달러인덱스(UUP)",
+          "value": "[11/30] $29.83→[12/30] $29.96 (+0.44%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
-          "id": "n5",
-          "label": "테크ETF(QQQ)",
-          "value": "[11/27] $650.99->[12/29] $673.73 (+3.65%)",
+          "id": "f2_fxe",
+          "label": "유로화ETF(FXE)",
+          "value": "[11/30] $100.51→[12/30] $97.81 (-2.69%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
-          "id": "n6",
-          "label": "HBM공급자집중",
-          "value": "SK하이닉스·삼성 HBM 과점 지위",
+          "id": "f3",
+          "label": "EM자금유출구조",
+          "value": "달러강세→신흥국 통화·주식 구조적 약세",
           "source": "concept",
           "timestamp": null
         },
         {
-          "id": "n7",
-          "label": "대만ETF(EWT)",
-          "value": "[11/27] $86.69->[12/29] $76.26 (-11.65%)",
+          "id": "f3_eem",
+          "label": "신흥국ETF(EEM)",
+          "value": "[11/30] $59.76→[12/30] $56.37 (-5.67%)",
           "source": "layer_T0_us_prev_close",
           "timestamp": null
         },
         {
-          "id": "n8",
-          "label": "KOSPI",
-          "value": "5177.80 (-1.16%)",
-          "source": "layer_T1_asia_today",
+          "id": "f4",
+          "label": "성장주재평가압력",
+          "value": "고실질금리→성장주 P/E 하향 추세",
+          "source": "concept",
+          "timestamp": null
+        },
+        {
+          "id": "f4_tlt",
+          "label": "미국장기채(TLT)",
+          "value": "[11/30] $81.51→[12/30] $79.17 (-2.87%)",
+          "source": "layer_T0_us_prev_close",
+          "timestamp": null
+        },
+        {
+          "id": "f5",
+          "label": "원화약세·무역압박",
+          "value": "원/달러 1333원·수출 채산성 하락 귀결",
+          "source": "concept",
           "timestamp": null
         }
       ],
       "edges": [
         {
-          "from": "n1",
-          "to": "n3",
-          "label": "구조화",
-          "mechanism": "빅테크 AI 설비투자 확대가 GPU·HBM 수요를 장기 고성장 경로에 올림"
+          "from": "f1",
+          "to": "f2",
+          "label": "금리차구조화",
+          "mechanism": "Fed 고실질금리 고착이 미국과 타국 금리 차별화를 심화시켜 달러 강세 체제 구조화"
         },
         {
-          "from": "n1",
-          "to": "n2",
-          "label": "부작용",
-          "mechanism": "AI 경쟁 심화→개발 속도 우선 문화→보안 취약점 노출 빈도 증가"
-        },
-        {
-          "from": "n3",
-          "to": "n4",
+          "from": "f2",
+          "to": "f2_uup",
           "label": "실증",
-          "mechanism": "반도체 수요 구조화가 SOXX 월간 +4.40% 상승으로 실증"
+          "mechanism": "달러 강세 구조화가 월간 UUP +0.44% 상승으로 실증"
         },
         {
-          "from": "n3",
-          "to": "n5",
+          "from": "f2",
+          "to": "f2_fxe",
           "label": "실증",
-          "mechanism": "AI 인프라 수요 확대가 테크 섹터 전반 QQQ 월간 +3.65% 상승으로 실증"
+          "mechanism": "달러 강세가 유로화 약세를 유발하여 FXE 월간 -2.69% 하락으로 실증"
         },
         {
-          "from": "n3",
-          "to": "n6",
-          "label": "집중",
-          "mechanism": "HBM 수요 급증이 기술 진입장벽 높은 한국 과점 공급자 지위 강화"
+          "from": "f2",
+          "to": "f3",
+          "label": "EM이탈",
+          "mechanism": "달러 강세 장기화가 EM 자본유출을 구조적으로 고착시키고 EM 자산 약세를 심화"
         },
         {
-          "from": "n6",
-          "to": "n7",
-          "label": "반증",
-          "mechanism": "EWT 월간 -11.65% 급락은 대만 반도체의 HBM 과점 외부 존재, 지정학 리스크 반영"
+          "from": "f3",
+          "to": "f3_eem",
+          "label": "실증",
+          "mechanism": "EM 자금유출 구조화가 신흥국 ETF 월간 -5.67% 하락으로 선명하게 실증"
         },
         {
-          "from": "n6",
-          "to": "n8",
-          "label": "귀결",
-          "mechanism": "HBM 과점 수혜 기대가 KOSPI 반도체 대형주 외국인 순매수 경로로 귀결 (월간 구조)"
+          "from": "f1",
+          "to": "f4",
+          "label": "할인율구조화",
+          "mechanism": "고실질금리가 DCF 할인율을 구조적으로 높여 성장주 P/E 하향 추세 형성"
+        },
+        {
+          "from": "f4",
+          "to": "f4_tlt",
+          "label": "실증",
+          "mechanism": "성장주 재평가 압력과 연동된 장기채 금리 상승이 TLT 월간 -2.87%로 실증"
+        },
+        {
+          "from": "f3",
+          "to": "f5",
+          "label": "원화약세",
+          "mechanism": "EM 자금이탈과 달러 강세가 겹치며 원화 구조적 약세 및 무역수지 압박으로 귀결"
         }
       ],
-      "korea_terminal_node": "n8",
-      "briefing": "빅테크 AI 인프라 투자 경쟁 가속으로 SOXX 월간 +4.40%, QQQ +3.65% 실증. 대만 EWT -11.65%와 대비되는 한국 HBM 과점 수혜 구조. AI 보안 리스크는 각국 자립 AI 굴기를 오히려 가속해 수요 기반 확대."
+      "korea_terminal_node": "f5",
+      "briefing": "DFII10 2.89% 고착·UUP 월간 +0.44%·FXE -2.69%로 달러 강세 구조화 확인. EEM 월간 -5.67% EM 자금이탈 선명. TLT -2.87% 성장주 재평가 압력 지속. 원/달러 1333원·수출 채산성 하락 복합 압박."
     }
   ],
   "headlines": [
-    "EIA 원유재고 급증·USO -1.75% 급락",
-    "달러강세·EM 자본이탈 복합 압박",
-    "은행 NIM 압박·금융주 약세 지속"
+    "FOMC 매파 의사록·달러강세·EM충격",
+    "고실질금리 성장주 P/E 압축 우려",
+    "Fed·ECB 금융완화·신용환경",
+    "원화약세·수출채산성 구조적 압박"
   ],
   "layer_summary": {
-    "layer1": "전일 미국: 고실질금리(DFII10 2.87%) 환경에서 USO -1.75%, UUP +0.47%, QQQ +3.65%(월간) / 당일 아시아: KOSPI -1.16% 하락, 닛케이 +1.35% 반등",
-    "layer2": "미국 원유재고 급증·달러강세 신호가 한국 경상수지 개선→원화 완만 강세 경로와 외국인 순매수 이탈 압력을 동시 형성. FOMC 동결 장기화가 고금리 기조 고착화.",
-    "layer3": "유럽(DAX +0.35%, FTSE +0.17%) 소폭 반등 중이나 달러강세·고금리 환경 지속으로 연말 글로벌 리스크오프 기조 유지. KOSPI는 외국인 이탈 압박과 에너지 약세로 하락률 확대 가능."
+    "layer1": "전일 미국: S&P500 -0.84%, SOXX -1.54%, UUP +0.13% / 당일 아시아: KOSPI -1.16%, KOSDAQ +2.27%",
+    "layer2": "FOMC 매파 의사록→미국 고금리·고실질금리 고착→성장주 조정·달러강세·EM자금이탈 압력 형성 후 아시아 전이",
+    "layer3": "당일 KOSPI 대형주 약세(-1.16%)는 T0 외인이탈·달러강세·성장주조정 복합 충격 반영. KOSDAQ 소형성장주 강세(+2.27%)는 미국 조정 과정에서의 차익실현 쏠림과 엔화강세 헤징 수혜."
   },
-  "macro_regime_note": "고실질금리(2.87%)·평탄커브(T10Y2Y 0.22%p)·중립신용·FOMC 동결 체제가 달러강세·EM 리스크오프·은행 NIM 압박을 동시 발생시켜 한국 외국인 순매수 이탈 압력을 증폭.",
-  "generated_at": "2026-12-30T15:47:14.326Z",
+  "macro_regime_note": "고실질금리(2.89%)·평탄커브·중립신용 체제는 성장주 P/E 압축, 달러강세 고착, EM자본유출을 동시 가동시키는 구조적 압박 레짐으로, FOMC 매파 의사록이 이 체제를 연말 전반으로 연장시키면서 아시아 외인수급과 한국 수출채산성을 복합 악화시키고 있음.",
+  "generated_at": "2026-12-30T22:48:09.943Z",
   "data_as_of": {
-    "timestamp_iso": "2026-12-30T15:47:14.315Z",
-    "display": "12/30 10:47 [ 뉴욕 현지 시각 ]",
-    "display_mobile": "12/30 10:47 뉴욕",
+    "timestamp_iso": "2026-12-30T22:48:09.934Z",
+    "display": "12/30 17:48 [ 뉴욕 현지 시각 ]",
+    "display_mobile": "12/30 17:48 뉴욕",
     "timezone": "America/New_York"
   },
   "meta": {
-    "generated_at": "2026-12-30T15:47:14.326Z",
-    "elapsed_sec": 284,
-    "market_status": [
-      "미국(S&P500/NASDAQ)",
-      "유럽(DAX/CAC/FTSE)"
-    ],
+    "generated_at": "2026-12-30T22:48:09.943Z",
+    "elapsed_sec": 269,
+    "market_status": [],
     "is_weekend": false,
-    "data_note": "T0=전일 미국 마감(12/29), T1=당일 한국/일본 마감(12/30) 및 유럽 장중. KOSPI -1.16% vs KOSDAQ +2.27% 뚜렷한 대형주·소형주 디커플링 감지. 달러강세(UUP +0.47%) 복합 신호 확인."
-  },
-  "deep_analysis_at": "2026-12-30T15:53:06.349Z"
+    "data_note": "전일 미국 장(T0) 마감 기준. KOSPI/KOSDAQ/닛케이는 당일(T1) 마감 확정. 유럽은 당일 소폭 플러스 마감. 모든 인과는 T0→T1 방향만 허용."
+  }
 }
