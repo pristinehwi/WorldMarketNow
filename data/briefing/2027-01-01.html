@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>2027-01-01 Market Intelligence</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d0d1a;
+    color: #e8e8f0;
+    font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', -apple-system, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 20px 16px 60px;
+  }
+  /* 헤더 */
+  .header {
+    border-bottom: 1px solid #2a2a4a;
+    padding-bottom: 20px;
+    margin-bottom: 24px;
+  }
+  .header-meta {
+    font-size: 11px;
+    color: #6666aa;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .header-date {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+  }
+  .header-headline {
+    font-size: 15px;
+    color: #a0b4ff;
+    font-weight: 600;
+    line-height: 1.5;
+  }
+  /* TODAY'S WATCH */
+  .watch-box {
+    background: linear-gradient(135deg, #1a2a4a, #0d1a2a);
+    border: 1px solid #2a4a7a;
+    border-left: 3px solid #4a8aff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin-bottom: 28px;
+  }
+  .watch-label {
+    font-size: 10px;
+    font-weight: 700;
+    color: #4a8aff;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .watch-text {
+    font-size: 14px;
+    color: #c8d8ff;
+    line-height: 1.6;
+  }
+  /* 테마 카드 */
+  .theme-card {
+    border-radius: 10px;
+    margin-bottom: 20px;
+    overflow: hidden;
+    border: 1px solid #1e1e3a;
+  }
+  .theme-header {
+    padding: 14px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-title {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+  .theme-range {
+    font-size: 11px;
+    opacity: 0.7;
+    white-space: nowrap;
+    margin-left: 12px;
+  }
+  .theme-summary {
+    background: #111128;
+    padding: 16px 18px;
+    font-size: 13px;
+    color: #c0c0d8;
+    line-height: 1.8;
+    border-top: 1px solid #1e1e3a;
+  }
+  /* 구분선 */
+  .section-divider {
+    border: none;
+    border-top: 1px solid #2a2a4a;
+    margin: 32px 0 24px;
+  }
+  .section-title {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6666aa;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  /* 테마 레이블 (기사 목록) */
+  .theme-label {
+    border-radius: 6px;
+    padding: 10px 16px;
+    margin: 20px 0 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .theme-label-title {
+    font-size: 13px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+  .theme-label-range {
+    font-size: 11px;
+    color: rgba(255,255,255,0.6);
+  }
+  /* 기사 아이템 */
+  .article-item {
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a2e;
+  }
+  .article-num {
+    display: inline-block;
+    background: #1e1e3a;
+    color: #8888cc;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .article-title-kr {
+    font-size: 13px;
+    font-weight: 600;
+    color: #e0e0f0;
+    margin-bottom: 4px;
+    line-height: 1.5;
+  }
+  .article-title-en {
+    font-size: 12px;
+    color: #6666aa;
+    margin-bottom: 6px;
+    line-height: 1.4;
+  }
+  .article-keypoint {
+    font-size: 12px;
+    color: #ff8888;
+    font-style: italic;
+    margin-bottom: 8px;
+    line-height: 1.5;
+    padding-left: 8px;
+    border-left: 2px solid #ff4444;
+  }
+  .article-link {
+    display: inline-block;
+    font-size: 11px;
+    color: #4a8aff;
+    text-decoration: none;
+    background: #0d1a2a;
+    border: 1px solid #2a4a7a;
+    border-radius: 4px;
+    padding: 4px 10px;
+    margin-bottom: 6px;
+    word-break: break-all;
+  }
+  .article-link:hover { background: #1a2a4a; }
+  .article-meta {
+    font-size: 10px;
+    color: #444466;
+  }
+  /* 푸터 */
+  .footer {
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #1a1a2e;
+    text-align: center;
+    font-size: 11px;
+    color: #444466;
+  }
+  /* 모바일 */
+  @media (max-width: 480px) {
+    .header-date { font-size: 18px; }
+    .header-headline { font-size: 13px; }
+    .theme-summary { font-size: 12px; }
+    .article-title-kr { font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- 헤더 -->
+  <div class="header">
+    <div class="header-meta">Market Intelligence · 2027/01/01 07:48 KST</div>
+    <div class="header-date">2027-01-01</div>
+    <div class="header-headline">Trump 관세 연쇄 발동 — 구리·캐나다차·브라질기 동시 압박</div>
+  </div>
+
+  <!-- TODAY'S WATCH -->
+  
+  <div class="watch-box">
+    <div class="watch-label">Today's Watch</div>
+    <div class="watch-text">캐나다 35% 차량 관세·이란 공격 우려 속 유가·구리 추가 급등 여부 주시</div>
+  </div>
+  
+
+  <!-- 테마 요약 카드 -->
+
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a3a5c;border-bottom:1px solid #2a5a8c;">
+      <span class="theme-title" style="color:#a8d4ff;">Trump 관세 연쇄 발동 — 구리·캐나다·브라질 동시 압박과 공급망 비용 전이</span>
+      <span class="theme-range" style="color:#a8d4ff;">Article #1~#5</span>
+    </div>
+    <div class="theme-summary">연말을 기점으로 Trump 행정부가 복수의 관세를 동시 발동하며 글로벌 공급망 비용 상승 압력이 현실화됐다. 구리에 15% 수입 관세가 1월 1일부로 발효되며 구리 가격이 급등했고, 캐나다산 승용차·부품에 대한 관세율이 기존 25%에서 35%로 인상돼 북미 자동차 공급망에 직격탄이 됐다. 브라질산 항공기에 대한 10% 관세 추진에 대해 미국 항공사들이 반발하며 운항 차질 및 운임 상승을 경고했다. 복수 품목에 걸친 동시다발적 관세 발동은 단순 무역 분쟁을 넘어 인플레이션 고착화 경로에 구조적 압력을 더하는 변수로 부상했다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1e5c3a;border-bottom:1px solid #2e8c5a;">
+      <span class="theme-title" style="color:#a8ffcc;">지정학 다층 압박 — 쿠바 드론 위협·이란 전쟁 경고·중국 핵태세 전환</span>
+      <span class="theme-range" style="color:#a8ffcc;">Article #6~#11</span>
+    </div>
+    <div class="theme-summary">연말 지정학 리스크가 복수의 전선에서 동시에 고조되며 시장 변동성을 자극했다. Trump가 이스라엘 정보를 인용해 쿠바 드론이 플로리다 사저를 겨냥할 수 있다고 공개 언급했고, 이란은 Trump의 대규모 공격 계획 보도에 '완전 전투 태세'를 선언하며 긴장이 중동으로도 확산됐다. Pentagon은 중국이 '경보 즉시 발사' 핵 태세에 근접하고 있다고 경고했으며, 별도로 미국 본토 내 테러 시나리오를 상정한 비공개 훈련을 완료한 것으로 드러났다. Xi의 신년사에서 대만 통일 의지가 재확인된 가운데, 복수의 지정학 리스크가 에너지·자산시장 전반의 불확실성 프리미엄을 동시에 끌어올리고 있다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c2d1a;border-bottom:1px solid #8c4d2a;">
+      <span class="theme-title" style="color:#ffc4a8;">AI 거버넌스 신뢰 균열 — Anthropic 비밀 스캐너 소송·ChatGPT 코드 유출 동시 폭발</span>
+      <span class="theme-range" style="color:#ffc4a8;">Article #12~#14</span>
+    </div>
+    <div class="theme-summary">오늘 AI 거버넌스 위기가 소송이라는 법적 전선으로 확전되며 새로운 국면에 접어들었다. Anthropic의 Claude가 사용자 동의 없이 컴퓨터를 비밀 스캔했다는 혐의로 구독자 2명이 소송을 제기했고, 동시에 ChatGPT가 개인 코드를 무단 업로드한 사실이 드러나며 양대 AI 플랫폼이 함께 신뢰 위기에 직면했다. AI 기업들의 데이터 취급 방식에 대한 법적·규제적 검토가 본격화될 경우, 플랫폼 운영 비용 상승과 기업 고객 이탈 리스크가 현실화될 수 있다. 한편 Meta·Google·TikTok은 캘리포니아 아동 소셜미디어법 차단 신청이 기각되며 플랫폼 규제 압박이 한층 강화됐다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#2d1a5c;border-bottom:1px solid #4d2a8c;">
+      <span class="theme-title" style="color:#c4a8ff;">Nvidia 최악의 한 해 마감 — 반도체 경쟁·보안 스캔들 속 2027 반등 베팅</span>
+      <span class="theme-range" style="color:#c4a8ff;">Article #15~#19</span>
+    </div>
+    <div class="theme-summary">Nvidia 주가가 2022년 이후 최악의 연간 성과를 기록하며 2026년을 마감했다. 경쟁 심화와 국가안보 스캔들이 복합적으로 작용한 결과이며, Groq와의 200억 달러 규모 라이선스 딜 관련 소송까지 불거지며 법적 불확실성도 가중됐다. 그럼에도 애널리스트들은 Nvidia의 최근 행보를 근거로 2027년 반등 가능성에 베팅하고 있다. 미국 증시 전반도 2022년 이후 최저 연간 성과를 기록했으며, AI 지출 우려와 금리 상승이 랠리를 급제동시킨 한 해로 평가된다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#1a4a5c;border-bottom:1px solid #2a7a8c;">
+      <span class="theme-title" style="color:#a8e8ff;">2026 연간 결산 — 헤지펀드 고전·분산투자 무력화·FTSE 나홀로 선방</span>
+      <span class="theme-range" style="color:#a8e8ff;">Article #20~#22</span>
+    </div>
+    <div class="theme-summary">2026년 금융시장은 AI 과열·관세 충격·금리 상승이 복합 작용하며 대부분의 자산군에 고르게 압박을 가한 한 해였다. 헤지펀드는 2022년 기술주 급락 이후 최악의 성과를 기록했고, 분산투자 전략도 주식 대비 열위를 이어가며 '분산의 약세장' 국면이 지속됐다. 반면 FTSE 100은 전쟁과 금리 상승에도 불구하고 10% 이상 상승하며 연속 연간 상승 최장 타이기록을 세웠다. 미국 고용시장은 크리스마스 주간 신규 실업수당 청구건수가 18만 8천 건으로 역사적 저점 근방을 유지했으나, 사이버 공격에 따른 주(州) 시스템 혼란으로 수치 신뢰성에 의문이 제기됐다.</div>
+  </div>
+  <div class="theme-card">
+    <div class="theme-header" style="background:#5c1a2d;border-bottom:1px solid #8c2a4d;">
+      <span class="theme-title" style="color:#ffa8c4;">기타</span>
+      <span class="theme-range" style="color:#ffa8c4;">Article #23~#30</span>
+    </div>
+    <div class="theme-summary">연말 정치·사회·외교 이슈들이 시장 외곽에서 복합적으로 전개됐다. Trump의 3차 탄핵 가능성 분석과 2027년 최대 도전 과제 점검, Putin의 우크라이나 손실 감수 여부 전망, Zelensky의 Zaluzhnyi 주영 대사 해임, Macron의 마지막 신년사 등 정치 리스크가 산재했다. 이스라엘에 억류된 팔레스타인계 미국 시민권자의 단식투쟁과 Epstein 관련 보도 등 사회적 이슈도 이어졌다.</div>
+  </div>
+  <hr class="section-divider">
+  <div class="section-title">Articles by Theme</div>
+
+  <div class="theme-label" style="background:#1a3a5c;border:1px solid #2a5a8c;">
+    <span class="theme-label-title">Trump 관세 연쇄 발동 — 구리·캐나다·브라질 동시 압박과 공급망 비용 전이</span>
+    <span class="theme-label-range">Article #1~#5</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#1</span>
+    <div class="article-title-kr">Trump의 신규 관세 부과 후 구리 가격 급등</div>
+    <div class="article-title-en">Copper surges after Trump imposes new tariff</div>
+    <div class="article-keypoint">구리 15% 관세 1월 1일 발효 — 원자재 가격 급등·인플레 재점화 우려</div>
+    <a class="article-link" href="https://www.ft.com/content/3550cf7d-9542-4ab7-ad07-83766778366b?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 05:31 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#2</span>
+    <div class="article-title-kr">미국 항공사들, Trump에게 브라질산 항공기 관세 부과 자제 요청</div>
+    <div class="article-title-en">U.S. Airlines Ask Trump Not to Impose Tariffs on Brazilian Jets</div>
+    <div class="article-keypoint">브라질 항공기 10% 관세 시 운임 상승 불가피 — 항공업계 공식 반발</div>
+    <a class="article-link" href="https://www.nytimes.com/2026/12/31/us/tariffs-airplanes-brazil-trump.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 21:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#3</span>
+    <div class="article-title-kr">Trump, 캐나다산 차량·부품에 35% 관세 부과 예고</div>
+    <div class="article-title-en">Trump to hit Canadian cars and parts with 35% tariff</div>
+    <div class="article-keypoint">캐나다 차량 관세 25%→35% 인상 — 북미 자동차 공급망 비용 압박 가속</div>
+    <a class="article-link" href="https://www.ft.com/content/84a0eb67-c37c-427c-9ffa-6889de124063?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 07:21 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#4</span>
+    <div class="article-title-kr">미국, 캐나다산 승용차 관세 25%에서 35%로 인상</div>
+    <div class="article-title-en">US raises tariff on Canadian passenger vehicles to 35% from 25%</div>
+    <div class="article-keypoint">캐나다 차량 35% 관세 공식 발표 — 대미 무역협상 판도 재편 불가피</div>
+    <a class="article-link" href="https://www.investing.com/news/economy-news/us-raises-tariff-on-canadian-passenger-vehicles-to-35-from-25-5109303" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 22:30 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#5</span>
+    <div class="article-title-kr">연말 신규 관세·이란 공격 우려로 시장 변동성 확대 — 유가·구리 급등</div>
+    <div class="article-title-en">Markets volatile at year’s end with new tariffs, fears of U.S. strikes on Iran</div>
+    <div class="article-keypoint">유가·구리 동시 급등 — 관세·이란 리스크 겹치며 연말 시장 변동성 확대</div>
+    <a class="article-link" href="https://www.washingtonpost.com/business/2026/12/31/markets-volatile-years-end-with-new-tariffs-fears-us-strikes-iran/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 04:24 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1e5c3a;border:1px solid #2e8c5a;">
+    <span class="theme-label-title">지정학 다층 압박 — 쿠바 드론 위협·이란 전쟁 경고·중국 핵태세 전환</span>
+    <span class="theme-label-range">Article #6~#11</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#6</span>
+    <div class="article-title-kr">Trump, 쿠바 드론이 플로리다 사저 겨냥 가능하다는 이스라엘 첩보 브리핑 받았다고 NBC에 밝혀</div>
+    <div class="article-title-en">Trump says he was briefed on Israeli intelligence that Cuban drones could target Florida estate, NBC reports</div>
+    <div class="article-keypoint">Trump, 쿠바 드론의 플로리다 사저 위협 이스라엘 첩보 공개 확인</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/middle-east/trump-says-he-was-briefed-on-israeli-intelligence-that-cuban-drones-could-target-florida-estate-nbc" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 04:52 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#7</span>
+    <div class="article-title-kr">결정까지 26분 — Pentagon, 중국이 '경보 즉시 발사' 핵 태세에 근접하고 있다고 경고</div>
+    <div class="article-title-en">26 Minutes To Decide: Pentagon Says China Is Getting Closer To "Launch On Warning" Nuclear Posture</div>
+    <div class="article-keypoint">Pentagon, 중국 핵 '경보 즉시 발사' 태세 전환 경고 — 핵 리스크 프리미엄 확대</div>
+    <a class="article-link" href="https://www.zerohedge.com/military/26-minutes-decide-pentagon-says-china-getting-closer-launch-warning-nuclear-posture" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 07:10 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#8</span>
+    <div class="article-title-kr">Xi, 신년사에서 대만 통일 재천명 — 칩 법안·'Donroe 독트린'으로 긴장 고조</div>
+    <div class="article-title-en">Xi Rings In New Year With Taiwan Reunification Talk As Chip Bill & "Donroe Doctrine" Push World Up Escalation Ladder</div>
+    <div class="article-keypoint">Xi 신년사 대만 통일 재천명 + 칩 법안 — 반도체·지정학 리스크 동시 상승</div>
+    <a class="article-link" href="https://www.zerohedge.com/geopolitical/xi-rings-new-year-taiwan-reunification-talk-chip-bill-donroe-doctrine-push-world" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 01:40 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#9</span>
+    <div class="article-title-kr">Pentagon, 미국 본토 최악의 시나리오 대비 비공개 훈련 조용히 완료</div>
+    <div class="article-title-en">Pentagon Quietly Drills For Nightmare Scenario On American Soil As Mystery Surrounds Key Details</div>
+    <div class="article-keypoint">Pentagon, 미국 본토 테러 시나리오 비공개 훈련 완료 — 내부 위협 대비 강화</div>
+    <a class="article-link" href="https://www.zerohedge.com/political/pentagon-quietly-drills-nightmare-scenario-american-soil-mystery-surrounds-key-details" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 05:20 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#10</span>
+    <div class="article-title-kr">이란, Trump의 대규모 공격 계획 보도에 '완전 전투 태세' 선언</div>
+    <div class="article-title-en">Iran says it is ‘locked and loaded’ after reports Trump is planning large-scale attack</div>
+    <div class="article-keypoint">이란 '완전 전투 태세' 선언 — Trump 대규모 공격 보도에 중동 리스크 급등</div>
+    <a class="article-link" href="https://www.theguardian.com/world/2026/dec/31/trump-us-mulling-new-iran-strikes-reports" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 20:43 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#11</span>
+    <div class="article-title-kr">Trump, 쿠바에 베네수엘라 전략 복제 불가 — 플로리다 공화당 의원 주장</div>
+    <div class="article-title-en">Trump cannot replicate Venezuela strategy in Cuba, says Florida Republican</div>
+    <div class="article-keypoint">쿠바에 베네수엘라 전략 적용 불가 — 플로리다 공화당 의원 한계 지적</div>
+    <a class="article-link" href="https://www.theguardian.com/world/2026/dec/31/cuban-american-congressman-cuba-government-trump" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 20:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c2d1a;border:1px solid #8c4d2a;">
+    <span class="theme-label-title">AI 거버넌스 신뢰 균열 — Anthropic 비밀 스캐너 소송·ChatGPT 코드 유출 동시 폭발</span>
+    <span class="theme-label-range">Article #12~#14</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#12</span>
+    <div class="article-title-kr">AI 스파이웨어 파문 확산 — Anthropic, Claude 비밀 스캐너 소송 피소… ChatGPT 개인 코드 업로드 의혹까지</div>
+    <div class="article-title-en">AI Spyware Fiasco Explodes: Anthropic Sued Over Claude's Secret Scanner... And Now ChatGPT Caught Uploading Private Code</div>
+    <div class="article-keypoint">Anthropic·OpenAI 동시 데이터 무단 수집 의혹 — AI 플랫폼 법적 리스크 현실화</div>
+    <a class="article-link" href="https://www.zerohedge.com/ai/ai-spyware-fiasco-explodes-anthropic-sued-over-claudes-secret-scanner-and-now-chatgpt-caught" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 03:20 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#13</span>
+    <div class="article-title-kr">Meta·Google·TikTok, 캘리포니아 아동 소셜미디어법 차단 신청 기각</div>
+    <div class="article-title-en">Meta, Google, TikTok Lose Bid to Block California’s Child Social-Media Law</div>
+    <div class="article-keypoint">Meta·Google·TikTok 캘리포니아 아동 소셜미디어법 차단 신청 기각</div>
+    <a class="article-link" href="https://www.wsj.com/tech/meta-google-tiktok-lose-bid-to-block-californias-child-social-media-law-4b373edd?mod=rss_Technology" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 03:57 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#14</span>
+    <div class="article-title-kr">사이버보안 기업 Datadog, 파트너 네트워크 직원 자격증명 유출 후 문제 해결</div>
+    <div class="article-title-en">Cybersecurity firm Datadog says partner network issue resolved after leaked employee credentials</div>
+    <div class="article-keypoint">Datadog 파트너 네트워크 직원 자격증명 유출 — 사이버보안 공급망 취약성 노출</div>
+    <a class="article-link" href="https://www.investing.com/news/stock-market-news/hackers-breached-datadog-system-and-accessed-partner-data-the-information-reports-5108996" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 22:30 KST</div>
+  </div>
+  <div class="theme-label" style="background:#2d1a5c;border:1px solid #4d2a8c;">
+    <span class="theme-label-title">Nvidia 최악의 한 해 마감 — 반도체 경쟁·보안 스캔들 속 2027 반등 베팅</span>
+    <span class="theme-label-range">Article #15~#19</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#15</span>
+    <div class="article-title-kr">Nvidia 주가, 2022년 이후 최악의 한 해 마감 — 애널리스트들이 2027년 반등에 베팅하는 이유</div>
+    <div class="article-title-en">Nvidia’s stock just had its worst year since 2022. Why analysts are betting on a big 2027 comeback.</div>
+    <div class="article-keypoint">Nvidia 2026년 2022년 이후 최악 연간 성과 — 2027 반등 조건 주목</div>
+    <a class="article-link" href="https://www.marketwatch.com/story/nvidias-stock-is-having-its-worst-year-since-2022-why-analysts-are-betting-on-a-big-2027-comeback-74e95c28?mod=mw_rss_topstories" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 05:35 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#16</span>
+    <div class="article-title-kr">미국 증시, 2022년 이후 최저 연간 성과로 한 해 마감</div>
+    <div class="article-title-en">US stocks post slim gains in worst year since 2022</div>
+    <div class="article-keypoint">미국 증시 2022년 이후 최저 연간 성과 — AI 지출 우려·금리 상승 복합 작용</div>
+    <a class="article-link" href="https://www.ft.com/content/7c30454e-41ca-47d1-a855-e5093e6a6459?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 06:03 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#17</span>
+    <div class="article-title-kr">Groq, Nvidia와의 200억 달러 라이선스 딜 관련 소송 기각 신청</div>
+    <div class="article-title-en">Groq seeks to dismiss lawsuit over $20bn Nvidia licensing deal</div>
+    <div class="article-keypoint">Groq, Nvidia 200억 달러 라이선스 소송 기각 신청 — M&A법 적용 여부 쟁점</div>
+    <a class="article-link" href="https://www.ft.com/content/bfea4dfb-cde1-4f41-bc6d-0b11f8a3391d?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 02:32 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#18</span>
+    <div class="article-title-kr">분산투자 전략, 변동성 장세에서도 올해 또 주식에 뒤처져</div>
+    <div class="article-title-en">Spread-Your-Bets Investing Again Trails Stocks in Volatile Year</div>
+    <div class="article-keypoint">분산투자 전략 2026년에도 주식 대비 열위 — '분산의 약세장' 지속</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-31/spread-your-bets-investing-again-trails-stocks-in-volatile-year" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 06:44 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#19</span>
+    <div class="article-title-kr">헤지펀드, AI 급락 여파에 '지치고 피폐' — 2022년 이후 최악의 한 해</div>
+    <div class="article-title-en">‘Beaten and exhausted’: hedge funds suffer in AI rout</div>
+    <div class="article-keypoint">헤지펀드 2022년 이후 최악 성과 — AI 주도 랠리 역풍에 직격</div>
+    <a class="article-link" href="https://www.ft.com/content/90747535-c5b4-4a80-871f-792f4df55066?syn-25a6b1a6=1" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 14:00 KST</div>
+  </div>
+  <div class="theme-label" style="background:#1a4a5c;border:1px solid #2a7a8c;">
+    <span class="theme-label-title">2026 연간 결산 — 헤지펀드 고전·분산투자 무력화·FTSE 나홀로 선방</span>
+    <span class="theme-label-range">Article #20~#22</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#20</span>
+    <div class="article-title-kr">미국 크리스마스 주간 신규 실업수당 청구, 18만8천 건으로 안정 유지</div>
+    <div class="article-title-en">US Initial Jobless Claims Muted at 188,000 in Christmas Week</div>
+    <div class="article-keypoint">크리스마스 주간 실업수당 청구 18만8천 건 — 사이버 공격발 수치 왜곡 주의</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/articles/2026-12-31/us-initial-jobless-claims-muted-at-188-000-in-christmas-week" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 22:33 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#21</span>
+    <div class="article-title-kr">헤지펀드, 금융 시스템의 새로운 리스크 요인으로 부상하고 있나?</div>
+    <div class="article-title-en">Are Hedge Funds a Growing Risk to the Financial System?</div>
+    <div class="article-keypoint">헤지펀드의 미 국채시장 비중 확대 — 시스템 리스크 여부 논쟁 재점화</div>
+    <a class="article-link" href="https://www.bloomberg.com/news/videos/2026-12-31/are-hedge-funds-a-growing-risk-to-the-financial-system-video" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 04:02 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#22</span>
+    <div class="article-title-kr">FTSE 100, 전쟁과 금리 상승에도 연간 10% 상승으로 한 해 마감</div>
+    <div class="article-title-en">FTSE 100 ends the year 10% up despite war and rising interest rates</div>
+    <div class="article-keypoint">FTSE 100, 2026년 10% 상승 — 전쟁·금리 역풍 속 6년 연속 상승 최장 타이</div>
+    <a class="article-link" href="https://www.theguardian.com/business/2026/dec/31/ftse-100-shares-up-despite-war-rising-interest-rates" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 00:45 KST</div>
+  </div>
+  <div class="theme-label" style="background:#5c1a2d;border:1px solid #8c2a4d;">
+    <span class="theme-label-title">기타</span>
+    <span class="theme-label-range">Article #23~#30</span>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#23</span>
+    <div class="article-title-kr">Trump, 세 번째 탄핵을 당하게 될까?</div>
+    <div class="article-title-en">Will Trump be impeached again?</div>
+    <div class="article-keypoint">Trump 3차 탄핵 가능성 — 민주당 의회 장악 시 정치 불확실성 재부상</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/will-trump-be-impeached-again" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 06:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#24</span>
+    <div class="article-title-kr">Putin, 우크라이나에서 손실을 감수하고 물러설까?</div>
+    <div class="article-title-en">Will Putin cut his losses in Ukraine?</div>
+    <div class="article-keypoint">Putin, 우크라이나 손실 감수 여부 2027년 분기점 — 국제 안보 지형 변수</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/will-putin-cut-his-losses-in-ukraine" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 06:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#25</span>
+    <div class="article-title-kr">이스라엘에 억류된 팔레스타인계 미국 시민권자, 가족에 따르면 단식투쟁 돌입</div>
+    <div class="article-title-en">Palestinian US citizen detained by Israel begins hunger strike, family says</div>
+    <div class="article-keypoint">팔레스타인계 미국 시민권자 이스라엘 억류 단식투쟁 — 미·이 외교 마찰 잠재</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/middle-east/palestinian-us-citizen-detained-by-israel-begins-hunger-strike-family-says" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 04:47 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#26</span>
+    <div class="article-title-kr">Zelensky, 전 사령관 Zaluzhnyi를 주영 대사에서 공식 해임</div>
+    <div class="article-title-en">Ukraine’s Zelensky formally dismisses ex-commander Zaluzhnyi as UK ambassador</div>
+    <div class="article-keypoint">Zelensky, Zaluzhnyi 주영 대사 공식 해임 — 우크라이나 내부 권력 재편 신호</div>
+    <a class="article-link" href="https://www.straitstimes.com/world/europe/ukraines-zelenskiy-dismisses-former-commander-zaluzhnyi-as-ambassador-to-britain" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 04:05 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#27</span>
+    <div class="article-title-kr">Trump가 3년차에 직면할 최대 도전 과제</div>
+    <div class="article-title-en">The Biggest Challenges Trump Faces in His Third Year</div>
+    <div class="article-keypoint">Trump 2027년 이란·러시아·중국 복합 위기 대응 — 3년차 최대 도전 과제</div>
+    <a class="article-link" href="https://foreignpolicy.com/2026/12/31/trump-biggest-challenges-2027-ukraine-china-iran-energy-trade-congress/" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 21:00 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#28</span>
+    <div class="article-title-kr">Microbot Medical, Nasdaq 최소 호가 미달 경고 통보 수령</div>
+    <div class="article-title-en">Microbot Medical receives Nasdaq notice for minimum bid price non-compliance</div>
+    <div class="article-keypoint">Microbot Medical, Nasdaq 최소 호가 미달 경고 통보 — 상장 유지 리스크</div>
+    <a class="article-link" href="https://www.investing.com/news/sec-filings/microbot-medical-receives-nasdaq-notice-for-minimum-bid-price-noncompliance-93CH-5109406" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 22:28 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#29</span>
+    <div class="article-title-kr">프랑스 Macron, 마지막 신년사에서 '저항 정신' 촉구</div>
+    <div class="article-title-en">'Voting is an act of resistance,' says France's Macron in final New Year address</div>
+    <div class="article-keypoint">Macron 마지막 신년사 '저항' 촉구 — 프랑스 정치 공백 리스크 지속</div>
+    <a class="article-link" href="https://www.lemonde.fr/en/international/article/2026/12/31/voting-is-an-act-of-resistance-says-france-s-macron-in-final-new-year-address_6816847_4.html" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2027/01/01 06:56 KST</div>
+  </div>
+  <div class="article-item">
+    <span class="article-num">#30</span>
+    <div class="article-title-kr">Epstein, 영국 여성을 뉴멕시코 목장으로 인신매매했다는 의혹 보도</div>
+    <div class="article-title-en">Epstein allegedly trafficked woman from UK to New Mexico ranch, report says</div>
+    <div class="article-keypoint">Epstein, 영국서 뉴멕시코 목장으로 여성 인신매매 의혹 보도 추가</div>
+    <a class="article-link" href="https://www.theguardian.com/us-news/2026/dec/31/epstein-allegedly-trafficked-woman-from-uk-to-new-mexico-ranch-report-says" target="_blank" rel="noopener">기사 원문 보기 →</a>
+    <div class="article-meta">2026/12/31 19:47 KST</div>
+  </div>
+  <div class="footer">
+    자동탐색 및 브리핑 · Junhwi Bae · WorldMarketNow
+  </div>
+
+</div>
+</body>
+</html>
